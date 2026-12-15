@@ -1,0 +1,3042 @@
+[
+  {
+    "genericName": "Paracetamol",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Paracetamol",
+    "brandName": "",
+    "strength": "650 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Paracetamol",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Paracetamol",
+    "brandName": "",
+    "strength": "650 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ibuprofen",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ibuprofen",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ibuprofen",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ibuprofen",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Gel",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Gel",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diclofenac",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Gel",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Naproxen",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Naproxen",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Mefenamic acid",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Mefenamic acid",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Mefenamic acid",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Mefenamic acid",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Aspirin",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Aspirin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tramadol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amoxicillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amoxicillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amoxicillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amoxicillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Co-amoxiclav",
+    "brandName": "",
+    "strength": "625 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Co-amoxiclav",
+    "brandName": "",
+    "strength": "1.2 g",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Co-amoxiclav",
+    "brandName": "",
+    "strength": "625 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Co-amoxiclav",
+    "brandName": "",
+    "strength": "1.2 g",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Azithromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Azithromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Azithromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Azithromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clarithromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clarithromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clarithromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clarithromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Erythromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Erythromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Erythromycin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Erythromycin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cephalexin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cephalexin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cephalexin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cephalexin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefuroxime",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "1 g",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "brandName": "",
+    "strength": "1 g",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "250 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levofloxacin",
+    "brandName": "",
+    "strength": "750 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "150 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "150 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "150 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clindamycin",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metronidazole",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Nitrofurantoin",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Nitrofurantoin",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefixime",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefixime",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefixime",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cefixime",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Doxycycline",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Doxycycline",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Linezolid",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Linezolid",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Infusion",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cetirizine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cetirizine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Loratadine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Loratadine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "60 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "120 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "180 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "60 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "120 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fexofenadine",
+    "brandName": "",
+    "strength": "180 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Desloratadine",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Desloratadine",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Chlorpheniramine",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Chlorpheniramine",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Chlorpheniramine",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Chlorpheniramine",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Nebuliser",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Salbutamol",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Nebuliser",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ipratropium",
+    "brandName": "",
+    "strength": "0.25 mg/mL",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ipratropium",
+    "brandName": "",
+    "strength": "0.25 mg/mL",
+    "dosageForm": "Nebuliser",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Budesonide",
+    "brandName": "",
+    "strength": "0.25 mg/mL",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Budesonide",
+    "brandName": "",
+    "strength": "0.5 mg/mL",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Budesonide",
+    "brandName": "",
+    "strength": "0.25 mg/mL",
+    "dosageForm": "Nebuliser",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Budesonide",
+    "brandName": "",
+    "strength": "0.5 mg/mL",
+    "dosageForm": "Nebuliser",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Beclometasone",
+    "brandName": "",
+    "strength": "50 mcg",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Beclometasone",
+    "brandName": "",
+    "strength": "100 mcg",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Beclometasone",
+    "brandName": "",
+    "strength": "250 mcg",
+    "dosageForm": "Inhaler",
+    "route": "Inhalational",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Montelukast",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Montelukast",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Montelukast",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Theophylline",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Theophylline",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Omeprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Omeprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Esomeprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pantoprazole",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Rabeprazole",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Rabeprazole",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Famotidine",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sucralfate",
+    "brandName": "",
+    "strength": "1 g",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sucralfate",
+    "brandName": "",
+    "strength": "1 g",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Loperamide",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Loperamide",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lactulose",
+    "brandName": "",
+    "strength": "3.35 g/5 mL",
+    "dosageForm": "Solution",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisacodyl",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisacodyl",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisacodyl",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Suppository",
+    "route": "Rectal (PR)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisacodyl",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Suppository",
+    "route": "Rectal (PR)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Senna",
+    "brandName": "",
+    "strength": "7.5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Senna",
+    "brandName": "",
+    "strength": "15 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Senna",
+    "brandName": "",
+    "strength": "7.5 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Senna",
+    "brandName": "",
+    "strength": "15 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dicyclomine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ondansetron",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Domperidone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Domperidone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Suspension",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metformin",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metformin",
+    "brandName": "",
+    "strength": "850 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Metformin",
+    "brandName": "",
+    "strength": "1000 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Glimepiride",
+    "brandName": "",
+    "strength": "1 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Glimepiride",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Glimepiride",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gliclazide",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gliclazide",
+    "brandName": "",
+    "strength": "80 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gliclazide",
+    "brandName": "",
+    "strength": "60 mg MR",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sitagliptin",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sitagliptin",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sitagliptin",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Empagliflozin",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Empagliflozin",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Insulin regular",
+    "brandName": "",
+    "strength": "100 units/mL",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Insulin regular",
+    "brandName": "",
+    "strength": "100 units/mL",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Insulin glargine",
+    "brandName": "",
+    "strength": "100 units/mL",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Insulin glargine",
+    "brandName": "",
+    "strength": "100 units/mL",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amlodipine",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amlodipine",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Losartan",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Losartan",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Losartan",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Valsartan",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Valsartan",
+    "brandName": "",
+    "strength": "80 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Valsartan",
+    "brandName": "",
+    "strength": "160 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Telmisartan",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Telmisartan",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Telmisartan",
+    "brandName": "",
+    "strength": "80 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Enalapril",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Enalapril",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Enalapril",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lisinopril",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lisinopril",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lisinopril",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisoprolol",
+    "brandName": "",
+    "strength": "2.5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisoprolol",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Bisoprolol",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atenolol",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atenolol",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atenolol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Furosemide",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Spironolactone",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Spironolactone",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Spironolactone",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrochlorothiazide",
+    "brandName": "",
+    "strength": "12.5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrochlorothiazide",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atorvastatin",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atorvastatin",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atorvastatin",
+    "brandName": "",
+    "strength": "40 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Atorvastatin",
+    "brandName": "",
+    "strength": "80 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Rosuvastatin",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Rosuvastatin",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Rosuvastatin",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clopidogrel",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clopidogrel",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Warfarin",
+    "brandName": "",
+    "strength": "1 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Warfarin",
+    "brandName": "",
+    "strength": "2 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Warfarin",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levothyroxine",
+    "brandName": "",
+    "strength": "25 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levothyroxine",
+    "brandName": "",
+    "strength": "50 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levothyroxine",
+    "brandName": "",
+    "strength": "75 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Levothyroxine",
+    "brandName": "",
+    "strength": "100 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Carbimazole",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Carbimazole",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Solution",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Solution",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Prednisolone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Solution",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "0.5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "0.5 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "0.5 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "4 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Dexamethasone",
+    "brandName": "",
+    "strength": "8 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Gabapentin",
+    "brandName": "",
+    "strength": "400 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pregabalin",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pregabalin",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pregabalin",
+    "brandName": "",
+    "strength": "75 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Pregabalin",
+    "brandName": "",
+    "strength": "150 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amitriptyline",
+    "brandName": "",
+    "strength": "10 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amitriptyline",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Amitriptyline",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sertraline",
+    "brandName": "",
+    "strength": "25 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sertraline",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Sertraline",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fluoxetine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fluoxetine",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Solution",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Allopurinol",
+    "brandName": "",
+    "strength": "100 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Allopurinol",
+    "brandName": "",
+    "strength": "300 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Colchicine",
+    "brandName": "",
+    "strength": "0.5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Colchicine",
+    "brandName": "",
+    "strength": "0.6 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Tamsulosin",
+    "brandName": "",
+    "strength": "0.4 mg",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Finasteride",
+    "brandName": "",
+    "strength": "1 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Finasteride",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ferrous sulfate",
+    "brandName": "",
+    "strength": "200 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ferrous sulfate",
+    "brandName": "",
+    "strength": "325 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Folic acid",
+    "brandName": "",
+    "strength": "400 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Folic acid",
+    "brandName": "",
+    "strength": "5 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cyanocobalamin",
+    "brandName": "",
+    "strength": "1000 mcg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cyanocobalamin",
+    "brandName": "",
+    "strength": "1000 mcg",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Cyanocobalamin",
+    "brandName": "",
+    "strength": "1000 mcg",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Calcium carbonate",
+    "brandName": "",
+    "strength": "500 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Calcium carbonate",
+    "brandName": "",
+    "strength": "600 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Zinc sulfate",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Zinc sulfate",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Zinc sulfate",
+    "brandName": "",
+    "strength": "20 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Zinc sulfate",
+    "brandName": "",
+    "strength": "50 mg",
+    "dosageForm": "Syrup",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Magnesium sulfate",
+    "brandName": "",
+    "strength": "50%",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Magnesium sulfate",
+    "brandName": "",
+    "strength": "50%",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Vitamin D3",
+    "brandName": "",
+    "strength": "1000 IU",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Vitamin D3",
+    "brandName": "",
+    "strength": "50000 IU",
+    "dosageForm": "Tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Vitamin D3",
+    "brandName": "",
+    "strength": "1000 IU",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Vitamin D3",
+    "brandName": "",
+    "strength": "50000 IU",
+    "dosageForm": "Capsule",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "ORS",
+    "brandName": "",
+    "strength": "",
+    "dosageForm": "Sachet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clotrimazole",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Clotrimazole",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Vaginal tablet",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ketoconazole",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Ketoconazole",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Shampoo",
+    "route": "Oral (PO)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Mupirocin",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Ointment",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fusidic acid",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Fusidic acid",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Ointment",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Permethrin",
+    "brandName": "",
+    "strength": "5%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Permethrin",
+    "brandName": "",
+    "strength": "5%",
+    "dosageForm": "Lotion",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Injection",
+    "route": "Intravenous (IV)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Injection",
+    "route": "Intramuscular (IM)",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Gel",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Gel",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "1%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  },
+  {
+    "genericName": "Lidocaine",
+    "brandName": "",
+    "strength": "2%",
+    "dosageForm": "Cream",
+    "route": "Topical",
+    "source": "Local catalogue reference; verify the current product label."
+  }
+]

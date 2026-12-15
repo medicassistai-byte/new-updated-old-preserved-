@@ -1,0 +1,5 @@
+MEDIASSIST - THREE PART DOWNLOAD
+
+Download all 3 ZIP files. Create one empty folder named MediAssist. Extract ZIP 1, then ZIP 2, then ZIP 3 into that SAME folder. Do not create separate folders for each ZIP. The files are divided by purpose and must all end up together in the website root.
+
+Then upload the contents of that folder to the GitHub repository root. Keep existing Cloudflare Worker secrets and Supabase project settings.

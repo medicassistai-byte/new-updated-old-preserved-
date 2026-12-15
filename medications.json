@@ -1,0 +1,4127 @@
+[
+  {
+    "genericName": "abacavir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "abacavir + dolutegravir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "abacavir + tamivudin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "abiraterone",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acamprosate calcium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acetazolamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acetic acid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acetyisalicyic acid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acetylcysteine",
+    "aliases": [],
+    "strengths": [
+      "200 mg/mL in 10 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "acetylsalicylic acid",
+    "aliases": [],
+    "strengths": [
+      "Suppository: 50–150 mg",
+      "tablet: 100–500 mg",
+      "acute migraine tablet: 300–500 mg"
+    ],
+    "forms": [
+      "Suppository",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "acetylsalicylic acid + atorvastatin + ramipril",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "acetylsalicylic acid + simvastatin + ramipril + atenolol +",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "aciclovir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "activated charcoal",
+    "aliases": [],
+    "strengths": [
+      "50 mg (source OCR reads 50 mg",
+      "verify against page image)"
+    ],
+    "forms": [
+      "Granules for oral suspension"
+    ]
+  },
+  {
+    "genericName": "adalimumat",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "aegaxees",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "albendazole",
+    "aliases": [],
+    "strengths": [
+      "400 mg"
+    ],
+    "forms": [
+      "Chewable scored tablet"
+    ]
+  },
+  {
+    "genericName": "alcohol based hand rub",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "all-trans retinoid acid (ATRA)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "allopurino",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Allopurinol",
+    "aliases": [],
+    "strengths": [
+      "100 mg",
+      "300 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "alprostadil (prostaglandin E1)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "alteplase",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "alycery trinitrate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "amiloride",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "amiodarone",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Amitriptyline",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "25 mg",
+      "50 mg",
+      "Oral liquid: 25 mg/5 mL",
+      "tablet: 10 mg, 25 mg, 75 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Oral liquid",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "Amlodipine",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Amoxicillin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "Injection: 250, 500 mg, 1 g",
+      "oral liquid: 125 mg/5 mL, 250 mg/5 mL",
+      "solid oral: 250, 500 mg, 1 g",
+      "dispersible/scored: 250, 500 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Suspension",
+      "Powder for injection",
+      "powder for oral liquid",
+      "solid oral dosage",
+      "dispersible/scored tablet"
+    ]
+  },
+  {
+    "genericName": "amoxicillin + clavulanic acid",
+    "aliases": [],
+    "strengths": [
+      "Injection: 500 mg + 100 mg",
+      "1000 mg + 200 mg",
+      "oral liquid: 125 mg + 31.25 mg/5 mL",
+      "250 mg + 62.5 mg/5 mL",
+      "tablet: 500 mg + 125 mg",
+      "875 mg + 125 mg",
+      "dispersible: 200 mg + 28.5 mg",
+      "250 mg + 62.5 mg"
+    ],
+    "forms": [
+      "Powder for injection",
+      "powder for oral liquid",
+      "tablet",
+      "dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "amphotericin B",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ampicilin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ampicillin",
+    "aliases": [],
+    "strengths": [
+      "500 mg, 1 g"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "anastrozole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ansuvimab",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "anti-D immunoglobuli",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "anti-rabies immunoglobulin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "anti-rabies virus monoclonal antibodies",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "anti-tetanus immunoglobulin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "antivenom immunoglobulin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "aprepitar",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "arsenic trioxide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "artesunate + amodiaquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "artesunate + mefioquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "artesunate + pyronaridine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "artesunate — sulfadoxine + pyrimethamine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ascorbic acid",
+    "aliases": [],
+    "strengths": [
+      "50 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "asparaginase",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Aspirin",
+    "aliases": [
+      "Acetylsalicylic acid"
+    ],
+    "strengths": [
+      "75 mg",
+      "300 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "atazanavir + ritonavir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Atenolol",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "atoltivimab + maftivims im",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Atorvastatin",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "20 mg",
+      "40 mg",
+      "80 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "atorvastatin + perindopril + amlodipine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "atracurium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "atropine",
+    "aliases": [],
+    "strengths": [
+      "400 micrograms/mL",
+      "1 mg/mL (sulfate) in 1 mL ampoule or vial"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Azithromycin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "Solid oral: 250, 500 mg",
+      "oral liquid: 200 mg/5 mL"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension",
+      "Solid oral dosage",
+      "powder for oral liquid"
+    ]
+  },
+  {
+    "genericName": "BaBBs",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "baclofen",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Beclometasone",
+    "aliases": [],
+    "strengths": [
+      "50 mcg",
+      "100 mcg",
+      "250 mcg"
+    ],
+    "forms": [
+      "Inhaler"
+    ]
+  },
+  {
+    "genericName": "bedaquiline",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "bendamustine.",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "benzathine benzyipeni",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "benzathine benzylpenicillin",
+    "aliases": [],
+    "strengths": [
+      "1.2 million IU",
+      "2.4 million IU"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "benzoyl peroxide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "benzyl benzoate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "benzylpenicilin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "benzylpenicillin",
+    "aliases": [],
+    "strengths": [
+      "600 mg (1 million IU)",
+      "3 g (5 million IU)"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "Bisacodyl",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suppository"
+    ]
+  },
+  {
+    "genericName": "Bisoprolol",
+    "aliases": [],
+    "strengths": [
+      "2.5 mg",
+      "5 mg",
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "BSESLBLBSSUUBLYSS",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Budesonide",
+    "aliases": [],
+    "strengths": [
+      "0.25 mg/mL",
+      "0.5 mg/mL"
+    ],
+    "forms": [
+      "Inhaler",
+      "Nebuliser"
+    ]
+  },
+  {
+    "genericName": "bupivacaine",
+    "aliases": [],
+    "strengths": [
+      "0.25%",
+      "0.5% (hydrochloride)",
+      "spinal: 0.5% in 4 mL ampoule in 8% glucose"
+    ],
+    "forms": [
+      "Injection",
+      "spinal injection"
+    ]
+  },
+  {
+    "genericName": "bupropion",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "calcium",
+    "aliases": [],
+    "strengths": [
+      "500 mg (elemental)"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Calcium carbonate",
+    "aliases": [],
+    "strengths": [
+      "500 mg",
+      "600 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "calcium folinate (leucovorin calcium)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "calcium gluconate",
+    "aliases": [],
+    "strengths": [
+      "100 mg/mL (10%) in 10 mL ampoule or vial"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "capecitabine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "carbamazepine",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 100 mg/5 mL",
+      "chewable: 100, 200 mg",
+      "scored: 100, 200, 400 mg"
+    ],
+    "forms": [
+      "Oral liquid",
+      "chewable tablet",
+      "scored tablet"
+    ]
+  },
+  {
+    "genericName": "carbetocir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Carbimazole",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "carboplatin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "cefalexi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "cefalexin",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 125 mg/5 mL, 250 mg/5 mL",
+      "solid oral: 250, 500 mg",
+      "dispersible: 125, 250 mg"
+    ],
+    "forms": [
+      "Powder for oral liquid",
+      "solid oral dosage",
+      "dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "cefazolin",
+    "aliases": [],
+    "strengths": [
+      "1 g"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "Cefixime",
+    "aliases": [],
+    "strengths": [
+      "200 mg",
+      "400 mg",
+      "Oral liquid: 100 mg/5 mL",
+      "solid oral: 200, 400 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension",
+      "Powder for oral liquid",
+      "solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "cefotaxime",
+    "aliases": [],
+    "strengths": [
+      "250, 500 mg",
+      "1 g, 2 g"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "ceftazidime",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ceftazidime * avibactam",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ceftolozane + tazobactam",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ceftriaxone",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "1 g",
+      "250, 500 mg",
+      "1 g, 2 g"
+    ],
+    "forms": [
+      "Injection",
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "Cefuroxime",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "750 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "cemtricitabine + tenok",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Cephalexin",
+    "aliases": [
+      "Cefalexin"
+    ],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "Cetirizine",
+    "aliases": [],
+    "strengths": [
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup"
+    ]
+  },
+  {
+    "genericName": "chatcoal, activated",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "chlorambuci",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "chloramphenicol",
+    "aliases": [],
+    "strengths": [
+      "Oily: 0.5 g/mL in 2 mL ampoule",
+      "powder: 1 g"
+    ],
+    "forms": [
+      "Oily suspension for injection",
+      "powder for injection"
+    ]
+  },
+  {
+    "genericName": "chlorhexidine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "chlorine base compount",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "chloroquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "chloroxylene",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Chlorpheniramine",
+    "aliases": [
+      "Chlorphenamine"
+    ],
+    "strengths": [
+      "4 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "cholera vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ciclosporin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ciprofloxacin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "750 mg",
+      "Oral liquid: 250 mg/5 mL",
+      "IV infusion: 2 mg/mL",
+      "solid oral: 100, 250, 500 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Infusion",
+      "Oral liquid",
+      "IV infusion",
+      "solid oral dosage"
+    ]
+  },
+  {
+    "genericName": "Clarithromycin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "Clindamycin",
+    "aliases": [],
+    "strengths": [
+      "150 mg",
+      "300 mg",
+      "600 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "clomipramine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Clopidogrel",
+    "aliases": [],
+    "strengths": [
+      "75 mg",
+      "300 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Clotrimazole",
+    "aliases": [],
+    "strengths": [
+      "1%"
+    ],
+    "forms": [
+      "Cream",
+      "Vaginal tablet"
+    ]
+  },
+  {
+    "genericName": "cloxacilin.",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Co-amoxiclav",
+    "aliases": [
+      "Amoxicillin + clavulanate",
+      "Augmentin"
+    ],
+    "strengths": [
+      "625 mg",
+      "1.2 g"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "coagulation factor IX, plasma-derived",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Coagulation factor IX, recombinant",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "coagulation factor Vill, plasma-derived",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "coagulation factor Vill, recombinant",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "codein",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "codeine",
+    "aliases": [],
+    "strengths": [
+      "30 mg (phosphate)"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Colchicine",
+    "aliases": [],
+    "strengths": [
+      "0.5 mg",
+      "0.6 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "colecalciferol",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 400 IU/mL",
+      "solid oral: 400 IU, 1000 IU"
+    ],
+    "forms": [
+      "Oral liquid",
+      "solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "colecaleiferol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "colistin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "condoms",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "copper-containing device",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "cryoprecipitate, pathogen-reduced",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Cyanocobalamin",
+    "aliases": [
+      "Vitamin B12"
+    ],
+    "strengths": [
+      "1000 mcg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "cyclizine",
+    "aliases": [],
+    "strengths": [
+      "Injection: 50 mg/mL (lactate)",
+      "tablet: 50 mg (hydrochloride)"
+    ],
+    "forms": [
+      "Injection",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "cycloserine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "cytarabine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "daclatasvir + sofosbuvir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "dactinomyoin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "deferasirox",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "deferoxamine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "delamania",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "dengue vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Desloratadine",
+    "aliases": [],
+    "strengths": [
+      "5 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup"
+    ]
+  },
+  {
+    "genericName": "desmopressin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Dexamethasone",
+    "aliases": [],
+    "strengths": [
+      "0.5 mg",
+      "4 mg",
+      "8 mg",
+      "Injection: 4 mg/mL dexamethasone phosphate",
+      "oral liquid: 0.5 mg/5 mL",
+      "2 mg/5 mL",
+      "tablet: 0.5, 0.75, 1.5, 2, 4 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection",
+      "oral liquid",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "diaphragms",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "diazepam",
+    "aliases": [],
+    "strengths": [
+      "Injection: 5 mg/mL",
+      "oral liquid: 2 mg/5 mL",
+      "rectal gel: 5 mg/mL",
+      "rectal solution: 2 mg/mL and 4 mg/mL",
+      "tablet: 2, 5, 10 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "rectal gel",
+      "rectal solution",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "diazoxide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Diclofenac",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "75 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection",
+      "Gel"
+    ]
+  },
+  {
+    "genericName": "Dicyclomine",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "20 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "diethylcarbamazin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "digoxin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "diloxanide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "dimercaprol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Diphenhydramine",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Syrup",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "diphtheria antitoxin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "diphtheria vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "docetaxel",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "docusate sodium",
+    "aliases": [],
+    "strengths": [
+      "Capsule: 100 mg",
+      "oral liquid: 12.5 mg/5 mL",
+      "50 mg/5 mL"
+    ],
+    "forms": [
+      "Capsule",
+      "oral liquid"
+    ]
+  },
+  {
+    "genericName": "dolutegravir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "dolutegravir + lamivudine + tenofovir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Domperidone",
+    "aliases": [],
+    "strengths": [
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "dopamine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "doxorubicin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "doxorubicin (as pegylated liposomal)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Doxycycline",
+    "aliases": [],
+    "strengths": [
+      "100 mg",
+      "Oral liquid: 50 mg/5 mL",
+      "powder: 25 mg/5 mL",
+      "injection: 100 mg",
+      "solid oral: 50, 100 mg",
+      "dispersible: 100 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Tablet",
+      "Oral liquid",
+      "powder for oral liquid",
+      "injection",
+      "solid oral dosage",
+      "dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "doxycyctine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ebola vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "efavirenz",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "efavirenz + emtricitabine + tenofovir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "efavirenz + lamivudine + tenofovir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "eflornithine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "elexacaftor + tezacaftor + ivacaftor",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "emicizumab",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Empagliflozin",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "25 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Enalapril",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "enoxaparin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "entecavir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ephedrine",
+    "aliases": [],
+    "strengths": [
+      "30 mg/mL (hydrochloride) in 1 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "epinephrine (adrenaline",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "epinephrine (adrenaline)",
+    "aliases": [],
+    "strengths": [
+      "1 mg/mL in 1 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "equine rabies immunogiobuli",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ergocalciferal",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ergocalciferol",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 250 micrograms/mL (10,000 IU/mL)",
+      "solid oral: 1.25 mg (50,000 IU)"
+    ],
+    "forms": [
+      "Oral liquid",
+      "solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "ergometrine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "erlotinib",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Erythromycin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "erythropoiesis-stimulating agents",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Esomeprazole",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "40 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "estradiol cypionate + medroxyprogesterone acetate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethambutol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethambutol + isoniazid + pyrazinamide + rifampicin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethambutol + isoniazid + rifampici",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethanol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethinylestradiol + etonogestrel",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethinylestradiol + levonorgestrel",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethinylestradiol + norethisterone",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethionamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ethosuximide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "evonorgestrel-releasing intrauterine system",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Famotidine",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "40 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "fentanyl",
+    "aliases": [],
+    "strengths": [
+      "12, 25, 50, 75, 100 micrograms/hour"
+    ],
+    "forms": [
+      "Transdermal patch"
+    ]
+  },
+  {
+    "genericName": "ferrous salt + folic acid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ferrous sulfate",
+    "aliases": [
+      "Iron"
+    ],
+    "strengths": [
+      "200 mg",
+      "325 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Fexofenadine",
+    "aliases": [],
+    "strengths": [
+      "60 mg",
+      "120 mg",
+      "180 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "fin + clavulanic acid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Finasteride",
+    "aliases": [],
+    "strengths": [
+      "1 mg",
+      "5 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Flucloxacillin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Suspension",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "fluorouracil",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Fluoxetine",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "20 mg (as hydrochloride)"
+    ],
+    "forms": [
+      "Capsule",
+      "Solution",
+      "Solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "fluphenazine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Folic acid",
+    "aliases": [],
+    "strengths": [
+      "400 mcg",
+      "5 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "fomepizole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "fosfomycin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "fresh-frozen plasma",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Furosemide",
+    "aliases": [
+      "Frusemide"
+    ],
+    "strengths": [
+      "20 mg",
+      "40 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Fusidic acid",
+    "aliases": [],
+    "strengths": [
+      "2%"
+    ],
+    "forms": [
+      "Cream",
+      "Ointment"
+    ]
+  },
+  {
+    "genericName": "Gabapentin",
+    "aliases": [],
+    "strengths": [
+      "100 mg",
+      "300 mg",
+      "400 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "gemcitabine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "gentamicin",
+    "aliases": [],
+    "strengths": [
+      "10 mg/mL",
+      "40 mg/mL in 2 mL vial"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "glass ionomer cement",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Glatiramer acetate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Glecaprevir + pibrentasvi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Gliclazide",
+    "aliases": [],
+    "strengths": [
+      "40 mg",
+      "80 mg",
+      "60 mg MR"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Glimepiride",
+    "aliases": [],
+    "strengths": [
+      "1 mg",
+      "2 mg",
+      "4 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "glucago",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "glucose",
+    "aliases": [],
+    "strengths": [
+      "6%",
+      "10%",
+      "50%"
+    ],
+    "forms": [
+      "Injectable solution"
+    ]
+  },
+  {
+    "genericName": "glucose with sodium chloride",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "glutaral",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "glycerol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "griseofulvin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Haemophilus influenzae type b vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "haloperidol",
+    "aliases": [],
+    "strengths": [
+      "Injection: 5 mg/mL",
+      "oral liquid: 2 mg/mL",
+      "solid oral: 0.5, 2, 5 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "solid oral dosage"
+    ]
+  },
+  {
+    "genericName": "heparin sodium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hepatitis A vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hepatitis B vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hepatitis E vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hhyoscine hydrobromid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "human papilloma virus (HPV) vacein",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hydralazine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Hydrochlorothiazide",
+    "aliases": [],
+    "strengths": [
+      "12.5 mg",
+      "25 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Hydrocortisone",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "20 mg",
+      "100 mg",
+      "100 mg (sodium succinate) in vial"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection",
+      "Cream",
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "hydroxocobalar",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hydroxychloroquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "hydroxyurea (hydroxycarbamide)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Hyoscine butylbromide",
+    "aliases": [
+      "Buscopan"
+    ],
+    "strengths": [
+      "10 mg",
+      "20 mg",
+      "20 mg/mL"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "hyoscine hydrobromide",
+    "aliases": [],
+    "strengths": [
+      "Injection: 400 micrograms/mL",
+      "600 micrograms/mL",
+      "patch: 1 mg/72 hours"
+    ],
+    "forms": [
+      "Injection",
+      "transdermal patch"
+    ]
+  },
+  {
+    "genericName": "hypochlorous acid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ibrutinio",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ibuprofen",
+    "aliases": [],
+    "strengths": [
+      "200 mg",
+      "400 mg",
+      "Oral liquid: 100 mg/5 mL",
+      "200 mg/5 mL",
+      "tablet: 200 mg, 400 mg, 600 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension",
+      "Oral liquid",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "ibuprote",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ifosfamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "imatinib",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "influenza vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "insulin (analogue, long-acting)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "insulin (analogue, rapid-acting",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "insulin (human, imemedete airs} t",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "insulin (human, short-acting)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Insulin glargine",
+    "aliases": [],
+    "strengths": [
+      "100 units/mL"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Insulin regular",
+    "aliases": [
+      "Soluble insulin"
+    ],
+    "strengths": [
+      "100 units/mL"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "intraperitoneal dialysis solution",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "inycroartemisinin + piperaquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "iodine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "iodine + potassium iodide (LugoI's solution",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Ipratropium",
+    "aliases": [],
+    "strengths": [
+      "0.25 mg/mL"
+    ],
+    "forms": [
+      "Inhaler",
+      "Nebuliser"
+    ]
+  },
+  {
+    "genericName": "ipratropium bromide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "irinotecan ..",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isoflurane",
+    "aliases": [],
+    "strengths": [],
+    "forms": [
+      "Inhalation"
+    ]
+  },
+  {
+    "genericName": "isoflurane.",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isoniazid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isoniazid + pyrazinamide + rifampicin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isoniazid + pyridoxine + sulfamethoxazole + trimethoprin22",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isoniazid + rfapentine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "isosorbide dinitrate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "itraconazol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ivacattor",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ivermectin",
+    "aliases": [],
+    "strengths": [
+      "3 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Japanese encephalitis vaccin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ketamine",
+    "aliases": [],
+    "strengths": [
+      "10 mg/mL",
+      "50 mg/mL (as hydrochloride), vial"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Ketoconazole",
+    "aliases": [],
+    "strengths": [
+      "2%"
+    ],
+    "forms": [
+      "Cream",
+      "Shampoo"
+    ]
+  },
+  {
+    "genericName": "Lactulose",
+    "aliases": [],
+    "strengths": [
+      "3.35 g/5 mL",
+      "3.3–3.4 g/5 mL"
+    ],
+    "forms": [
+      "Solution",
+      "Oral liquid"
+    ]
+  },
+  {
+    "genericName": "lamivudine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lamivudine * zidovudine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lamotrigine",
+    "aliases": [],
+    "strengths": [
+      "Tablet: 25, 50, 100, 200 mg",
+      "chewable/dispersible: 2, 5, 25, 50, 100, 200 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "chewable/dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "latanoprost",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lecipasvir + sofosbuvir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lenalidomice",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "letrozole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "leuprorelin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "levamisole",
+    "aliases": [],
+    "strengths": [
+      "50 mg, 150 mg (hydrochloride)"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "levetiracetam",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 100 mg/mL",
+      "tablet: 250, 500, 750, 1000 mg",
+      "infusion solutions: 5, 10, 15 mg/mL"
+    ],
+    "forms": [
+      "Oral liquid",
+      "tablet",
+      "infusion"
+    ]
+  },
+  {
+    "genericName": "levodopa + carbidopa",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Levofloxacin",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg",
+      "750 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Infusion"
+    ]
+  },
+  {
+    "genericName": "levonorgestrel",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "levonorgestrel-releasing implant",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Levothyroxine",
+    "aliases": [
+      "Thyroxine"
+    ],
+    "strengths": [
+      "25 mcg",
+      "50 mcg",
+      "75 mcg",
+      "100 mcg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "levotloxaci",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Lidocaine",
+    "aliases": [
+      "Lignocaine"
+    ],
+    "strengths": [
+      "1%",
+      "2%",
+      "0.5%",
+      "2% (hydrochloride)",
+      "spinal: 5% in 2 mL ampoule in 7.5% glucose",
+      "topical: 2%–4%"
+    ],
+    "forms": [
+      "Injection",
+      "Gel",
+      "Cream",
+      "spinal injection",
+      "topical"
+    ]
+  },
+  {
+    "genericName": "lidocaine + epinephrine",
+    "aliases": [],
+    "strengths": [
+      "Dental: lidocaine 2% + epinephrine 1:80,000",
+      "injection: lidocaine 1% or 2% + epinephrine 1:200,000"
+    ],
+    "forms": [
+      "Dental cartridge",
+      "injection"
+    ]
+  },
+  {
+    "genericName": "Linezolid",
+    "aliases": [],
+    "strengths": [
+      "600 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Infusion"
+    ]
+  },
+  {
+    "genericName": "Lisinopril",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "lisinopril + hydrochlorothiazide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lisinopril ipi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "lithium carbonate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Loperamide",
+    "aliases": [],
+    "strengths": [
+      "2 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Tablet",
+      "Solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "lopinavir + ritonavi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Loratadine",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "Oral liquid: 1 mg/mL",
+      "tablet: 10 mg",
+      "chewable: 5 mg, 10 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup",
+      "Oral liquid",
+      "tablet",
+      "chewable tablet"
+    ]
+  },
+  {
+    "genericName": "lorazepam",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Losartan",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Magnesium sulfate",
+    "aliases": [],
+    "strengths": [
+      "50%",
+      "0.5 g/mL in 2 mL ampoule",
+      "0.5 g/mL in 10 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "malaria vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "mannitol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "measles vaccint",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "mebendazole",
+    "aliases": [],
+    "strengths": [
+      "100 mg, 500 mg"
+    ],
+    "forms": [
+      "Chewable tablet"
+    ]
+  },
+  {
+    "genericName": "medroxyprogesterone acetate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Mefenamic acid",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "mefloquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "meglumine antimoniate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "meropenem",
+    "aliases": [],
+    "strengths": [
+      "500 mg",
+      "1 g"
+    ],
+    "forms": [
+      "Powder for injection"
+    ]
+  },
+  {
+    "genericName": "Metformin",
+    "aliases": [],
+    "strengths": [
+      "500 mg",
+      "850 mg",
+      "1000 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "methadone",
+    "aliases": [],
+    "strengths": [
+      "Tablet: 5 mg, 10 mg (hydrochloride)",
+      "oral liquid: 5 mg/5 mL, 10 mg/5 mL",
+      "concentrate: 25 mg/5 mL, 50 mg/5 mL"
+    ],
+    "forms": [
+      "Tablet",
+      "oral liquid",
+      "concentrate for oral liquid"
+    ]
+  },
+  {
+    "genericName": "methimazole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "methyldopa",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "methyloredhnisolone",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "methylthioninium chloride (methylene blue)",
+    "aliases": [],
+    "strengths": [
+      "10 mg/mL in 10 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "metociopramide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "metoclopramide",
+    "aliases": [],
+    "strengths": [
+      "Injection: 5 mg/mL (hydrochloride) in 2 mL ampoule",
+      "oral liquid: 5 mg/5 mL",
+      "solid oral: 10 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "solid oral form"
+    ]
+  },
+  {
+    "genericName": "Metronidazole",
+    "aliases": [],
+    "strengths": [
+      "400 mg",
+      "500 mg",
+      "Injection: 500 mg/100 mL",
+      "oral liquid: 200 mg/5 mL",
+      "suppository: 500 mg, 1 g",
+      "tablet: 200, 250, 400, 500 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension",
+      "Infusion",
+      "Injection",
+      "oral liquid",
+      "suppository",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "micafungit",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "micenazole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "midazolam",
+    "aliases": [],
+    "strengths": [
+      "Injection: 1 mg/mL in 5 mL vial",
+      "5 mg/mL in 1 mL or 3 mL vial",
+      "oral liquid: 2 mg/mL",
+      "solid oral: 7.5 mg, 15 mg",
+      "oromucosal: 5 mg/mL and 10 mg/mL prefilled syringes"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "solid oral dosage",
+      "oromucosal solution"
+    ]
+  },
+  {
+    "genericName": "mifepristone — misoprostol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "misoprostol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "mitefosine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Montelukast",
+    "aliases": [],
+    "strengths": [
+      "4 mg",
+      "5 mg",
+      "10 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "morphine",
+    "aliases": [],
+    "strengths": [
+      "Injection: 1 mg/mL",
+      "2 mg/mL",
+      "10 mg/mL in 1 mL ampoule",
+      "oral liquid: 5 mg/5 mL",
+      "10 mg/5 mL",
+      "slow-release granules: 20, 30, 60, 100, 200 mg",
+      "slow-release solid oral: 5, 10, 30, 60, 100, 200 mg",
+      "immediate-release tablet: 10 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "granules",
+      "solid oral dosage",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "moxifloxacin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "mpox vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "multiple micronutrient powder",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Mupirocin",
+    "aliases": [],
+    "strengths": [
+      "2%"
+    ],
+    "forms": [
+      "Ointment"
+    ]
+  },
+  {
+    "genericName": "naloxone",
+    "aliases": [],
+    "strengths": [
+      "400 micrograms (hydrochloride) in 1 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Naproxen",
+    "aliases": [],
+    "strengths": [
+      "250 mg",
+      "500 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "niclosamide",
+    "aliases": [],
+    "strengths": [
+      "500 mg"
+    ],
+    "forms": [
+      "Chewable tablet"
+    ]
+  },
+  {
+    "genericName": "nicotinamide",
+    "aliases": [],
+    "strengths": [
+      "50 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "nicotine replacement therapy (NRT)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "nifedipine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "nifurtimox",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "nilotir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Nitrofurantoin",
+    "aliases": [],
+    "strengths": [
+      "50 mg",
+      "100 mg",
+      "Oral liquid: 25 mg/5 mL",
+      "solid oral: 50, 100 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Oral liquid",
+      "solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "nitrous oxide",
+    "aliases": [],
+    "strengths": [],
+    "forms": [
+      "Inhalation"
+    ]
+  },
+  {
+    "genericName": "norethisterone enantate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "normal immunoglobulin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "nystatin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "olsplatir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Omeprazole",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "40 mg"
+    ],
+    "forms": [
+      "Capsule"
+    ]
+  },
+  {
+    "genericName": "Ondansetron",
+    "aliases": [],
+    "strengths": [
+      "4 mg",
+      "8 mg",
+      "Injection: 2 mg/mL in 2 mL or 4 mL ampoule",
+      "oral liquid: 4 mg/5 mL",
+      "solid oral: 4 mg, 8 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection",
+      "oral liquid",
+      "solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "oral rehydration salts ~ zine sulfate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ORS",
+    "aliases": [
+      "Oral rehydration salts"
+    ],
+    "strengths": [],
+    "forms": [
+      "Sachet"
+    ]
+  },
+  {
+    "genericName": "oseltamivir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "oxallplatin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "oxygen",
+    "aliases": [],
+    "strengths": [],
+    "forms": [
+      "Inhalation (medical gas)"
+    ]
+  },
+  {
+    "genericName": "oytisine (cytis",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "p-aminosalicylate sodium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pancreatic enzymes",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Pantoprazole",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "40 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "Paracetamol",
+    "aliases": [
+      "Acetaminophen"
+    ],
+    "strengths": [
+      "500 mg",
+      "650 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup"
+    ]
+  },
+  {
+    "genericName": "paracetamol (acetaminophen)",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 120 mg/5 mL or 125 mg/5 mL",
+      "250 mg/5 mL",
+      "suppository: 100 mg, 250 mg",
+      "tablet: 250 mg, 325 mg, 500 mg",
+      "dispersible: 100 mg, 250 mg"
+    ],
+    "forms": [
+      "Oral liquid",
+      "suppository",
+      "tablet",
+      "dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "paromomycin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pegaspargase",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "penicillamine",
+    "aliases": [],
+    "strengths": [
+      "250 mg"
+    ],
+    "forms": [
+      "Solid oral dosage form"
+    ]
+  },
+  {
+    "genericName": "perindopril + amlodipine + indapamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "permethri",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Permethrin",
+    "aliases": [],
+    "strengths": [
+      "5%"
+    ],
+    "forms": [
+      "Cream",
+      "Lotion"
+    ]
+  },
+  {
+    "genericName": "pertussis vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "phenobarbital",
+    "aliases": [],
+    "strengths": [
+      "Injection: 30 mg/mL or 60 mg/mL",
+      "200 mg/mL (sodium)",
+      "oral liquid: 15 mg/5 mL",
+      "tablet: 15, 30, 60, 100 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "phenoxymethylpeniciin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "phenytoin",
+    "aliases": [],
+    "strengths": [
+      "Injection: 50 mg/mL",
+      "oral liquid: 30 mg/5 mL",
+      "solid oral: 25, 50, 100 mg",
+      "chewable: 50 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "solid oral dosage",
+      "chewable tablet"
+    ]
+  },
+  {
+    "genericName": "phytomenadione",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pilocarpin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "plazomicin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pneumococcal vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "podophyllum resin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "poliomyelitis vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "polymyxin B",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "poractant alfa",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "potassium chloride",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "potassium ferric hexacyano-ferrate(ll) -2H20",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "potassium iodi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "potassium permanganate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "povidone iodine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "praziquantel",
+    "aliases": [],
+    "strengths": [
+      "Tablet: 150 mg, 500 mg",
+      "scored: 600 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "scored tablet"
+    ]
+  },
+  {
+    "genericName": "Prednisolone",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg",
+      "Oral liquid: 5 mg/mL",
+      "tablet: 5 mg, 25 mg",
+      "neurological section also lists oral liquid 1 mg/mL and tablets 1, 5, 10 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Solution",
+      "Oral liquid",
+      "tablet"
+    ]
+  },
+  {
+    "genericName": "Pregabalin",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "75 mg",
+      "150 mg"
+    ],
+    "forms": [
+      "Capsule"
+    ]
+  },
+  {
+    "genericName": "pretomanid",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "procaine benzylpenici a4",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "propofol",
+    "aliases": [],
+    "strengths": [
+      "10 mg/mL",
+      "20 mg/mL"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "propofol.",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "propranolol",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "40 mg (hydrochloride)"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "protamine sul c",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pyrantel",
+    "aliases": [],
+    "strengths": [
+      "250 mg (embonate or pamoate)"
+    ],
+    "forms": [
+      "Chewable tablet"
+    ]
+  },
+  {
+    "genericName": "pyrantel.",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pyrazinamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pyridostigmine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "pyridoxine",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "25 mg (hydrochloride)"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "Rabeprazole",
+    "aliases": [],
+    "strengths": [
+      "10 mg",
+      "20 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "rabies vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ready-to-use therapeutic food",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "realgar-Indigo naturalis formulation",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "red blood cells",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "resin-based composite (high-viscosity)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "resin-based composite (low-viscosity)",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "respiratory synoytial virus vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Rosuvastatin",
+    "aliases": [],
+    "strengths": [
+      "5 mg",
+      "10 mg",
+      "20 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "sag",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Salbutamol",
+    "aliases": [
+      "Albuterol"
+    ],
+    "strengths": [
+      "2 mg",
+      "4 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Inhaler",
+      "Nebuliser"
+    ]
+  },
+  {
+    "genericName": "SBoSlLISn",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Senna",
+    "aliases": [
+      "Sennosides"
+    ],
+    "strengths": [
+      "7.5 mg",
+      "15 mg",
+      "7.5 mg/5 mL"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup",
+      "Oral liquid"
+    ]
+  },
+  {
+    "genericName": "Sertraline",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "sevoflurane",
+    "aliases": [],
+    "strengths": [],
+    "forms": [
+      "Inhalation"
+    ]
+  },
+  {
+    "genericName": "silver diamine fluoride",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "silver sulfadiazine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Sitagliptin",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "sodium chloride",
+    "aliases": [],
+    "strengths": [
+      "0.9% isotonic"
+    ],
+    "forms": [
+      "Injectable solution"
+    ]
+  },
+  {
+    "genericName": "sodium lactate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sodium nitrite",
+    "aliases": [],
+    "strengths": [
+      "30 mg/mL in 10 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "sodium nitroprusside",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sodium stibogluconate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sodium thiosulfate",
+    "aliases": [],
+    "strengths": [
+      "250 mg/mL in 50 mL ampoule"
+    ],
+    "forms": [
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "sofosbuvir + velpatasvi",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Spironolactone",
+    "aliases": [],
+    "strengths": [
+      "25 mg",
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "SSXRSISSYISSSRERRSALSRESLTSHGO",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "streptokinase",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "streptomycin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "succimer",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Sucralfate",
+    "aliases": [],
+    "strengths": [
+      "1 g"
+    ],
+    "forms": [
+      "Tablet",
+      "Suspension"
+    ]
+  },
+  {
+    "genericName": "sulfadiazine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sulfadoxine + pyrimethamine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sulfamethoxazole + trimethoprim",
+    "aliases": [],
+    "strengths": [
+      "Injection: 80 mg + 16 mg/mL",
+      "oral liquid: 200 mg + 40 mg/5 mL",
+      "tablet: 100 mg + 20 mg",
+      "400 mg + 80 mg",
+      "800 mg + 160 mg"
+    ],
+    "forms": [
+      "Injection",
+      "oral liquid",
+      "tablet",
+      "dispersible tablet"
+    ]
+  },
+  {
+    "genericName": "sulfasalazine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "sumatriptan",
+    "aliases": [],
+    "strengths": [
+      "Tablet: 50 mg",
+      "injection: 6 mg/0.5 mL in prefilled syringe or pen"
+    ],
+    "forms": [
+      "Tablet",
+      "subcutaneous injection"
+    ]
+  },
+  {
+    "genericName": "sunscreen, broad-spectrum",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "suxamethonium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tacrolimus",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tamoxifen",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Tamsulosin",
+    "aliases": [],
+    "strengths": [
+      "0.4 mg"
+    ],
+    "forms": [
+      "Capsule"
+    ]
+  },
+  {
+    "genericName": "Telmisartan",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "40 mg",
+      "80 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "telmisartan + amlodipine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "telmisartan + hydrochlorothiazide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tenofovir disoproxi furarate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "terbinafine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "testosterone",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tetanus vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Theophylline",
+    "aliases": [],
+    "strengths": [
+      "100 mg",
+      "200 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "thiamine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tick-borne encephalitis vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "timotol",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tioguanine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tiotropium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Tramadol",
+    "aliases": [],
+    "strengths": [
+      "50 mg",
+      "100 mg"
+    ],
+    "forms": [
+      "Capsule",
+      "Tablet",
+      "Injection"
+    ]
+  },
+  {
+    "genericName": "tranexamic aci",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "trastuzumab",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "triamcinolone hexacetonide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "triclabendazole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "trimethoprim",
+    "aliases": [],
+    "strengths": [
+      "Tablet: 100, 200 mg",
+      "oral liquid: 50 mg/5 mL"
+    ],
+    "forms": [
+      "Tablet",
+      "oral liquid"
+    ]
+  },
+  {
+    "genericName": "tropicamide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "tuberculin, purified protein derivative (PPI",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "typhoid vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ulipristal",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "urea",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "ustekinumab",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "valganciclovir",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "valproic acid (sodium valproate)",
+    "aliases": [],
+    "strengths": [
+      "Oral liquid: 200 mg/5 mL",
+      "crushable: 100 mg",
+      "enteric-coated: 200, 500 mg",
+      "injection: 100 mg/mL"
+    ],
+    "forms": [
+      "Oral liquid",
+      "crushable tablet",
+      "enteric-coated tablet",
+      "injection"
+    ]
+  },
+  {
+    "genericName": "Valsartan",
+    "aliases": [],
+    "strengths": [
+      "40 mg",
+      "80 mg",
+      "160 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "valsartan + amlodipine + hydrochlorothiazide",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "vancomyeit",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "varenicline",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "varicella vacoine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "vecuronium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "verapami",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "verapamil",
+    "aliases": [],
+    "strengths": [
+      "Immediate-release: 40, 80, 120 mg",
+      "extended-release: 120, 180, 240 mg"
+    ],
+    "forms": [
+      "Immediate-release tablet",
+      "extended-release tablet"
+    ]
+  },
+  {
+    "genericName": "vinblastine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "vincristine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Vinorelbine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Vitamin D3",
+    "aliases": [
+      "Cholecalciferol"
+    ],
+    "strengths": [
+      "1000 IU",
+      "50000 IU"
+    ],
+    "forms": [
+      "Tablet",
+      "Capsule"
+    ]
+  },
+  {
+    "genericName": "voriconazole",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Warfarin",
+    "aliases": [],
+    "strengths": [
+      "1 mg",
+      "2 mg",
+      "5 mg"
+    ],
+    "forms": [
+      "Tablet"
+    ]
+  },
+  {
+    "genericName": "water for injection",
+    "aliases": [],
+    "strengths": [
+      "2 mL, 5 mL, 10 mL ampoules"
+    ],
+    "forms": [
+      "Ampoule"
+    ]
+  },
+  {
+    "genericName": "xylometazoiine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "yellow fever vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "zidovudine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "Zinc sulfate",
+    "aliases": [],
+    "strengths": [
+      "20 mg",
+      "50 mg"
+    ],
+    "forms": [
+      "Tablet",
+      "Syrup"
+    ]
+  },
+  {
+    "genericName": "zine sulfate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "zoledronic acic",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘empagitiozin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘glucose",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘meglumine iotroxate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘meningococcal meningitis vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘mercaptopurine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘methotrexate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘multiple micronutrient supplement",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘mumps vaccine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘mupirocin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘oxamniquine",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘sodium hydrogen carbonate",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘spectinomycin",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘suramin sodium",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "‘whole blood",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  },
+  {
+    "genericName": "“HI",
+    "aliases": [],
+    "strengths": [],
+    "forms": []
+  }
+]

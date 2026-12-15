@@ -1,0 +1,11 @@
+MediAssist AI — medicine catalogue update
+Source: National Essential Medicines List 2025 extraction workbook.
+Existing catalogue records retained: 100
+Workbook index entries reviewed/imported: 346
+Structured dosage entries: 91
+Unique catalogue records after merge: 503
+
+The workbook is an OCR extraction from a scanned source. Some index names require manual verification.
+Strengths and dosage forms are populated only where the structured dosage sheet provides them.
+The workbook does not provide complete patient-specific dosing regimens. No dosing schedules were invented.
+Check the original source and product label before prescribing.

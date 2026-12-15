@@ -1,0 +1,13 @@
+name = "mediassist-final-github"
+main = "worker.js"
+compatibility_date = "2025-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+SUPABASE_URL = "https://lpjzmdtqcuvkdauhmias.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_U8bIENjAHcsQRfJHcHBL5Q_fbGIsgf6"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
