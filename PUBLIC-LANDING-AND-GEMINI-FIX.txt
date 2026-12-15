@@ -1,0 +1,16 @@
+MediAssist routing and Gemini integration update
+
+- index.html is now the public landing page.
+- app.html is the clinical workspace (the previous full clinical index.html).
+- Landing page Open Workspace buttons navigate to /app.html.
+- Gemini Clinical Decision Support mounts beside the Examination Findings field.
+- Gemini requests use same-origin POST /api/clinical-support and /api/drug-safety-check.
+- Cloudflare Worker routes in worker.js serve these endpoints.
+
+Cloudflare deployment requirements:
+1. Deploy this repository as a Cloudflare Worker using the included wrangler.toml (not a static-only upload).
+2. Set GEMINI_API_KEY as an encrypted Worker secret. Optional GEMINI_MODEL defaults to gemini-2.5-flash.
+3. Ensure the configured Supabase URL and public key match the same Supabase project used by login.
+4. Redeploy after changing files or secrets.
+
+Never put GEMINI_API_KEY in browser files. Gemini output is advisory and requires clinician review.
