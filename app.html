@@ -1754,7 +1754,15 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-    }
+    }   
+    /* Phone only: one full-width field per row in medicine cards */
+    @media screen and (max-width:640px) {
+      .med-card { padding:14px 12px; }
+      .med-card .field-grid-3 { grid-template-columns:minmax(0,1fr)!important; gap:16px; }
+      .med-card .field-grid-3 > .field { grid-column:1 / -1!important; min-width:0; }
+      .med-card .field label { font-size:14px; }
+      .med-card .field input, .med-card .field select { width:100%; min-height:50px; font-size:16px; border-radius:12px; }
+          }
   </style>
 
   <script src="/supabase-client.js"></script>
