@@ -5005,162 +5005,198 @@
         })});
         const data=await res.json(); if(!res.ok) throw new Error(data.error||('HTTP '+res.status));
       
-        // Render Gemini response as a readable clinical report
+        // Compact Gemini AI Drug Safety Report
         out.replaceChildren();
 
-        const report = typeof data === 'string'
-          ? (() => {
-              try { return JSON.parse(data); }
-              catch { return { assessment: data }; }
-            })()
-          : data;
+        let report = data;
 
-        const titleCase = key => String(key)
-          .replace(/[_-]/g, ' ')
-          .replace(/\b\w/g, c => c.toUpperCase());
-
-        const addText = (parent, tag, value, style = {}) => {
-          const el = document.createElement(tag);
-          el.textContent = String(value);
-          Object.assign(el.style, style);
-          parent.appendChild(el);
-          return el;
-        };
+        if (typeof report === 'string') {
+          try { report = JSON.parse(report); }
+          catch { report = { assessment: report }; }
+        }
 
         const wrapper = document.createElement('div');
         Object.assign(wrapper.style, {
           display: 'grid',
-          gap: '12px',
+          gap: '10px',
           width: '100%'
         });
 
-        addText(wrapper, 'h3', 'Gemini AI Drug Safety Report', {
-          margin: '0',
-          fontSize: '18px',
+        const add = (parent, tag, value, styles = {}) => {
+          const el = document.createElement(tag);
+          el.textContent = String(value);
+          Object.assign(el.style, styles);
+          parent.appendChild(el);
+          return el;
+        };
+
+        add(wrapper, 'h3', 'Drug Safety Summary', {
+          margin: '4px 0',
+          fontSize: '17px',
           color: '#172554'
         });
 
-        addText(wrapper, 'p',
-          'Clinical review of the submitted medicines and patient information.',
-          { margin: '0', color: '#64748b', fontSize: '13px' }
-        );
+        const findings = [];
 
-        const ignored = new Set([
-          'success', 'status', 'message', 'error'
-        ]);
+        const walk = (obj, path = '') => {
+          if (obj === null || obj === undefined) return;
 
-        const important = /interaction|contraindication|allerg|pregnan|lactat|warning|risk|finding|recommend|assessment|severity|monitor|action|explanation|summary|result|medicine|drug|condition/i;
+          if (Array.isArray(obj)) {
+            obj.forEach(item => walk(item, path));
+            return;
+          }
 
-        const renderValue = (key, value, depth = 0) => {
-          if (value === null || value === undefined || value === '') return;
-          if (ignored.has(String(key).toLowerCase())) return;
+          if (typeof obj !== 'object') return;
 
-          const card = document.createElement('section');
-          Object.assign(card.style, {
-            padding: '14px',
+          const keys = Object.keys(obj).map(k => k.toLowerCase());
+
+          const isFinding =
+            (keys.some(k => /severity|risk_level/.test(k)) &&
+             keys.some(k => /medicine|drug|interaction|contraindication|condition/.test(k))) ||
+            keys.some(k => /interaction_details|contraindication_details/.test(k));
+
+          if (isFinding) {
+            findings.push({ ...obj, _path: path });
+            return;
+          }
+
+          Object.entries(obj).forEach(([key, value]) => {
+            if (!['success', 'status', 'message', 'error'].includes(key.toLowerCase())) {
+              walk(value, path ? path + ' ' + key : key);
+            }
+          });
+        };
+
+        walk(report);
+
+        const getValue = (obj, patterns) => {
+          for (const [key, value] of Object.entries(obj)) {
+            if (patterns.some(p => p.test(key)) &&
+                value !== null && value !== undefined && value !== '') {
+              return Array.isArray(value)
+                ? value.map(x => typeof x === 'object' ? JSON.stringify(x) : x).join(', ')
+                : typeof value === 'object' ? JSON.stringify(value) : String(value);
+            }
+          }
+          return '';
+        };
+
+        const renderGroup = (heading, items, color) => {
+          if (!items.length) return;
+
+          const section = document.createElement('section');
+          Object.assign(section.style, {
+            padding: '12px',
             border: '1px solid #e2e8f0',
-            borderRadius: '11px',
-            background: '#fff',
-            borderLeft: important.test(key)
-              ? '4px solid #6366f1'
-              : '1px solid #e2e8f0'
+            borderLeft: '4px solid ' + color,
+            borderRadius: '10px',
+            background: '#fff'
           });
 
-          addText(card, 'h4', titleCase(key), {
-            margin: '0 0 9px',
+          add(section, 'h4', heading, {
+            margin: '0 0 8px',
             fontSize: '14px',
             color: '#1e293b'
           });
 
-          if (Array.isArray(value)) {
-            if (!value.length) return;
-            value.forEach((item, index) => {
-              if (typeof item === 'object' && item !== null) {
-                const sub = document.createElement('div');
-                sub.style.marginTop = '9px';
-                addText(sub, 'strong', `Finding ${index + 1}`, {
-                  display: 'block',
-                  marginBottom: '7px',
-                  color: '#334155'
-                });
-                Object.entries(item).forEach(([k, v]) =>
-                  renderValue(k, v, depth + 1)
-                );
-                card.appendChild(sub);
-              } else {
-                addText(card, 'p', '• ' + item, {
-                  margin: '6px 0',
-                  fontSize: '13px',
-                  lineHeight: '1.6',
-                  color: '#475569'
-                });
-              }
-            });
-          } else if (typeof value === 'object') {
-            Object.entries(value).forEach(([k, v]) =>
-              renderValue(k, v, depth + 1)
-            );
-          } else {
-            const text = String(value);
-            const level = text.toLowerCase();
+          items.forEach(item => {
+            const medicines = getValue(item, [/medicine/, /drug/]);
+            const severity = getValue(item, [/severity/, /risk_level/]);
+            const reason = getValue(item, [/explanation/, /description/, /reason/, /risk/]);
+            const condition = getValue(item, [/condition/, /comorbid/, /patient_factor/]);
+            const recommendation = getValue(item, [/recommendation/, /action/, /management/]);
 
-            const severity = /critical|contraindicated|major|high/.test(level);
-            const moderate = /moderate/.test(level);
+            const line = [
+              medicines,
+              condition ? 'Patient condition: ' + condition : '',
+              reason,
+              recommendation ? 'Action: ' + recommendation : ''
+            ].filter(Boolean).join(' — ');
 
-            addText(card, 'p', text, {
-              margin: '0',
-              fontSize: '13px',
-              lineHeight: '1.65',
-              whiteSpace: 'pre-wrap',
-              overflowWrap: 'anywhere',
-              color: '#334155',
-              fontWeight: /severity/i.test(key) ? '700' : '400'
-            });
+            const row = document.createElement('div');
+            row.style.marginTop = '8px';
 
-            if (/severity/i.test(key)) {
-              addText(card, 'span', text.toUpperCase(), {
+            if (severity) {
+              add(row, 'span', severity.toUpperCase(), {
                 display: 'inline-block',
-                marginTop: '8px',
-                padding: '5px 10px',
+                padding: '3px 8px',
+                marginBottom: '5px',
                 borderRadius: '20px',
-                background: severity ? '#fee2e2' :
-                  moderate ? '#ffedd5' : '#dcfce7',
-                color: severity ? '#991b1b' :
-                  moderate ? '#9a3412' : '#166534',
+                background: /contraindicated|critical|major|high/i.test(severity)
+                  ? '#fee2e2' : /moderate/i.test(severity)
+                  ? '#ffedd5' : '#dcfce7',
+                color: /contraindicated|critical|major|high/i.test(severity)
+                  ? '#991b1b' : /moderate/i.test(severity)
+                  ? '#9a3412' : '#166534',
                 fontSize: '11px',
                 fontWeight: '700'
               });
             }
-          }
 
-          wrapper.appendChild(card);
+            add(row, 'p', line || 'Finding requires clinical review.', {
+              margin: '0',
+              fontSize: '13px',
+              lineHeight: '1.5',
+              color: '#334155',
+              overflowWrap: 'anywhere'
+            });
+
+            section.appendChild(row);
+          });
+
+          wrapper.appendChild(section);
         };
 
-        if (report && typeof report === 'object') {
-          Object.entries(report).forEach(([key, value]) =>
-            renderValue(key, value)
-          );
-        } else {
-          addText(wrapper, 'p', String(report), {
+        const interactions = findings.filter(item =>
+          /interaction|drug interaction/i.test(
+            JSON.stringify(item) + ' ' + item._path
+          ) &&
+          !/contraindication/i.test(JSON.stringify(item))
+        );
+
+        const contraindications = findings.filter(item =>
+          /contraindication|contraindicated/i.test(
+            JSON.stringify(item) + ' ' + item._path
+          )
+        );
+
+        const other = findings.filter(item =>
+          !interactions.includes(item) && !contraindications.includes(item)
+        );
+
+        renderGroup('Drug Interactions', interactions, '#dc2626');
+        renderGroup('Patient Contraindications', contraindications, '#d97706');
+        renderGroup('Other Safety Findings', other, '#64748b');
+
+        if (!findings.length) {
+          const text = typeof report === 'string'
+            ? report
+            : JSON.stringify(report, null, 2);
+
+          add(wrapper, 'p', text || 'No readable findings were returned. Please review the API response.', {
+            margin: '0',
+            fontSize: '13px',
+            lineHeight: '1.5',
             whiteSpace: 'pre-wrap',
-            lineHeight: '1.6'
+            overflowWrap: 'anywhere'
           });
         }
 
-        addText(wrapper, 'p',
-          'Clinical decision support only. Verify findings with current clinical references and professional judgment.',
+        add(wrapper, 'p',
+          'Clinical decision support only. Verify findings before prescribing.',
           {
-            padding: '11px',
+            margin: '0',
+            padding: '9px',
             background: '#f8fafc',
             borderRadius: '8px',
             color: '#64748b',
-            fontSize: '12px',
-            lineHeight: '1.5'
+            fontSize: '11px'
           }
         );
 
         out.appendChild(wrapper);
 
+        
       }catch(e){out.textContent='AI safety review unavailable: '+e.message;}
       finally{btn.disabled=false;}
     });
