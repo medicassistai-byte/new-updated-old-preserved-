@@ -75,6 +75,25 @@
   "#adminPanel #adminStatus{color:#64748b;font-size:13px;margin-top:10px}" +
   "@media(max-width:700px){#adminPanel{padding:10px}#adminPanel .admin-card{padding:16px;min-height:calc(100vh - 20px);border-radius:14px}#adminPanel .admin-stats{gap:8px}#adminPanel .stat{padding:11px}#adminPanel .stat span{font-size:11px}#adminPanel .stat b{font-size:21px}#adminPanel .doctor-card{padding:15px}#adminPanel .doctor-details{grid-template-columns:105px minmax(0,1fr);font-size:13px}}";
 
+  /* Attach authentication and administrator styles before showing the lock screen. */
+  document.head.appendChild(css);
+
+  /* Keep the sign-in card readable and correctly sized on phones and tablets. */
+  var responsiveAuthCss = document.createElement("style");
+  responsiveAuthCss.textContent =
+    "#authOverlay{box-sizing:border-box;min-height:100vh;min-height:100dvh}" +
+    "#authOverlay *{box-sizing:border-box}" +
+    "#authOverlay .card{max-height:calc(100vh - 40px);overflow-y:auto}" +
+    "#authOverlay .tabs{width:100%;align-items:stretch}" +
+    "#authOverlay .tabs button{min-width:0;white-space:normal;line-height:1.25}" +
+    "#authOverlay form{display:block;width:100%}" +
+    "#authOverlay input{display:block;width:100%;min-width:0;max-width:100%;min-height:46px;margin:0}" +
+    "#authOverlay .go{display:flex;width:100%;min-height:46px;white-space:normal}" +
+    "#authOverlay .foot{gap:12px;flex-wrap:wrap}" +
+    "@media(max-width:600px){#authOverlay{padding:14px;align-items:center}#authOverlay .card{max-width:440px;padding:22px 18px;border-radius:16px;max-height:calc(100dvh - 28px)}#authOverlay h1{font-size:22px}#authOverlay .tabs button{padding:11px 8px;font-size:14px}#authOverlay label{font-size:14px}#authOverlay input{font-size:16px;min-height:48px}#authOverlay .go{font-size:16px;min-height:48px}}" +
+    "@media(max-width:360px){#authOverlay{padding:10px}#authOverlay .card{padding:18px 14px}}";
+  document.head.appendChild(responsiveAuthCss);
+
   document.documentElement.classList.add("auth-pending");
 
   var overlay = null, mode = "signin"; // signin | signup | reset | newpass
@@ -150,8 +169,7 @@
       // sign-in / sign-up with session: onAuthStateChange will start the app
     }).catch(function (e) { render(friendly(e), "err"); });
   }
-
-  /* ---------- cloud sync of the app's localStorage records ---------- */
+     /* ---------- cloud sync of the app's localStorage records ---------- */
   function push(key) {
     if (!session) return;
     var v = ls.getItem(key);
@@ -285,7 +303,7 @@
       };
     });
   }
-  function loadAdminUsers() {
+     function loadAdminUsers() {
     if (!isAdmin || !session) return;
     var c = adminPanel && adminPanel.firstChild;
     if (!c) return;
@@ -333,7 +351,7 @@
     old.replaceWith(out);
     out.onclick = logout;
   }
-    function start(s, force) {
+  function start(s, force) {
     if (!s || !s.user) return;
     session = s;
     if (started && !force) return;
@@ -379,7 +397,7 @@
     }).catch(function (e) { alert("Log out did not finish. " + friendly(e)); });
   }
 
-    function init() {
+  function init() {
     if (!configured || !window.supabase) return renderSetupNeeded();
     var initialHash = location.hash;
     sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
