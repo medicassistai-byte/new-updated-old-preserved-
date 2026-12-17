@@ -43,34 +43,39 @@
     "#authOverlay .warn{background:#fff7e6;border:1px solid #f0d28a;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.5}" +
     "#authUser{color:#c7d6df;font-size:13px;align-self:center;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
 
-  css.textContent +=
-    "#adminBtn{background:#152326!important;color:#e9ffff!important;border:1px solid #315052!important;font-weight:800}" +
-    "#adminPanel{position:fixed;inset:0;z-index:100000;background:#0b1114;display:none;overflow:auto;padding:0;color:#e9f0f2;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}" +
-    "#adminPanel .admin-card{width:100%;max-width:1180px;min-height:100vh;margin:0 auto;background:#111b1f;color:#e9f0f2;border:1px solid #29383d;border-radius:0;padding:22px;box-shadow:none}" +
-    "#adminPanel .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #29383d;padding-bottom:16px}" +
-    "#adminPanel h2{margin:0;color:#31d6c3;font-size:23px}#adminPanel .admin-sub{color:#9aabb2;font-size:13px;margin-top:4px}" +
-    "#adminPanel .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}" +
-    "#adminPanel .stat{background:#152327;border:1px solid #2a4148;border-radius:13px;padding:13px}" +
-    "#adminPanel .stat span{color:#a9bac0;font-size:13px}#adminPanel .stat b{display:block;font-size:23px;color:#39d8c4;margin-top:3px}" +
-    "#adminPanel .admin-note{background:#102331;border:1px solid #25485a;color:#b9d8e8;border-radius:12px;padding:12px;margin:14px 0;font-size:13px;line-height:1.5}" +
-    "#adminPanel .admin-error{color:#ff9b9b}#adminPanel .admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}" +
-    "#adminPanel button{padding:9px 13px;border-radius:10px}#adminPanel .admin-close{background:#26363b;color:#eaf2f3}" +
-    "#adminPanel .admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#0b1215;border:1px solid #2b3b40;border-radius:14px;padding:5px;margin:16px 0}" +
-    "#adminPanel .admin-tabs button{background:transparent;color:#aab9bf;font-weight:700}#adminPanel .admin-tabs button.active{background:#1a292e;color:#f2ffff;box-shadow:0 2px 8px #0005}" +
-    "#adminPanel .admin-count{color:#a8b8be;margin:12px 0;font-size:14px}" +
-    "#adminPanel .doctor-list{display:grid;gap:13px}" +
-    "#adminPanel .doctor-card{background:#142126;border:1px solid #2b3d43;border-radius:16px;padding:17px 18px}" +
-    "#adminPanel .doctor-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;font-size:18px;font-weight:800}" +
-    "#adminPanel .status-pill{display:inline-flex;border:1px solid #43c99b;color:#70e0b2;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}" +
-    "#adminPanel .status-pill.pending{border-color:#d7ad56;color:#f1c875}#adminPanel .status-pill.rejected{border-color:#df8585;color:#ffaaaa}" +
-    "#adminPanel .doctor-details{display:grid;grid-template-columns:145px minmax(0,1fr);gap:7px 10px;font-size:14px;overflow-wrap:anywhere}" +
-    "#adminPanel .doctor-details .k{color:#9aabb2}#adminPanel .doctor-details .v{color:#e7eef0}" +
-    "#adminPanel .doctor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}" +
-    "#adminPanel .approve{background:#123b34;color:#7de2b8;border:1px solid #2b8068}#adminPanel .reject{background:#3a2022;color:#ffaaaa;border:1px solid #8e5053}" +
-    "#adminPanel .secondary{background:#26363b;color:#dce7ea}#adminPanel .empty{padding:22px;text-align:center;color:#a8b8be;border:1px dashed #3a4b50;border-radius:13px}" +
-    "@media(max-width:600px){#adminPanel .admin-card{padding:13px}#adminPanel .admin-stats{gap:7px}#adminPanel .stat{padding:10px}#adminPanel .doctor-card{padding:14px}#adminPanel .doctor-details{grid-template-columns:105px minmax(0,1fr);font-size:13px}}";
+  
+css.textContent +=
+  "#adminBtn{background:#eaf2ff!important;color:#174ea6!important;border:1px solid #c8daf8!important;font-weight:800;border-radius:10px}" +
+  "#adminBtn:hover{background:#dceaff!important}" +
+  "#adminPanel{position:fixed;inset:0;z-index:100000;background:#f3f7fc;display:none;overflow:auto;padding:24px;color:#172b4d;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+  "#adminPanel .admin-card{width:100%;max-width:1180px;min-height:calc(100vh - 48px);margin:0 auto;background:#fff;color:#172b4d;border:1px solid #dce6f2;border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(31,65,114,.10)}" +
+  "#adminPanel .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e5edf6;padding-bottom:18px}" +
+  "#adminPanel h2{margin:0;color:#174ea6;font-size:24px;font-weight:800}#adminPanel .admin-sub{color:#64748b;font-size:13px;margin-top:5px}" +
+  "#adminPanel .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}" +
+  "#adminPanel .stat{background:#f7faff;border:1px solid #dce8f7;border-radius:14px;padding:16px}" +
+  "#adminPanel .stat span{color:#64748b;font-size:13px;font-weight:600}#adminPanel .stat b{display:block;font-size:26px;color:#2563eb;margin-top:5px}" +
+  "#adminPanel .admin-note{background:#eff6ff;border:1px solid #cfe0fb;color:#315477;border-radius:12px;padding:13px 15px;margin:16px 0;font-size:13px;line-height:1.6}" +
+  "#adminPanel .admin-error{color:#b42318;background:#fff1f0;border:1px solid #ffd5d2;border-radius:10px;padding:10px;margin-top:12px}#adminPanel .admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}" +
+  "#adminPanel button{padding:10px 15px;border-radius:10px;font-weight:700;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}" +
+  "#adminPanel .admin-close{background:#fff;color:#475569;border:1px solid #d5dfeb}#adminPanel .admin-close:hover{background:#f1f5f9}" +
+  "#adminPanel .admin-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#f1f5fb;border:1px solid #e0e8f2;border-radius:13px;padding:5px;margin:20px 0}" +
+  "#adminPanel .admin-tabs button{background:transparent;color:#64748b;border:0;font-weight:700}#adminPanel .admin-tabs button.active{background:#fff;color:#1d4ed8;box-shadow:0 2px 8px rgba(30,64,175,.12)}" +
+  "#adminPanel .admin-count{color:#64748b;margin:14px 0;font-size:14px;font-weight:600}" +
+  "#adminPanel .doctor-list{display:grid;gap:14px}" +
+  "#adminPanel .doctor-card{background:#fff;border:1px solid #dce6f2;border-radius:15px;padding:19px 20px;box-shadow:0 3px 12px rgba(31,65,114,.045)}" +
+  "#adminPanel .doctor-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:18px;font-weight:800;color:#172b4d}" +
+  "#adminPanel .status-pill{display:inline-flex;border:1px solid #a7e5c5;background:#ecfdf3;color:#087443;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}" +
+  "#adminPanel .status-pill.pending{border-color:#f4d28a;background:#fffaeb;color:#9a6700}#adminPanel .status-pill.rejected{border-color:#f3b4b4;background:#fff1f1;color:#b42318}" +
+  "#adminPanel .doctor-details{display:grid;grid-template-columns:145px minmax(0,1fr);gap:9px 12px;font-size:14px;overflow-wrap:anywhere}" +
+  "#adminPanel .doctor-details .k{color:#64748b}#adminPanel .doctor-details .v{color:#243b5a;font-weight:500}" +
+  "#adminPanel .doctor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}" +
+  "#adminPanel .approve{background:#e8f7ef;color:#087443;border:1px solid #a7e5c5}#adminPanel .approve:hover{background:#d4f2e2}" +
+  "#adminPanel .reject{background:#fff1f1;color:#b42318;border:1px solid #f3b4b4}#adminPanel .reject:hover{background:#ffe1e1}" +
+  "#adminPanel .secondary{background:#eff6ff;color:#1d4ed8;border:1px solid #c8daf8}#adminPanel .secondary:hover{background:#dceaff}" +
+  "#adminPanel .empty{padding:24px;text-align:center;color:#64748b;background:#f8fbff;border:1px dashed #cbd8e8;border-radius:13px}" +
+  "#adminPanel #adminStatus{color:#64748b;font-size:13px;margin-top:10px}" +
+  "@media(max-width:700px){#adminPanel{padding:10px}#adminPanel .admin-card{padding:16px;min-height:calc(100vh - 20px);border-radius:14px}#adminPanel .admin-stats{gap:8px}#adminPanel .stat{padding:11px}#adminPanel .stat span{font-size:11px}#adminPanel .stat b{font-size:21px}#adminPanel .doctor-card{padding:15px}#adminPanel .doctor-details{grid-template-columns:105px minmax(0,1fr);font-size:13px}}";
 
-  document.head.appendChild(css);
   document.documentElement.classList.add("auth-pending");
 
   var overlay = null, mode = "signin"; // signin | signup | reset | newpass
