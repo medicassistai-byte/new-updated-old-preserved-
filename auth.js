@@ -43,8 +43,7 @@
     "#authOverlay .warn{background:#fff7e6;border:1px solid #f0d28a;border-radius:10px;padding:12px;font-size:13.5px;line-height:1.5}" +
     "#authUser{color:#c7d6df;font-size:13px;align-self:center;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
 
-  
-css.textContent +=
+  css.textContent +=
   "#adminBtn{background:#eaf2ff!important;color:#174ea6!important;border:1px solid #c8daf8!important;font-weight:800;border-radius:10px}" +
   "#adminBtn:hover{background:#dceaff!important}" +
   "#adminPanel{position:fixed;inset:0;z-index:100000;background:#f3f7fc;display:none;overflow:auto;padding:24px;color:#172b4d;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}" +
