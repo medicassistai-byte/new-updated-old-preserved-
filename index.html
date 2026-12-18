@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426"><link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content="MediAssist — a modern clinical workspace for patient documentation, symptoms, medicines and AI-assisted clinical support. Installable and works offline.">
+<title>MediAssist — Smarter clinical decisions</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#0d2038;--line:#1c3857;--muted:#a8bad0;--white:#f5f9ff;--blue:#4d9dff;--cyan:#55e0dc}*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#12365b 0,transparent 34%),radial-gradient(ellipse at 5% 45%,#10294a 0,transparent 30%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.5px}.mark{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,#3b91ff,#53d9d1);display:grid;place-items:center;color:#06182b;font-size:23px;box-shadow:0 8px 30px #328dff55}.links{display:flex;gap:28px;color:#c2d0e1;font-size:14px}.links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:12px 19px;font-weight:750;font-size:14px;transition:.2s}.nav-cta,.primary{background:linear-gradient(110deg,#438eff,#47c9e5);color:#06172b;box-shadow:0 10px 30px #2389ee35}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero{padding:94px 0 78px;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#7fe4e0;background:#55e0dc12;border:1px solid #55e0dc35;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}.dot{width:7px;height:7px;background:#5be0c8;border-radius:50%;box-shadow:0 0 12px #5be0c8}.hero h1{font-size:clamp(42px,5.6vw,69px);line-height:1.05;letter-spacing:-3.2px;margin:22px 0 20px}.gradient{background:linear-gradient(100deg,#fff 8%,#81baff 55%,#5ce0d6);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;color:#b7c8dc;max-width:590px;line-height:1.75}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{padding:15px 21px}.secondary{border:1px solid #49617d;background:#10243b;color:#e9f2ff}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#9fb2c9;font-size:12px}.trust span:before{content:'✓';color:#63dfce;margin-right:7px;font-weight:900}.visual{position:relative;min-width:0}.visual-frame{padding:12px;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff18,#ffffff05);border-radius:24px;box-shadow:0 30px 90px #0008;transform:rotate(1deg)}.visual-frame img{display:block;width:100%;height:auto;border-radius:15px;background:#fff}.float-card{position:absolute;left:-28px;bottom:28px;padding:14px 17px;border:1px solid #ffffff24;background:#102843ed;backdrop-filter:blur(15px);border-radius:15px;box-shadow:0 14px 40px #0006;font-size:13px}.float-card b{display:block;font-size:15px}.float-card small{color:#a8bad0}.section{padding:75px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.kicker{color:#65d9dc;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:12px 0}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112943,#0a1b30);min-height:190px}.ico{width:43px;height:43px;border-radius:13px;background:#438eff20;color:#78b5ff;display:grid;place-items:center;font-size:22px;margin-bottom:17px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:#a8bad0;font-size:13px}.preview{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.preview-card{border:1px solid var(--line);border-radius:20px;background:#0d2038;padding:14px}.preview-card img{display:block;width:100%;height:auto;border-radius:12px}.preview-copy h2{font-size:38px;letter-spacing:-1.5px;line-height:1.15}.checks{padding:0;list-style:none;color:#c4d2e3}.checks li{margin:11px 0}.checks li:before{content:'✓';color:#5de0ce;font-weight:900;margin-right:10px}.cta-band{margin:50px 0 75px;padding:42px;border-radius:24px;border:1px solid #2b5d83;background:radial-gradient(ellipse at 90% 0,#1a5480 0,transparent 45%),linear-gradient(110deg,#102d4a,#0b1e34);display:flex;align-items:center;justify-content:space-between;gap:24px}.cta-band h2{font-size:30px;line-height:1.2;margin:0 0 8px}.cta-band p{margin:0;color:#b3c5d9}.footer{border-top:1px solid #ffffff16;padding:28px 0 35px;color:#92a8c1;font-size:13px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:#bfe1ff}.disclaimer{font-size:11px;color:#849bb5;margin-top:17px;max-width:900px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0 55px;gap:35px}.visual{max-width:650px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,1fr)}.preview{grid-template-columns:1fr}.preview-copy{order:-1}.links{gap:14px}.float-card{left:-5px}}@media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.nav{height:68px}.links{display:none}.nav-cta{padding:10px 13px;font-size:12px}.brand{font-size:18px}.mark{width:36px;height:36px}.hero h1{letter-spacing:-2px}.lead{font-size:16px}.grid{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px;min-height:175px}.feature h3{font-size:15px}.feature p{font-size:12px}.section{padding:55px 0}.preview-copy h2{font-size:31px}.cta-band{padding:26px;display:block}.cta-band .btn{margin-top:20px}.trust{gap:12px}.float-card{bottom:12px;padding:10px 12px}}@media(max-width:370px){.grid{grid-template-columns:1fr}.nav-cta{font-size:11px;padding:9px}}
+
+/* Responsive animated MediAssist device previews */
+.device-showcase{min-width:0;position:relative;padding:12px 0 4px;transform:none!important}
+.showcase-label{display:flex;align-items:center;gap:9px;color:#8ee9e2;font-size:11px;font-weight:850;letter-spacing:1.15px;margin:0 0 15px 8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#60e3c7;box-shadow:0 0 13px #60e3c7;flex:none}
+.device-stage{display:grid;grid-template-columns:minmax(0,1fr) 156px;align-items:end;gap:13px;min-width:0}
+.laptop-device{min-width:0;position:relative;padding:9px 9px 11px;border:1px solid #8ba6c8;background:linear-gradient(145deg,#dce8f6,#657b98 48%,#d5e1ef);border-radius:15px 15px 8px 8px;box-shadow:0 25px 55px #0008, inset 0 1px 2px #fff;}
+.laptop-camera{position:absolute;top:3px;left:50%;width:4px;height:4px;border-radius:50%;background:#20344c;transform:translateX(-50%);z-index:2}
+.laptop-screen{overflow:hidden;border-radius:7px;background:#071426;border:1px solid #263d59;aspect-ratio:16/10;position:relative}
+.screen-topbar{height:21px;background:#0a1b30;border-bottom:1px solid #25415e;display:flex;align-items:center;gap:4px;padding:0 8px;color:#c7d7e9;font-size:7px;position:relative;z-index:1}
+.screen-topbar>span{width:5px;height:5px;border-radius:50%;background:#e28a85}.screen-topbar>span:nth-child(2){background:#e7c36d}.screen-topbar>span:nth-child(3){background:#66c99b}.screen-topbar b{margin-left:6px;font-weight:600;opacity:.8}
+.screen-window{height:calc(100% - 21px);overflow:hidden;background:#fff}
+.screen-track{display:flex;flex-direction:column;animation:desktopTour 34s linear infinite;will-change:transform}
+.screen-slide{width:100%;height:clamp(170px,20vw,290px);flex:none;overflow:hidden;background:#fff}
+.screen-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.laptop-base{height:9px;width:112%;margin-left:-6%;background:linear-gradient(#cbd7e5,#778ba4 65%,#344b66);border-radius:0 0 15px 15px;box-shadow:0 9px 14px #0006;position:relative}
+.laptop-base:after{content:"";position:absolute;top:0;left:38%;width:24%;height:3px;background:#71859d;border-radius:0 0 5px 5px}
+.phone-device{width:100%;max-width:156px;justify-self:end;position:relative;padding:7px 5px 8px;border-radius:25px;background:linear-gradient(145deg,#dce5f1,#647b97 45%,#d9e2ed);border:1px solid #a9bbd0;box-shadow:0 22px 48px #0009;}
+.phone-screen{height:auto;aspect-ratio:9/18.8;border-radius:19px;overflow:hidden;background:#fff;position:relative;border:2px solid #152b45}
+.phone-island{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);width:43px;height:10px;background:#071426;border-radius:20px}
+.phone-track{display:flex;flex-direction:column;animation:mobileTour 39s linear infinite;will-change:transform}
+.phone-slide{height:325px;width:100%;flex:none;overflow:hidden;background:#fff}
+.phone-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.phone-button{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:26px;height:3px;background:#52657b;border-radius:4px}
+.device-caption{display:flex;justify-content:space-between;gap:12px;margin:14px 5px 0;color:#91a9c4;font-size:9px;font-weight:800;letter-spacing:1px}
+.preview-hint{text-align:center;color:#91a9c4;font-size:11px;margin:8px 0 0}
+@keyframes desktopTour{0%,5%{transform:translateY(0)}95%,100%{transform:translateY(-50%)}}
+@keyframes mobileTour{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(-50%)}}
+.device-showcase:hover .screen-track,.device-showcase:hover .phone-track{animation-play-state:paused}
+.workspace-shot{overflow:hidden;position:relative;padding:12px}.workspace-shot img{width:100%;display:block;border-radius:11px}.shot-label{color:#a8bad0;font-size:11px;margin:9px 3px 1px}
+@media(max-width:1100px){.hero{gap:30px;grid-template-columns:1fr 1fr}.device-stage{grid-template-columns:minmax(0,1fr) 132px;gap:10px}.phone-device{max-width:132px}.phone-slide{height:calc(132px * 2.08)}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:62px 0 58px;gap:30px}.hero>div:first-child{max-width:720px}.device-showcase{width:100%;max-width:680px;margin:0 auto}.device-stage{grid-template-columns:minmax(0,1fr) 160px}.phone-device{max-width:160px}.phone-slide{height:calc(160px * 2.08)}.screen-slide{height:clamp(190px,34vw,280px)}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:44px 0 48px;gap:28px}.hero h1{font-size:clamp(39px,11vw,55px);line-height:1.06;letter-spacing:-2.2px}.lead{font-size:15px;line-height:1.7}.actions{gap:10px}.btn{padding:13px 15px;font-size:13px}.device-showcase{padding-top:3px}.showcase-label{font-size:9px;margin-bottom:12px}.device-stage{grid-template-columns:minmax(0,1fr) 112px;gap:8px;align-items:center}.laptop-device{padding:6px 6px 8px;border-radius:10px 10px 5px 5px}.laptop-screen{aspect-ratio:1.35/1}.screen-topbar{height:15px;padding:0 5px;gap:3px}.screen-topbar>span{width:4px;height:4px}.screen-topbar b{font-size:5px}.screen-window{height:calc(100% - 15px)}.screen-slide{height:clamp(145px,48vw,205px)}.laptop-base{height:7px}.phone-device{max-width:112px;padding:5px 4px 7px;border-radius:20px}.phone-screen{border-radius:15px}.phone-slide{height:calc(112px * 2.08)}.phone-island{top:8px;width:32px;height:8px}.phone-button{bottom:2px;width:20px}.device-caption{font-size:7px;letter-spacing:.7px;margin-top:11px}.preview-hint{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{min-width:0}.preview-copy h2{font-size:30px}}
+@media(max-width:380px){.device-stage{grid-template-columns:minmax(0,1fr) 94px;gap:6px}.phone-device{max-width:94px}.phone-slide{height:calc(94px * 2.08)}.screen-slide{height:145px}.device-caption{font-size:6px}.nav-cta{font-size:10px;padding:9px 10px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.screen-track,.phone-track{animation:none!important}.device-showcase:hover .screen-track,.device-showcase:hover .phone-track{animation:none!important}}
+
+
+
+/* Readability refinement: enlarge the real app content inside both device screens */
+@media(min-width:851px){
+  .hero{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:34px}
+  .device-stage{grid-template-columns:minmax(0,1fr) 184px;gap:15px}
+  .phone-device{max-width:184px}
+  .phone-slide{height:calc(184px * 2.08)}
+  .screen-slide img{transform:scale(1.28);transform-origin:center top}
+  .phone-slide img{transform:scale(1.12);transform-origin:center top}
+}
+@media(min-width:1101px){
+  .device-showcase{margin-right:-14px}
+  .device-stage{grid-template-columns:minmax(0,1fr) 196px;gap:17px}
+  .phone-device{max-width:196px}
+  .phone-slide{height:calc(196px * 2.08)}
+  .screen-slide img{transform:scale(1.38);transform-origin:center top}
+  .phone-slide img{transform:scale(1.16);transform-origin:center top}
+}
+@media(max-width:850px){
+  .device-stage{grid-template-columns:minmax(0,1fr) 176px;gap:12px}
+  .phone-device{max-width:176px}
+  .phone-slide{height:calc(176px * 2.08)}
+  .screen-slide img{transform:scale(1.22);transform-origin:center top}
+  .phone-slide img{transform:scale(1.1);transform-origin:center top}
+}
+@media(max-width:600px){
+  .device-stage{grid-template-columns:minmax(0,1fr) 124px;gap:9px}
+  .phone-device{max-width:124px}
+  .phone-slide{height:calc(124px * 2.08)}
+  .screen-slide img{transform:scale(1.18);transform-origin:center top}
+  .phone-slide img{transform:scale(1.08);transform-origin:center top}
+}
+@media(max-width:380px){
+  .device-stage{grid-template-columns:minmax(0,1fr) 104px;gap:7px}
+  .phone-device{max-width:104px}
+  .phone-slide{height:calc(104px * 2.08)}
+}
+
+
+/* Smooth motion: animations start only after images are ready, pause when off-screen */
+[hidden]{display:none!important}
+button.btn{font:inherit;cursor:pointer;border:0}
+.screen-track,.phone-track{animation-play-state:paused;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(0,0,0)}
+.device-showcase.is-live .screen-track,.device-showcase.is-live .phone-track{animation-play-state:running}
+.device-showcase.is-live.is-off .screen-track,.device-showcase.is-live.is-off .phone-track{animation-play-state:paused}
+.laptop-screen,.phone-screen{contain:paint}
+.section,.cta-band,.footer{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* Works offline highlight */
+.trust span.off{color:#8ee9e2;border-color:#2a6f74;background:#0b2f3d}
+.offline-band{display:flex;gap:22px;align-items:flex-start;margin:6px 0 10px;padding:30px;border:1px solid #2a6f74;border-radius:22px;background:linear-gradient(135deg,#0b2f3d,#0d2038 70%)}
+.offline-band .off-ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,#3b91ff,#55e0dc);color:#05213a}
+.offline-band h2{margin:6px 0 10px;font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.6px}
+.offline-band p{margin:0 0 14px;color:var(--muted);max-width:760px}
+.offline-band ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#d6e6f7;font-size:14.5px}
+.offline-band li:before{content:"\2713";color:var(--cyan);font-weight:800;margin-right:9px}
+@media(max-width:600px){.offline-band{display:block;padding:22px}.offline-band .off-ico{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="/landing.html"><span class="mark">✚</span><span>MediAssist</span></a><nav class="links" aria-label="Main navigation"><a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a></nav><a class="nav-cta" href="/app.html">Open MediAssist <span>→</span></a></header>
+<main>
+<section class="wrap hero"><div><span class="eyebrow"><i class="dot"></i> Clinical workspace · AI-assisted tools</span><h1>Smarter clinical decisions.<br><span class="gradient">Better patient care.</span></h1><p class="lead">A connected clinical workspace for patient documentation, symptoms and signs, medicine information and AI-assisted clinical support — designed to help clinicians work with clarity.</p><div class="actions"><a class="btn primary" href="/app.html">Open MediAssist <span>↗</span></a><a class="btn secondary" href="#features">Explore features <span>↓</span></a><button type="button" class="btn secondary" id="installBtn" hidden>Install app <span>⤓</span></button></div><div class="trust"><span>Clinical documentation</span><span>Medicine support</span><span>English & Urdu</span><span class="off">Works offline</span></div></div><div class="visual device-showcase" aria-label="Animated previews of the MediAssist laptop and mobile workspace">
+  <div class="showcase-label"><span class="live-dot"></span> EXPLORE THE MEDIASSIST WORKSPACE</div>
+  <div class="device-stage">
+    <div class="laptop-device">
+      <div class="laptop-camera"></div>
+      <div class="laptop-screen">
+        <div class="screen-topbar"><span></span><span></span><span></span><b>MediAssist · Clinical workspace</b></div>
+        <div class="screen-window" aria-label="Automatically scrolling laptop preview">
+          <div class="screen-track laptop-track"><div class="screen-slide"><img src="/lp-l1.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l2.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l3.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l4.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l5.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l1.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l2.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l3.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l4.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div><div class="screen-slide"><img src="/lp-l5.webp" width="1100" height="540" alt="MediAssist desktop workspace screen" loading="eager" decoding="async"></div></div></div></div><div class="laptop-base"></div></div>
+    <div class="phone-device">
+      <div class="phone-island"></div>
+      <div class="phone-screen" aria-label="Automatically scrolling mobile preview">
+        <div class="phone-track"><div class="phone-slide"><img src="/lp-p1.webp" width="600" height="1234" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p2.webp" width="600" height="1221" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p3.webp" width="600" height="1232" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p4.webp" width="600" height="1224" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p5.webp" width="600" height="1203" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p6.webp" width="600" height="1216" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p1.webp" width="600" height="1234" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p2.webp" width="600" height="1221" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p3.webp" width="600" height="1232" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p4.webp" width="600" height="1224" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p5.webp" width="600" height="1203" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div><div class="phone-slide"><img src="/lp-p6.webp" width="600" height="1216" alt="MediAssist mobile app screen" loading="eager" decoding="async"></div></div></div><div class="phone-button"></div>
+    </div>
+  </div>
+  <div class="device-caption"><span>DESKTOP WORKSPACE</span><span>MOBILE EXPERIENCE</span></div>
+  <p class="preview-hint">A preview of real MediAssist screens · Scrolls automatically</p>
+</div>
+</section>
+<section class="wrap" id="offline"><div class="offline-band"><div class="off-ico" aria-hidden="true">⚡</div><div><span class="kicker">Works offline too</span><h2>No internet? Keep working.</h2><p>After your first login, MediAssist keeps working without internet: patients, appointments, prescriptions, medicine search, symptoms &amp; signs, billing, expenses and PDF downloads. Your changes are saved on your device and sync automatically when you are back online.</p><ul><li>Install it like an app on your phone, tablet or laptop (iPhone: Share, then Add to Home Screen)</li><li>This page and the workspace both open offline once installed</li><li>AI support, email and password changes, and account deletion need internet</li></ul></div></div></section>
+<section class="section" id="features"><div class="wrap"><div class="section-head"><span class="kicker">Built for clinical workflows</span><h2>Essential tools, in one place.</h2><p>Move from patient information to clinical documentation and medicine review without juggling disconnected tools.</p></div><div class="grid"><article class="feature"><div class="ico">✧</div><h3>AI clinical support</h3><p>AI-assisted clinical summaries and decision-support prompts for clinician review.</p></article><article class="feature"><div class="ico">⌁</div><h3>Symptoms & signs</h3><p>Structured clinical assessment tools to help organize findings and considerations.</p></article><article class="feature"><div class="ico">✚</div><h3>Medicine checker</h3><p>Medication information and safety prompts to support careful prescription review.</p></article><article class="feature"><div class="ico">▤</div><h3>Patient documentation</h3><p>Keep patient details, clinical notes and prescription workflows together.</p></article></div></div></section>
+<section class="section" id="workspace"><div class="wrap preview"><div class="preview-card workspace-shot"><img src="/lp-l2.webp" width="1100" height="540" alt="MediAssist clinical decision support workspace" loading="lazy"><div class="shot-label">MediAssist · Clinical decision support</div></div><div class="preview-copy"><span class="kicker">A focused workspace</span><h2>Spend less time switching. Focus more on care.</h2><p class="muted">MediAssist brings core clinical tasks into a single interface, with responsive access on desktop and mobile.</p><ul class="checks"><li>Patient and clinical note workflow</li><li>Symptoms, signs and assessment tools</li><li>Medicine search and safety support</li><li>Prescription and Urdu instruction support</li></ul><a class="btn primary" href="/app.html">Enter your workspace →</a></div></div></section>
+<section class="wrap" id="support"><div class="cta-band"><div><h2>Ready to open MediAssist?</h2><p>Continue to the existing clinical workspace and its available tools.</p></div><a class="btn primary" href="/app.html">Open MediAssist <span>↗</span></a></div></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footrow"><div><b style="color:#edf6ff">MediAssist</b><br>Developed by Dr Usama Muslim, MBBS</div><div>Support: <a href="https://wa.me/923409345980">WhatsApp 03409345980</a> · <a href="mailto:usamamuslim2020@gmail.com">Email</a></div></div><p class="disclaimer">Clinical decision-support and AI-generated content are advisory only. They do not replace professional judgment, examination, verified clinical references or independent medication review. Clinicians remain responsible for diagnosis and treatment decisions.</p><p style="margin:18px 0 0">© <span id="year"></span> MediAssist. All rights reserved.</p></div></footer>
+<script>
+(function(){
+  document.getElementById('year').textContent=new Date().getFullYear();
+  var show=document.querySelector('.device-showcase'),started=false;
+  function go(){ if(!started){started=true;show.classList.add('is-live');} }
+  var first=[show.querySelector('.screen-slide img'),show.querySelector('.phone-slide img')].filter(Boolean);
+  Promise.all(first.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve();})).then(function(){requestAnimationFrame(go);});
+  setTimeout(go,3000);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){show.classList.toggle('is-off',!e[0].isIntersecting);},{threshold:0.05}).observe(show);}
+  document.addEventListener('visibilitychange',function(){show.classList.toggle('is-off',document.hidden);});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});});
+  }
+  var dp,btn=document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.hidden=false;});
+  btn.addEventListener('click',function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;btn.hidden=true;});});
+  window.addEventListener('appinstalled',function(){btn.hidden=true;});
+})();
+</script>
+</body></html>
