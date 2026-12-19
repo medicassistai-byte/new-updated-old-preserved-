@@ -44,7 +44,7 @@
   });
   </script>
   <link rel="apple-touch-icon" href="/icon-192.png">
-  <title>MediAssist Ai — Clinical Management &amp; Smart Prescription Suite</title>
+  <title>MediAssist AI — Clinical Management &amp; Smart Prescription Suite</title>
   <meta name="theme-color" content="#0E1430">
   <style>
     /* ==========================================================================
@@ -2758,7 +2758,7 @@
                 <h2>Clinic Workspace Plan &amp; Subscription</h2>
                 <span class="badge ok">Active Clinical Edition</span>
               </div>
-              <p class="sub">Your MediAssist Ai clinical workspace includes unlimited local patient records, 20 A4 prescription letterheads, automated Urdu directions, and drug interaction screening.</p>
+              <p class="sub">Your MediAssist AI clinical workspace includes unlimited local patient records, 20 A4 prescription letterheads, automated Urdu directions, and drug interaction screening.</p>
               <div class="two-col">
                 <div class="clinical-box">
                   <h3>Individual Clinician Plan</h3>
@@ -2845,7 +2845,7 @@
                ================================================================== -->
           <section class="view-panel" id="view-support-access" data-view="support-access">
             <div class="card">
-              <h2>MediAssist Ai — Clinical Governance &amp; Support</h2>
+              <h2>MediAssist AI — Clinical Governance &amp; Support</h2>
               <p class="sub">MediAssist Ai is a clinician-facing workflow and prescription drafting assistant. It is not an autonomous diagnostic or prescribing system. Always verify patient allergies, renal/hepatic dosing, pregnancy status, and official drug monographs before signing.</p>
               <div class="two-col">
                 <div class="clinical-box">
@@ -2879,7 +2879,7 @@
         </main>
 
         <footer class="app-footer">
-          MediAssist Ai · Clinical Management &amp; Smart Prescription Workspace · Clinician Drafting &amp; Safety Aid
+          MediAssist AI · Clinical Management &amp; Smart Prescription Workspace · Clinician Drafting &amp; Safety Aid
         </footer>
       </div>
     </div>
@@ -2903,7 +2903,7 @@
   <!-- Admin Overview Modal -->
   <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-dialog">
-      <h3 id="adminModalTitle">MediAssist Ai — Admin Console</h3>
+      <h3 id="adminModalTitle">MediAssist AI — Admin Console</h3>
       <p id="adminModalSummary">Clinician workspace active.</p>
       <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12.5px">
         <div id="adminModalDetails"></div>
@@ -2918,8 +2918,8 @@
   <!-- Install App Modal -->
   <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
     <div class="modal-dialog">
-      <h3 id="installModalTitle">Install MediAssist Ai App</h3>
-      <p>Install MediAssist Ai on your desktop or mobile home screen for instant full-screen clinic access:</p>
+      <h3 id="installModalTitle">Install MediAssist AI App</h3>
+      <p>Install MediAssist AI on your desktop or mobile home screen for instant full-screen clinic access:</p>
       <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155">
         <li><strong>Chrome / Edge (Desktop):</strong> Click the <em>Install</em> icon in the browser address bar or Menu → <em>Save and share → Install page as app</em>.</li>
         <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.</li>
@@ -3330,7 +3330,7 @@
          5. TOPBAR CONTROLS: NOTIFICATIONS, LANGUAGE, ADMIN, INSTALL, LOG OUT
          ======================================================================== */
       const NOTIFS = [
-        { title: "Welcome to MediAssist Ai", desc: "Enter your credentials in Doctor Profile to personalize all 20 A4 prescription templates." },
+        { title: "Welcome to MediAssist AI", desc: "Enter your credentials in Doctor Profile to personalize all 20 A4 prescription templates." },
         { title: "Clinical Safety Engine Active", desc: "Automatic allergy, pregnancy, renal eGFR, and interaction checks are enabled." }
       ];
 
@@ -3473,7 +3473,7 @@
       });
       $("unlockSessionBtn").addEventListener("click", () => {
         $("lockScreen").classList.remove("open");
-        toast("Welcome back to MediAssist Ai.");
+        toast("Welcome back to MediAssist AI.");
       });
 
       /* ========================================================================
@@ -4823,7 +4823,7 @@
         const doc = new window.jspdf.jsPDF({ orientation: landscape ? "landscape" : "portrait" });
         if (!doc.autoTable) { toast("PDF tool did not load. Check your internet and reload."); return null; }
         doc.setFontSize(15); doc.text(pdfText(title), 14, 16);
-        doc.setFontSize(9); doc.text(pdfText(`${val("dName") || "MediAssist Ai"} | Generated ${new Date().toLocaleString()}`), 14, 22);
+        doc.setFontSize(9); doc.text(pdfText(`${val("dName") || "MediAssist AI"} | Generated ${new Date().toLocaleString()}`), 14, 22);
         return doc;
       }
       function tablePdf(title, head, rows, file, foot) {
