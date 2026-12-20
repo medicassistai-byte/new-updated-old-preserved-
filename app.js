@@ -1859,24 +1859,12 @@
       }
       async function savePdf(doc, filename) {
         const capacitor = window.Capacitor;
-        const nativeApp = !!(capacitor && typeof capacitor.getPlatform === "function" && capacitor.getPlatform() !== "web");
-        const filesystem = capacitor && capacitor.Plugins && capacitor.Plugins.Filesystem;
-        const share = capacitor && capacitor.Plugins && capacitor.Plugins.Share;
-        if (nativeApp && filesystem && typeof filesystem.writeFile === "function") {
+        const nativeApp = !!(capacitor && typeof capacitor.isNativePlatform === "function" && capacitor.isNativePlatform());
+        const nativePdf = window.MediAssistNativePDF;
+        if (nativeApp && nativePdf && typeof nativePdf.save === "function") {
           try {
-            const path = "MediAssist/" + filename;
-            const dataUri = doc.output("datauristring");
-            const base64 = dataUri.substring(dataUri.indexOf(",") + 1);
-            const saved = await filesystem.writeFile({ path, data: base64, directory: "DOCUMENTS", recursive: true });
-            if (share && typeof share.share === "function") {
-              let fileUrl = saved && saved.uri;
-              if (typeof filesystem.getUri === "function") {
-                const located = await filesystem.getUri({ path, directory: "DOCUMENTS" });
-                fileUrl = located && located.uri || fileUrl;
-              }
-              if (fileUrl) await share.share({ title: "MediAssist PDF", text: filename, url: fileUrl, dialogTitle: "Save or share PDF" });
-              else toast("PDF saved in your device Documents/MediAssist folder.");
-            } else toast("PDF saved in your device Documents/MediAssist folder.");
+            await nativePdf.save(doc.output("datauristring"), filename);
+            toast("PDF ready. Choose where to save or share it.");
             return;
           } catch (error) {
             console.error("MediAssist native PDF save failed:", error);
