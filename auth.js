@@ -18,7 +18,7 @@
   function publicAppUrl(path) {
     var base = location.protocol === "capacitor:" || location.protocol === "ionic:" || !!window.__TAURI_INTERNALS__
       ? "https://getmediassist.online" : location.origin;
-    return base.replace(/\\/$/, "") + path;
+    return (base.endsWith("/") ? base.slice(0, -1) : base) + path;
   }
 
   function friendly(err) {
