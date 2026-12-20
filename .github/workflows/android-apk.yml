@@ -3,6 +3,9 @@ name: Build MediAssist Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cross-platform-fixes
 
 permissions:
   contents: read
