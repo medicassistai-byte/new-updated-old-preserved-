@@ -160,8 +160,8 @@
     go.disabled = true;
     var p;
     if (mode === "signin") p = sb.auth.signInWithPassword({ email: email, password: pass });
-    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + "/app.html", data: doctorMeta } });
-    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app.html?reset=1" });
+    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: "https://getmediassist.online/app.html", data: doctorMeta } });
+    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: "https://getmediassist.online/app.html?reset=1" });
     else p = sb.auth.updateUser({ password: pass });
     p.then(function (r) {
       if (r.error) throw r.error;
