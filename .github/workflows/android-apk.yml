@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 esbuild
 
       - name: Prepare MediAssist website files
         run: |
@@ -38,6 +38,9 @@ jobs:
             ! -name 'package-lock.json' \
             ! -name 'capacitor.config.json' \
             -exec cp -v {} www/ \;
+
+      - name: Bundle native PDF bridge
+        run: npx esbuild native-pdf.js --bundle --format=iife --outfile=www/native-pdf.js
 
       - name: Configure MediAssist
         run: |
