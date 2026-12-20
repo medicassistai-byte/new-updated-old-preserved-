@@ -2,10 +2,18 @@
 // Shared clinical prompts, response normalization, and Supabase token verification
 // used by both Netlify Functions (Node) and Cloudflare Pages Functions (Edge).
 
+const API_CORS_HEADERS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "authorization, content-type, apikey, x-client-info",
+  "access-control-max-age": "86400"
+};
+
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
+      ...API_CORS_HEADERS,
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       ...extraHeaders
@@ -407,6 +415,9 @@ class GoogleGenAI {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/") && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: API_CORS_HEADERS });
+    }
     if (pathname === "/api/clinical-support") {
       return handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
     }
