@@ -35,7 +35,7 @@
 
   // Use the current origin on the website; packaged Capacitor apps must call the deployed Cloudflare Worker.
   window.MediAssistApiUrl = function (path) {
-    const native = location.protocol === "capacitor:" || location.protocol === "ionic:" ||
+    const native = location.protocol === "capacitor:" || location.protocol === "ionic:" || !!window.__TAURI_INTERNALS__ ||
       (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
     const base = native ? "https://mediassist-ai.medicassist-ai.workers.dev" : location.origin;
     return base.replace(/\\/$/, "") + (path.charAt(0) === "/" ? path : "/" + path);
