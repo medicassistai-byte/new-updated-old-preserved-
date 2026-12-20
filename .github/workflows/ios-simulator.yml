@@ -1,0 +1,52 @@
+name: Build MediAssist iOS App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cross-platform-installers
+
+permissions:
+  contents: read
+
+jobs:
+  ios-simulator:
+    runs-on: macos-latest
+    steps:
+      - name: Check out MediAssist
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Capacitor iOS tools
+        run: npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/ios@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest sharp esbuild
+      - name: Prepare MediAssist web app
+        run: |
+          mkdir -p www assets
+          find . -maxdepth 1 -type f ! -name "package.json" ! -name "package-lock.json" ! -name "capacitor.config.json" -exec cp -v {} www/ \;
+          node -e "require('sharp')('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
+          npx esbuild native-pdf.js --bundle --format=iife --outfile=www/native-pdf.js
+      - name: Configure Capacitor
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          { "appId": "com.mediassist.ai", "appName": "MediAssist", "webDir": "www" }
+          EOF
+      - name: Create iOS project and apply icons
+        run: |
+          npx cap add ios
+          npx capacitor-assets generate --ios --assetPath assets --iconBackgroundColor "#102b3f" --splashBackgroundColor "#102b3f"
+          npx cap sync ios
+      - name: Build iOS Simulator app
+        run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -configuration Release -derivedDataPath build/ios CODE_SIGNING_ALLOWED=NO build
+      - name: Package iOS Simulator app
+        run: |
+          mkdir -p release
+          ditto -c -k --sequesterRsrc --keepParent build/ios/Build/Products/Release-iphonesimulator/App.app release/MediAssist-iOS-Simulator.zip
+      - name: Upload iOS Simulator build
+        uses: actions/upload-artifact@v5
+        with:
+          name: MediAssist-iOS-Simulator
+          path: release/MediAssist-iOS-Simulator.zip
+          if-no-files-found: error
+          retention-days: 14
