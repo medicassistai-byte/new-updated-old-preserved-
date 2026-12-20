@@ -16,7 +16,7 @@
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function publicAppUrl(path) {
-    var base = location.protocol === "capacitor:" || location.protocol === "ionic:"
+    var base = location.protocol === "capacitor:" || location.protocol === "ionic:" || !!window.__TAURI_INTERNALS__
       ? "https://getmediassist.online" : location.origin;
     return base.replace(/\\/$/, "") + path;
   }
