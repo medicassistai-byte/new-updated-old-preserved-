@@ -33,6 +33,14 @@
     document.head.appendChild(style);
   }
 
+  // Use the current origin on the website; packaged Capacitor apps must call the deployed Cloudflare Worker.
+  window.MediAssistApiUrl = function (path) {
+    const native = location.protocol === "capacitor:" || location.protocol === "ionic:" ||
+      (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform());
+    const base = native ? "https://mediassist-ai.medicassist-ai.workers.dev" : location.origin;
+    return base.replace(/\\/$/, "") + (path.charAt(0) === "/" ? path : "/" + path);
+  };
+
   async function postJsonEndpoint(endpointName, payload) {
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
       throw new Error("You are currently offline. Gemini AI requires an internet connection; offline medicines search and prescription printing remain available.");
@@ -41,7 +49,7 @@
       ? await window.MediAssistAuth.headers({ "Content-Type": "application/json" })
       : { "Content-Type": "application/json" };
 
-    const urls = [`/api/${endpointName}`]; // Cloudflare only, so the real error is shown
+    const urls = [window.MediAssistApiUrl(`/api/${endpointName}`)];
     let lastError = null;
 
     for (let i = 0; i < urls.length; i++) {
