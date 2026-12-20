@@ -41,7 +41,7 @@
       ? await window.MediAssistAuth.headers({ "Content-Type": "application/json" })
       : { "Content-Type": "application/json" };
 
-    const urls = [`/api/${endpointName}`]; // Cloudflare only, so the real error is shown
+    const urls = [`https://getmediassist.online/api/${encodeURIComponent(endpointName)}`]; // Use the deployed API from the Android WebView.
     let lastError = null;
 
     for (let i = 0; i < urls.length; i++) {
