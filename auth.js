@@ -17,7 +17,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function publicAppUrl(path) {
     var base = location.protocol === "capacitor:" || location.protocol === "ionic:" || !!window.__TAURI_INTERNALS__
-      ? "https://getmediassist.online" : location.origin;
+      ? "https://mediassist-ai.medicassist-ai.workers.dev" : location.origin;
     return (base.endsWith("/") ? base.slice(0, -1) : base) + path;
   }
 
