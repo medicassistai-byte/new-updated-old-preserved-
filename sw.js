@@ -1,9 +1,9 @@
 /* MediAssist Ai - offline support. Change VERSION after every deploy so phones refresh their saved files. */
-const VERSION = "mediassist-v23-offline";
+const VERSION = "mediassist-v24-cross-platform";
 /* Needed to open the app: saved at install. Bigger files are saved quietly afterwards so they never slow the first visit. */
 const CORE = [
   "/", "/index.html", "/landing.html", "/app", "/app.html", "/app.css", "/app.js", "/app2.js", "/manifest.json",
-  "/ai-support.js", "/auth.js", "/supabase-config.js", "/supabase-client.js", "/medsearch.js",
+  "/ai-support.js", "/auth.js", "/native-pdf-bridge.js", "/supabase-config.js", "/supabase-client.js", "/medsearch.js",
   "/navigation-and-new-prescription.css",
   "/symptoms-signs-addon.js", "/duration-urdu-addon.js",
   "/header-urdu-instructions-addon.js", "/profile-patient-clear-addon.js",
