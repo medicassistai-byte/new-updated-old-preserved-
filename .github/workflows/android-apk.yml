@@ -3,6 +3,9 @@ name: Build MediAssist Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - android-apk-fixes
 
 permissions:
   contents: read
@@ -42,11 +45,6 @@ jobs:
       - name: Bundle native PDF bridge
         run: npx esbuild native-pdf.js --bundle --format=iife --outfile=www/native-pdf.js
 
-      - name: Generate MediAssist Android launcher icons
-        run: |
-          mkdir -p assets
-          node -e "require('sharp')('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
-          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#102b3f' --splashBackgroundColor '#102b3f'
       - name: Configure MediAssist
         run: |
           cat > capacitor.config.json <<'EOF'
@@ -59,6 +57,12 @@ jobs:
 
       - name: Create Android project
         run: npx cap add android
+
+      - name: Generate MediAssist Android launcher icons
+        run: |
+          mkdir -p assets
+          node -e "require('sharp')('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#102b3f' --splashBackgroundColor '#102b3f'
 
       - name: Prepare Android project
         run: npx cap sync android
