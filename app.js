@@ -1727,7 +1727,18 @@
           if (item) {
             loadArchivedPrescription(item);
             switchView("prescriptions", "print");
-            setTimeout(() => window.print(), 120);
+            setTimeout(async () => {
+              try {
+                if (window.MediAssistNativePDF && typeof window.MediAssistNativePDF.printCurrentPage === "function") {
+                  await window.MediAssistNativePDF.printCurrentPage("MediAssist Prescription");
+                } else {
+                  window.print();
+                }
+              } catch (error) {
+                console.error("MediAssist print failed:", error);
+                toast("Could not open the print dialog: " + (error && error.message ? error.message : "Please try again."));
+              }
+            }, 350);
           }
           return;
         }
