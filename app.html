@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1430">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MediAssist AI">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/manifest.json">
+  <script>document.documentElement.classList.add("auth-pending");document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script>
+<style>html.auth-pending body>*:not(#authOverlay):not(#bootSplash):not(script):not(style){display:none!important}</style>
+<script>
+  /* Capture the install prompt as early as possible so the Install button can use it */
+  window.__installPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__installPrompt = e; });
+  window.addEventListener("appinstalled", function () { window.__installPrompt = null; });
+  </script>
+  <script>
+  /* If the screen is still blank after 8 seconds, offer a one-tap repair instead of a white screen */
+  setTimeout(function () {
+    var h = document.documentElement;
+    if (!h.classList.contains("auth-pending") || document.getElementById("authOverlay")) return;
+    function repair(done) {
+      var jobs = [];
+      if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+      if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }));
+      Promise.all(jobs).catch(function () {}).then(done);
+    }
+    /* First time stuck: refresh the saved app files silently (patient data is never touched) and reload. */
+    var tried = false; try { tried = !!sessionStorage.getItem("mediassistAutoRepair"); } catch (_) {}
+    if (!tried) { try { sessionStorage.setItem("mediassistAutoRepair", "1"); } catch (_) {} repair(function () { location.reload(); }); return; }
+    var d = document.createElement("div");
+    d.style.cssText = "position:fixed;inset:0;z-index:100002;background:#102b3f;color:#fff;font:15px/1.5 sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center";
+    d.innerHTML = "<b style='font-size:19px'>MediAssist is taking longer than usual</b><span>Tap Repair to refresh the saved app files. Your patient data is not deleted.</span>";
+    var b = document.createElement("button");
+    b.textContent = "Repair and reload"; b.style.cssText = "padding:12px 22px;border:0;border-radius:10px;font:700 15px sans-serif;background:#55e0dc;color:#05213a";
+    b.onclick = function () {
+      b.textContent = "Repairing...";
+      var jobs = [];
+      if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+      if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (n) { return caches.delete(n); })); }));
+      Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+    };
+    d.appendChild(b); h.appendChild(d);
+  }, 8000);
+  </script>
+  <script>
+  window.addEventListener("error", function (e) {
+    if (!e.message || /ResizeObserver/.test(e.message)) return;
+    var d = document.getElementById("errBanner");
+    if (!d) { d = document.createElement("div"); d.id = "errBanner"; d.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:100001;background:#7a1f1f;color:#fff;font:12px/1.4 sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer"; d.onclick = function () { d.remove(); }; document.documentElement.appendChild(d); }
+    d.textContent = "Script error (tap to close): " + e.message + " [" + String(e.filename || "").split("/").pop() + ":" + e.lineno + "]";
+  });
+  </script>
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <title>MediAssist AI — Clinical Management &amp; Smart Prescription Suite</title>
+  <meta name="theme-color" content="#0E1430">
+  <link rel="stylesheet" href="/app.css?v=b2440068871b">
+
+  <script defer src="/supabase-client.js"></script>
+  <script defer src="/supabase-config.js"></script>
+  <script defer src="/auth.js"></script>
+  <script>
+  /* PDF libraries load in the background AFTER the app is open, so a slow or blocked CDN can never hold up startup. */
+  window.__loadPdfLibs = function () {
+    if (window.__pdfLoading) return; window.__pdfLoading = true;
+    var urls = ["https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js", "https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"];
+    (function next(i) {
+      if (i >= urls.length) return;
+      var s = document.createElement("script"); s.src = urls[i];
+      s.onload = function () { next(i + 1); };
+      s.onerror = function () { window.__pdfLoading = false; };
+      document.head.appendChild(s);
+    })(0);
+  };
+  window.addEventListener("load", function () { setTimeout(window.__loadPdfLibs, 1500); });
+  </script>
+<script defer src="/app.js?v=1e570c2fa62b"></script>
+<script defer src="/ai-support.js"></script>
+<script defer src="/symptoms-signs-addon.js"></script>
+<script defer src="/app2.js?v=999cf0a835b3"></script>
+
+</head>
+<body>
+  <style>#bootSplash{position:fixed;inset:0;z-index:99999;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(160deg,#071426,#0b3b4a 55%,#087e82);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#bootSplash .lg{font-size:32px;font-weight:800;letter-spacing:-.5px}#bootSplash .sb{opacity:.85;font-size:16px}#bootSplash .tp{min-height:24px;font-size:15px;color:#8ee9e2;transition:opacity .35s}#bootSplash .bar{width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}#bootSplash .bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#4d9dff,#55e0dc);animation:ldrbar 1.3s ease-in-out infinite}#bootSplash .nt{opacity:.6;font-size:12.5px;margin-top:10px;max-width:320px}@keyframes ldrbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}</style>
+<div id="bootSplash" style="z-index:99998"><div class="lg">&#10010; MediAssist AI</div><div class="sb">Opening your clinical workspace&hellip;</div><div class="tp" id="bsTip">Write a prescription in seconds</div><div class="bar"><i></i></div><div class="nt">AI suggestions support the doctor and do not replace clinical judgment.</div></div>
+  <script>(function(){var T=["Write a prescription in seconds", "40 ready-made prescription designs", "AI-assisted clinical support, reviewed by you", "Medicine safety and interaction checks", "Keeps working offline after your first login"],k=0;function rot(id,tid){var t=document.getElementById(tid);return setInterval(function(){if(!document.getElementById(id)){return}k=(k+1)%T.length;t.style.opacity=0;setTimeout(function(){t.textContent=T[k];t.style.opacity=1},300)},2200)}var iv=rot("bootSplash","bsTip");setTimeout(function(){var s=document.getElementById("bootSplash");if(s)s.remove();clearInterval(iv)},12000)})()</script>
+  <div class="app-shell">
+    <!-- ========================================================================
+         STATIC LOCKED LEFT NAVY SIDEBAR (#0E1430) WITH STETHOSCOPE LOGO
+         ======================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <button type="button" class="brand-header" id="brandHomeBtn" title="Return to Dashboard">
+        <span class="brand-logo-box" aria-hidden="true">
+          <!-- Stethoscope Inline SVG Logo -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+            <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+            <circle cx="20" cy="10" r="2"/>
+          </svg>
+        </span>
+        <img src="medical-caduceus.png" alt="Medical caduceus" style="width:27px;height:27px;object-fit:contain;margin-right:7px;vertical-align:middle"><span class="brand-title">MediAssist <strong>Ai</strong></span>
+      </button>
+
+      <nav class="nav-list" id="navList">
+        <button type="button" class="nav-btn is-active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <span data-i18n="nav_dashboard">Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="doctor-profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 19.5c1.2-3.5 4-5.5 7.5-5.5s6.3 2 7.5 5.5"/><path d="M12 14v3M10.5 15.5h3"/></svg>
+          <span data-i18n="nav_doctor">Doctor Profile</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="appointments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+          <span data-i18n="nav_appointments">Appointments</span>
+          <span class="nav-badge" id="badgeAppts">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="prescriptions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+          <span data-i18n="nav_prescriptions">Prescriptions</span>
+          <span class="nav-badge" id="badgeHistory">0</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="laboratory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.8 18.3A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.7L14 9.5V3"/><path d="M7.2 14.5h9.6"/></svg>
+          <span data-i18n="nav_laboratory">Laboratory</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="billing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>
+          <span data-i18n="nav_billing">Billing</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="expenses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="M4 10h16M8 14.5h3"/><circle cx="16.5" cy="14.5" r="1"/></svg>
+          <span data-i18n="nav_expenses">Expenses</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16M7 16.5v-5M12 16.5v-9M17 16.5v-6"/></svg>
+          <span data-i18n="nav_reports">Reports</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="daily-summary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+          <span data-i18n="nav_daily">Daily Summary</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="subscription">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5v5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5v-5Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="nav_subscription">Subscription</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="activity-log">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+          <span data-i18n="nav_activity">Activity Log</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2M6.6 6.6 5.2 5.2M18.8 18.8l-1.4-1.4M6.6 17.4l-1.4 1.4M18.8 5.2l-1.4 1.4"/></svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="support-access">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12.5" width="4" height="6.5" rx="1.6"/><rect x="17.5" y="12.5" width="4" height="6.5" rx="1.6"/><path d="M19.5 19v.5a2.5 2.5 0 0 1-2.5 2.5h-3.5"/></svg>
+          <span data-i18n="nav_support">Support Access</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot" style="display:block;line-height:1.55">
+        <a href="/" style="display:block;margin-bottom:8px;color:#7bd8ce;font-weight:700">← Back to Home</a>
+        <strong style="display:block;color:#e6f5f4">Developed by Dr Usama Muslim MBBS</strong>
+        <a href="https://wa.me/923409345980" target="_blank" rel="noopener" style="color:#7bd8ce">WhatsApp: 03409345980</a><br>
+        <a href="mailto:usamamuslim2020@gmail.com" style="color:#7bd8ce">usamamuslim2020@gmail.com</a>
+        <span id="storageBadge" style="display:block;margin-top:5px">Local Ready</span>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <!-- ========================================================================
+         MAIN AREA: STATIC WHITE TOPBAR + INDEPENDENTLY SCROLLING WORKSPACE
+         ======================================================================== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="burger-btn" id="burgerBtn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="page-heading">
+            <h1 id="activeViewTitle">Dashboard</h1>
+            <span id="activeViewSubtitle">Clinic overview, metrics, and quick clinical shortcuts</span>
+          </div>
+        </div>
+
+        <div class="topbar-id" id="topbarId" title="Logged-in doctor">
+          <strong id="topbarDocName">Doctor name not set</strong>
+          <span id="topbarEmail"></span>
+        </div>
+
+        <div class="topbar-right top-actions">
+          <!-- Notifications Bell Icon + Unread Count Badge + Popover -->
+          <div class="top-icon-wrap">
+            <button type="button" class="icon-btn" id="notifToggleBtn" aria-label="Notifications" title="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 10c0-3.4 2.6-6 6-6s6 2.6 6 6v4l1.8 2.8H4.2L6 14Z"/>
+                <path d="M10 20c.5 1.2 3.5 1.2 4 0"/>
+              </svg>
+              <span class="notif-dot" id="notifCountBadge">2</span>
+            </button>
+            <div class="popover-menu" id="notifMenu" role="dialog" aria-label="Clinic notifications">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong style="font-size:13px;color:var(--navy-900)">Notifications</strong>
+                <button type="button" class="ghost" id="markNotifsReadBtn" style="padding:3px 8px;font-size:11px">Mark read</button>
+              </div>
+              <div id="notifListWrap" style="font-size:12.5px;color:var(--muted)"></div>
+            </div>
+          </div>
+
+          <!-- Language Switcher Icon + Popover (EN / UR / AR) -->
+          <div class="top-icon-wrap">
+            <button type="button" class="ghost" id="langToggleBtn" aria-label="Change language" style="height:38px;padding:0 11px">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/>
+              </svg>
+              <span id="currentLangCode">EN</span>
+            </button>
+            <div class="popover-menu lang-menu" id="langMenu" role="menu">
+              <button type="button" class="lang-option is-selected" data-lang="en"><span>English</span><small>EN</small></button>
+              <button type="button" class="lang-option" data-lang="ur"><span>اردو (Urdu)</span><small>UR</small></button>
+              <button type="button" class="lang-option" data-lang="ar"><span>العربية (Arabic)</span><small>AR</small></button>
+            </div>
+          </div>
+
+          <!-- Admin Button -->
+          <button type="button" class="admin-pill" id="adminOpenBtn" style="display:none">
+            <span class="admin-avatar" id="adminInitials">DR</span>
+            <span id="adminTopLabel">Admin</span>
+          </button>
+
+          <!-- Install App Button -->
+          <button type="button" class="secondary" id="installAppBtn" style="height:38px">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            Install App
+          </button>
+
+          <!-- Log Out Button -->
+          <button type="button" class="danger" id="logoutBtn" style="height:38px">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            Log out
+          </button>
+        </div>
+      </header>
+
+      <!-- INDEPENDENTLY SCROLLING LIGHT WORKSPACE -->
+      <div class="content-scroll" id="contentScroll">
+        <main class="workspace-container">
+          <!-- ==================================================================
+               VIEW 1: DASHBOARD (NO PRESCRIPTION DESIGNS/PREVIEW ON FRONT PAGE)
+               ================================================================== -->
+          <section class="view-panel is-active" id="view-dashboard" data-view="dashboard">
+            <!-- Top Row: 4 KPI Stat Cards -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 14.3c1.6.7 2.6 2.4 3 4.7"/></svg>
+                </div>
+                <div>
+                  <strong id="kpiRegistered">0</strong>
+                  <span>Registered</span>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+                </div>
+                <div>
+                  <strong id="kpiTodayTotal">0 / 0</strong>
+                  <span>Today / Total</span>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+                </div>
+                <div>
+                  <strong id="kpiSavedRx">0</strong>
+                  <span>Saved Prescriptions</span>
+                </div>
+              </div>
+
+              <div class="kpi-card">
+                <div class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9h.01M17.5 15h.01"/></svg>
+                </div>
+                <div>
+                  <strong id="kpiPaidPending">0 / 0</strong>
+                  <span>Paid / Pending</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Dashboard 2x2 Grid -->
+            <div class="two-col">
+              <!-- Card 1: Upcoming Appointments -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Upcoming Appointments</h2>
+                  <button type="button" class="secondary" data-jump="appointments">+ Book appointment</button>
+                </div>
+                <p class="sub">Next scheduled patient visits on your clinic calendar.</p>
+                <div id="dashApptList"></div>
+              </div>
+
+              <!-- Card 2: Quick Clinical Actions -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Quick Clinical Actions</h2>
+                  <span class="badge ok">1-Click Workflow</span>
+                </div>
+                <p class="sub">Jump directly to profile setup, patient registration, clinical assessment, safety check, or A4 print.</p>
+                <div class="btn-row">
+                  <button type="button" class="secondary" data-jump="doctor-profile">Doctor Profile</button>
+                  <button type="button" class="secondary" data-rx-jump="patients">Register Patient</button>
+                  <button type="button" class="teal" id="dashNewRxJumpBtn">New Prescription</button>
+                  <button type="button" class="secondary" data-rx-jump="clinical">Clinical Workspace</button>
+                  <button type="button" class="secondary" data-rx-jump="medicines">Safety Check</button>
+                  <button type="button" data-rx-jump="print">Print Rx</button>
+                </div>
+              </div>
+
+              <!-- Card 3: Recent Patients -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Recent Patients</h2>
+                  <button type="button" class="secondary" data-rx-jump="patients">+ Add Patient</button>
+                </div>
+                <p class="sub">Latest registered patients — click Load Rx to open in Prescriptions.</p>
+                <div id="dashPatientList"></div>
+              </div>
+
+              <!-- Card 4: Recent Activity Feed -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>Recent Activity Feed</h2>
+                  <button type="button" class="ghost" data-jump="activity-log" style="padding:5px 10px;font-size:12px">Full log</button>
+                </div>
+                <p class="sub">Chronological updates across your clinical workspace.</p>
+                <div id="dashActivityFeed"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 2: DOCTOR PROFILE (REPLACES PATIENTS IN SIDEBAR)
+               ================================================================== -->
+          <section class="view-panel" id="view-doctor-profile" data-view="doctor-profile">
+            <div class="card">
+              <div class="card-header">
+                <h2>Doctor Profile &amp; Prescription Letterhead Details</h2>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="ghost" id="clearProfileBtn">Clear Profile</button>
+                  <button type="button" id="saveProfileBtn">Save Profile</button>
+                </div>
+              </div>
+              <p class="sub">All fields start blank by default. Enter your credentials below — saved details automatically appear on every prescription template.</p>
+
+              <div class="field-grid">
+                <div class="field"><label for="dName">Doctor Name</label><input id="dName" value="" placeholder=""></div>
+                <div class="field"><label for="dDegree">Degree</label><input id="dDegree" value="" placeholder=""></div>
+                <div class="field"><label for="dDeg">Qualifications / Fellowships</label><input id="dDeg" value="" placeholder=""></div>
+                <div class="field"><label for="dReg">PMDC / Registration Number</label><input id="dReg" value="" placeholder=""></div>
+                <div class="field"><label for="dPhone">Phone Number</label><input id="dPhone" value="" placeholder=""></div>
+                <div class="field"><label for="dWhatsapp">WhatsApp Number</label><input id="dWhatsapp" value="" placeholder=""></div>
+                <div class="field"><label for="dClinic">Clinic / Hospital Name</label><input id="dClinic" value="" placeholder=""></div>
+                <div class="field"><label for="dHosp">Designation / Department</label><input id="dHosp" value="" placeholder=""></div>
+                <div class="field"><label for="dSpecialty">Primary Specialty</label><input id="dSpecialty" value="" placeholder=""></div>
+                <div class="field"><label for="dTimings">Clinic Timings</label><input id="dTimings" value="" placeholder=""></div>
+                <div class="field full"><label for="dAddr">Clinic Address</label><input id="dAddr" value="" placeholder=""></div>
+                <div class="field full">
+                  <label>Additional Specialties (multi-select)</label>
+                  <div class="safety-checks" id="doctorMultiSpecialties">
+                    <label class="safety-check"><input type="checkbox" value="General Medicine"> General Medicine</label>
+                    <label class="safety-check"><input type="checkbox" value="Internal Medicine"> Internal Medicine</label>
+                    <label class="safety-check"><input type="checkbox" value="Family Physician"> Family Physician</label>
+                    <label class="safety-check"><input type="checkbox" value="Paediatrics"> Paediatrics</label>
+                    <label class="safety-check"><input type="checkbox" value="Cardiology"> Cardiology</label>
+                    <label class="safety-check"><input type="checkbox" value="Diabetology"> Diabetology</label>
+                    <label class="safety-check"><input type="checkbox" value="Pulmonology"> Pulmonology</label>
+                    <label class="safety-check"><input type="checkbox" value="Gastroenterology"> Gastroenterology</label>
+                    <label class="safety-check"><input type="checkbox" value="Dermatology"> Dermatology</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="saveProfileBottomBtn">Save Profile</button>
+                <button type="button" class="secondary" data-rx-jump="print">Preview Letterhead on Prescription →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 3: APPOINTMENTS
+               ================================================================== -->
+          <section class="view-panel" id="view-appointments" data-view="appointments">
+            <div class="card">
+              <div class="card-header">
+                <h2>Book Clinic Appointment</h2>
+                <button type="button" id="addApptBtn">Book Appointment</button>
+              </div>
+              <div class="field-grid-3">
+                <div class="field"><label for="apptPatient">Patient Name *</label><input id="apptPatient" list="savedPatientNamesList" placeholder="Type or select patient"></div>
+                <div class="field"><label for="apptPhone">Phone / WhatsApp</label><input id="apptPhone" placeholder="e.g. 0300-0000000"></div>
+                <div class="field"><label for="apptDate">Date</label><input id="apptDate" type="date"></div>
+<div class="field">
+  <label for="apptTime">Time Slot</label>
+  <input
+    id="apptTime"
+    type="text"
+    placeholder="Enter time (e.g. 10:00)"
+    value="10:00"
+    autocomplete="off"
+  >
+  <p class="hint">Enter the appointment time manually in HH:MM format (e.g. 09:30 or 14:00).</p>
+</div>
+                <div class="field"><label for="apptType">Visit Type</label>
+                  <select id="apptType">
+                    <option>New Consultation</option>
+                    <option>Follow-up Visit</option>
+                    <option>Lab / Report Review</option>
+                    <option>Urgent Walk-in</option>
+                  </select>
+                </div>
+                <div class="field"><label for="apptStatus">Status</label>
+                  <select id="apptStatus">
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Scheduled Appointments</h2>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <select id="apptStatusFilter" style="width:auto">
+                    <option value="ALL">All statuses</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                  <input id="apptSearchInput" placeholder="Search patient..." style="width:190px">
+                </div>
+              </div>
+              <div class="dl-bar">
+                <select id="apptPeriod" aria-label="Download period"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option><option value="custom">Custom range</option></select>
+                <input id="apptFrom" type="date" aria-label="Date or start date">
+                <input id="apptTo" type="date" aria-label="End date" hidden>
+                <button type="button" class="secondary" id="apptPdfBtn">Download PDF</button>
+              </div>
+              <div id="appointmentsTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 4: PRESCRIPTIONS (4 DEDICATED SUB-TABS)
+               1. Patients | 2. Clinical Workspace | 3. Medicines & Safety | 4. Prescription & Print
+               ================================================================== -->
+          <section class="view-panel" id="view-prescriptions" data-view="prescriptions">
+            <div class="rx-subnav" role="tablist" aria-label="Prescription workflow sections">
+              <button type="button" class="rx-tab-btn is-active" data-rx-tab="patients">
+                <span class="step-num">1</span> Patients
+              </button>
+              <button type="button" class="rx-tab-btn" data-rx-tab="clinical">
+                <span class="step-num">2</span> Clinical Workspace
+              </button>
+              <button type="button" class="rx-tab-btn" data-rx-tab="medicines">
+                <span class="step-num">3</span> Medicines &amp; Safety
+              </button>
+              <button type="button" class="rx-tab-btn" data-rx-tab="print">
+                <span class="step-num">4</span> Prescription &amp; Print
+              </button>
+            </div>
+
+            <!-- SUB-TAB 1: PATIENTS (REGISTRATION, VITALS & RETURNING PATIENT DIRECTORY) -->
+            <div class="rx-subpane is-active" id="rx-pane-patients">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Patient Registration &amp; Vital Signs</h2>
+                  <div class="btn-row" style="margin-top:0">
+                    <button type="button" class="ghost" id="clearPatientFormBtn">Clear Form</button>
+                    <button type="button" id="savePatientBtn">Save Patient Record</button>
+                    <button type="button" class="secondary" data-rx-jump="clinical">Next: Clinical Workspace →</button>
+                  </div>
+                </div>
+                <p class="sub">Enter patient demographics and vitals. Saved patients can be reloaded anytime with one click.</p>
+
+                <div class="field-grid-3">
+                  <div class="field"><label for="pName">Patient Full Name *</label><input id="pName" placeholder="e.g. Ayesha Khan"></div>
+                  <div class="field"><label for="pAge">Age</label><input id="pAge" placeholder="e.g. 34 years"></div>
+                  <div class="field"><label for="pDate">Visit Date</label><input id="pDate" type="date"></div>
+                  <div class="field"><label for="pSex">Sex</label>
+                    <select id="pSex">
+                      <option value="">Select</option>
+                      <option>Male</option>
+                      <option>Female</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="pWeight">Weight (kg)</label><input id="pWeight" inputmode="decimal" placeholder="e.g. 68"></div>
+                  <div class="field"><label for="pBP">Blood Pressure (BP)</label><input id="pBP" placeholder="e.g. 120/80"></div>
+                  <div class="field"><label for="pHR">Heart Rate / Pulse (/min)</label><input id="pHR" placeholder="e.g. 78"></div>
+                  <div class="field"><label for="pSpO2">SpO₂ (%)</label><input id="pSpO2" placeholder="e.g. 98"></div>
+                  <div class="field"><label for="pTemp">Temperature (°F)</label><input id="pTemp" placeholder="e.g. 98.6"></div>
+                  <div class="field"><label for="pPhone">Phone / WhatsApp</label><input id="pPhone" placeholder="e.g. 0300-1234567"></div>
+                  <div class="field"><label for="pBlood">Blood Group</label>
+                    <select id="pBlood"><option value="">Not recorded</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+                  </div>
+                  <div class="field"><label for="pAllergies">Known Drug Allergies</label><input id="pAllergies" placeholder="e.g. Penicillin, NSAIDs"></div>
+                  <div class="field"><label for="pPregnancy">Pregnancy / Lactation</label>
+                    <select id="pPregnancy">
+                      <option value="">Not recorded</option>
+                      <option>Not pregnant</option>
+                      <option>Pregnant</option>
+                      <option>Breastfeeding</option>
+                    </select>
+                  </div>
+                  <div class="field full"><label for="pAddress">Address</label><input id="pAddress" placeholder="Street, sector, city"></div>
+                  <div class="field full"><label for="pHistory">Chronic Medical / Surgical History / Medications History / Family History</label><textarea id="pHistory" placeholder="Diabetes mellitus, hypertension, asthma, cardiac history, previous surgeries..."></textarea></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Returning Patient Search &amp; Directory</h2>
+                  <input id="patientSearchInput" placeholder="Search by patient name or phone..." style="max-width:260px">
+                </div>
+                <div id="patientDirectoryWrap"></div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 2: CLINICAL WORKSPACE (SYMPTOMS, 4-CARD PATHWAY, FINAL DX & IX LOGGER) -->
+            <div class="rx-subpane" id="rx-pane-clinical">
+              <!-- Old symptom controls removed from view; empty placeholders keep existing scripts working -->
+              <div class="card" hidden style="display:none!important">
+                <input id="symptomSearch" type="hidden"><div id="symptomMenu"></div><div id="activeSymptomChips"></div>
+              </div>
+
+              <div class="card" id="hpiBlock">
+                <div class="field" style="margin-top:12px">
+                  <label for="hpiInput">Additional History of Presenting Illness (HPI)</label>
+                  <textarea id="hpiInput" placeholder="Onset, duration, progression, severity, relieving/aggravating factors..."></textarea>
+                </div>
+              </div>
+
+              <div class="card" id="examBlock">
+                  <div class="field-grid" id="examGrid" style="display:block"><div class="field"><label for="examText">Examination Findings (O/E)</label><textarea id="examText" placeholder="General physical & systemic examination..."></textarea></div></div>
+                <div class="btn-row"><button type="button" class="secondary" data-rx-jump="medicines">Next: Medicines &amp; Safety →</button></div>
+              </div>
+
+              <!-- Gemini AI Differential Diagnosis & Management Assistant -->
+              <div class="card">
+                <div class="card-header">
+                  <h2>MediAssist AI Clinical Decision Support (Gemini AI + Local Fallback)</h2>
+                  <div class="btn-row" style="margin-top:0">
+                    <button type="button" class="secondary" id="aiDiffDxBtn">Generate AI Differential Diagnosis</button>
+                    <button type="button" class="teal" id="aiMgmtBtn">Generate AI Management Plan</button>
+                  </div>
+                </div>
+                <p class="sub">Connects to <code>window.MediAssistAI</code> / <code>/api/clinical-support</code> using current patient vitals, allergies, presenting symptoms, and HPI—with instant local clinical synthesis if offline.</p>
+                <div class="two-col">
+                  <div class="ai-box">
+                    <h3>AI Differential Diagnosis &amp; Red Flags</h3>
+                    <div id="aiDiffDxOutput" class="ai-output">Select symptoms or enter HPI above, then click <strong>Generate AI Differential Diagnosis</strong>.</div>
+                    <div class="btn-row">
+                      <button type="button" class="ghost" id="applyAiDdxBtn" style="padding:5px 10px;font-size:12px">Copy to DDx Notes</button>
+                    </div>
+                  </div>
+                  <div class="ai-box">
+                    <h3>AI Management &amp; Workup Considerations</h3>
+                    <div id="aiMgmtOutput" class="ai-output">Click <strong>Generate AI Management Plan</strong> for structured investigation and supportive care guidance.</div>
+                    <div class="btn-row">
+                      <button type="button" class="ghost" id="applyAiMgmtBtn" style="padding:5px 10px;font-size:12px">Copy to Management Plan</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>4-Card Clinical Assessment Pathway</h2>
+                <p class="sub">Select clinical prompts below to populate Examination (O/E), Differential Diagnoses (DDx), Investigations (Ix), and Management Plan.</p>
+                <div class="two-col">
+                  <div class="clinical-box">
+                    <h3>1. Examination Prompts (O/E)</h3>
+                    <div id="pathwayExamList" class="hint">Select symptoms above to view prompts.</div>
+                    <button type="button" class="secondary" id="appendExamBtn" style="margin-top:8px">Add Selected to O/E</button>
+                  </div>
+                  <div class="clinical-box">
+                    <h3>2. Differential Diagnoses (DDx)</h3>
+                    <div id="pathwayDdxList" class="hint">Select symptoms above to view prompts.</div>
+                    <button type="button" class="secondary" id="appendDdxBtn" style="margin-top:8px">Add Selected to DDx</button>
+                  </div>
+                  <div class="clinical-box">
+                    <h3>3. Investigations (Ix)</h3>
+                    <div id="pathwayIxList" class="hint">Select symptoms above to view prompts.</div>
+                    <button type="button" class="secondary" id="appendIxBtn" style="margin-top:8px">Add Selected to Ix</button>
+                  </div>
+                  <div class="clinical-box">
+                    <h3>4. Management Considerations</h3>
+                    <div id="pathwayMgList" class="hint">Select symptoms above to view prompts.</div>
+                    <button type="button" class="secondary" id="appendMgBtn" style="margin-top:8px">Add Selected to Plan</button>
+                  </div>
+                </div>
+
+                <div class="field-grid" style="margin-top:14px">
+                  <div class="field"><label for="ddxText">Working Assessment / Differentials (DDx)</label><textarea id="ddxText" placeholder="Working clinical differentials..."></textarea></div>
+                  <div class="field">
+                    <label for="ixQuickInput">Quick Add Investigation</label>
+                    <div style="display:flex;gap:8px;margin-bottom:8px">
+                      <input id="ixQuickInput" list="ixCatalogList" placeholder="Type CBC, ECG, Urine R/E, Chest X-ray...">
+                      <button type="button" class="secondary" id="addIxQuickBtn" style="flex:none">Add</button>
+                    </div>
+                    <textarea id="ixText" placeholder="Ordered investigations & notes..."></textarea>
+                  </div>
+                  <div class="field"><label for="planText">Management Plan</label><textarea id="planText" placeholder="Hydration, supportive care, monitoring, red-flag precautions..."></textarea></div>
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="card">
+                  <h2>Confirmed Final Diagnosis</h2>
+                  <p class="sub">Confirmed diagnoses print on the prescription and run against drug-disease safety checks.</p>
+                  <div style="display:flex;gap:8px">
+                    <input id="finalDxInput" placeholder="e.g. Acute bacterial pharyngitis">
+                    <button type="button" class="secondary" id="addFinalDxBtn" style="flex:none">Add</button>
+                  </div>
+                  <div id="finalDxList" class="hint" style="margin-top:8px">No confirmed diagnoses added yet.</div>
+                </div>
+
+                <div class="card">
+                  <h2>Quick Investigation Result Logger</h2>
+                  <p class="sub">Record an investigation result directly into the Laboratory log &amp; active prescription.</p>
+                  <div class="field-grid">
+                    <div class="field"><label for="quickLabName">Test Name</label><input id="quickLabName" placeholder="e.g. CBC / HbA1c"></div>
+                    <div class="field"><label for="quickLabVal">Result &amp; Status</label><input id="quickLabVal" placeholder="e.g. WBC 13,500 (High)"></div>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="secondary" id="quickLogLabBtn">Log Result to Ix &amp; Lab</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 3: MEDICINES & SAFETY (MEDICINE BUILDER + URDU + DRUG SAFETY CHECKER) -->
+            <div class="rx-subpane" id="rx-pane-medicines">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Medicines &amp; Automatic Urdu Patient Directions</h2>
+                  <div class="btn-row" style="margin-top:0">
+                    <button type="button" class="teal" id="addMedicineBtn">+ Add Medicine</button>
+                    <button type="button" class="secondary" data-rx-jump="print">Next: Prescription &amp; Print →</button>
+                  </div>
+                </div>
+                <p class="sub">Search the restored local MediAssist medicine catalog or enter a medicine manually. Plain Urdu patient instructions update automatically below each medicine.</p>
+                <div id="medicinesContainer"></div>
+                <div id="autoSafetyBox" aria-live="polite" style="margin-top:12px"></div>
+              </div>
+
+              <div class="card" id="drugSafetyPanel">
+                <div class="card-header">
+                  <h2>Clinical Drug Safety &amp; Interaction Checker</h2>
+                  <button type="button" class="secondary" id="runSafetyCheckBtn">Run Full Safety Check</button>
+                </div>
+                <p class="sub">Checks prescribed &amp; home medications against pregnancy, trimester, lactation, renal/eGFR, hepatic impairment, cardiac status, allergies, and comorbidities.</p>
+
+                <div class="field-grid-3">
+                  <div class="field"><label for="safePregnancy">Pregnancy Status</label>
+                    <select id="safePregnancy">
+                      <option value="unknown">Not recorded / unknown</option>
+                      <option value="not_pregnant">Not pregnant</option>
+                      <option value="pregnant">Pregnant</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="safeTrimester">Trimester (if pregnant)</label>
+                    <select id="safeTrimester">
+                      <option value="">N/A</option>
+                      <option value="1st">1st Trimester</option>
+                      <option value="2nd">2nd Trimester</option>
+                      <option value="3rd">3rd Trimester</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="safeLactation">Lactation / Breastfeeding</label>
+                    <select id="safeLactation">
+                      <option value="no">No</option>
+                      <option value="yes">Yes (Breastfeeding)</option>
+                    </select>
+                  </div>
+                  <div class="field"><label for="safeEgfr">eGFR (mL/min/1.73m²)</label><input id="safeEgfr" inputmode="decimal" placeholder="e.g. 55"></div>
+                  <div class="field"><label for="safeKidney">Renal Impairment</label>
+                    <select id="safeKidney"><option value="no">No</option><option value="yes">Yes</option></select>
+                  </div>
+                  <div class="field"><label for="safeLiver">Hepatic Impairment</label>
+                    <select id="safeLiver"><option value="no">No</option><option value="yes">Yes</option></select>
+                  </div>
+                  <div class="field full">
+                    <label>Comorbidities &amp; Organ Risks</label>
+                    <div class="safety-checks">
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="heart_disease"> Heart disease / Heart failure</label>
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="arrhythmia"> Arrhythmia / Long QT</label>
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="asthma"> Asthma / Bronchospasm</label>
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="peptic_ulcer"> Peptic ulcer / GI bleed</label>
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="bleeding_risk"> Bleeding risk / Anticoagulated</label>
+                      <label class="safety-check"><input type="checkbox" class="safe-cond" value="epilepsy"> Epilepsy / Seizure history</label>
+                    </div>
+                  </div>
+                  <div class="field full"><label for="safeHomeMeds">Current Home Medicines (comma or newline separated)</label><textarea id="safeHomeMeds" placeholder="e.g. Warfarin, Nitroglycerin, Aspirin..."></textarea></div>
+                </div>
+                <div id="manualSafetyResults" style="margin-top:10px"></div>
+                <div style="margin-top:12px;padding:12px;border:1px solid #d6e5e7;border-radius:12px;background:#f7fbfb">
+                  <div style="font-weight:700;margin-bottom:6px">Gemini AI Drug Safety Review</div>
+                  <p class="hint">AI review of prescribed and home medicines using your existing secured Cloudflare Worker. Review every finding clinically.</p>
+                  <button type="button" class="secondary" id="runGeminiDrugSafetyBtn">Run AI Drug Safety Review</button>
+                  <div id="geminiDrugSafetyResult" aria-live="polite" style="margin-top:10px"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>Follow-up &amp; Patient Advice</h2>
+                <div class="field-grid">
+                  <div class="field"><label for="followupInput">Follow-up Schedule</label><input id="followupInput" placeholder="e.g. Review after 5 days with CBC"></div>
+                  <div class="field"><label for="adviceInput">Precautions &amp; Return Advice</label><textarea id="adviceInput" placeholder="Return immediately if high fever persists, shortness of breath, or allergic rash develops..."></textarea></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 4: PRESCRIPTION & PRINT (20 A4 TEMPLATES + CADUCEUS EMBLEM + PRINT) -->
+            <div class="rx-subpane" id="rx-pane-print">
+              <div class="print-split-grid">
+                <!-- Left Column: 20 Design Selector & Prescription Actions -->
+                <div>
+                  <div class="card">
+                    <div class="card-header">
+                      <h2>Prescription Actions</h2>
+                      <span class="badge ok" id="designLabel">Design 1 of 20</span>
+                    </div>
+                    <p class="sub">Start a fresh prescription, archive to Prescription History, or print an A4 PDF on one or two pages.</p>
+                    <div class="btn-row">
+                      <button type="button" class="secondary" id="newRxBtn">New Prescription</button>
+                      <button type="button" class="teal" id="saveRxHistoryBtn">Save Prescription to History</button>
+                      <button type="button" class="ghost" id="splitRxBtn" aria-pressed="false" style="width:100%">Split into 2 Pages: OFF</button>
+                      <button type="button" id="printRxBtn" style="width:100%">Print / Save A4 PDF</button>
+                    </div>
+                  </div>
+
+                  <div class="card">
+                    <h2>20 A4 Prescription Templates</h2>
+                    <p class="sub">Choose between 10 Plain Clinical Letterheads and 10 Structured Medicine-Table Layouts.</p>
+                    <div class="design-grid" id="designGrid"></div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Live Scaled A4 Sheet -->
+                <div class="card" id="rxPreviewCard">
+                  <div class="card-header" style="margin-bottom:6px">
+                    <h2>Live A4 Prescription Preview</h2>
+                    <button type="button" class="ghost" id="previewRefreshBtn" style="padding:5px 10px;font-size:12px">Refresh Sheet</button>
+                  </div>
+                  <div id="rxBox">
+                    <div id="rxSheet"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 5: LABORATORY
+               ================================================================== -->
+          <section class="view-panel" id="view-laboratory" data-view="laboratory">
+            <div class="card">
+              <div class="card-header">
+                <h2>Record Laboratory / Imaging Result</h2>
+                <button type="button" id="saveLabBtn">Save Lab Result</button>
+              </div>
+              <div class="field-grid-3">
+                <div class="field"><label for="labPatient">Patient Name</label><input id="labPatient" placeholder="Defaults to active patient"></div>
+                <div class="field"><label for="labTestName">Test / Investigation Name *</label><input id="labTestName" placeholder="e.g. Complete Blood Count (CBC)"></div>
+                <div class="field"><label for="labDate">Report Date</label><input id="labDate" type="date"></div>
+                <div class="field"><label for="labCenter">Lab / Diagnostic Centre</label><input id="labCenter" placeholder="e.g. City Diagnostics"></div>
+                <div class="field"><label for="labValue">Observed Value *</label><input id="labValue" placeholder="e.g. Hb 10.4, WBC 14,200"></div>
+                <div class="field"><label for="labUnits">Units</label><input id="labUnits" placeholder="e.g. g/dL, /µL"></div>
+                <div class="field"><label for="labRange">Reference Range</label><input id="labRange" placeholder="e.g. 12.0 - 16.0"></div>
+                <div class="field"><label for="labStatus">Classification</label>
+                  <select id="labStatus">
+                    <option value="Normal">Normal</option>
+                    <option value="Abnormal">Abnormal</option>
+                    <option value="Critical">Critical</option>
+                  </select>
+                </div>
+                <div class="field full"><label for="labNotes">Clinical Interpretation</label><textarea id="labNotes" placeholder="Clinician notes..."></textarea></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Saved Investigation Results</h2>
+                <input id="labSearchInput" placeholder="Filter by test or patient..." style="max-width:240px">
+              </div>
+              <div id="labResultsWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 6: BILLING
+               ================================================================== -->
+          <section class="view-panel" id="view-billing" data-view="billing">
+            <div class="card">
+              <div class="card-header">
+                <h2>Create Clinic Invoice</h2>
+                <button type="button" id="addInvoiceBtn">Add Invoice</button>
+              </div>
+              <div class="field-grid-3">
+                <div class="field"><label for="billPatient">Patient Name *</label><input id="billPatient" placeholder="Defaults to active patient"></div>
+                <div class="field"><label for="billService">Service / Description</label><input id="billService" placeholder="e.g. Specialist Consultation + ECG"></div>
+                <div class="field"><label for="billConsultFee">Consultation Fee</label><input id="billConsultFee" type="number" min="0" step="1" placeholder="1500"></div>
+                <div class="field"><label for="billProcedureFee">Lab / Procedure Fee</label><input id="billProcedureFee" type="number" min="0" step="1" placeholder="0"></div>
+                <div class="field"><label for="billDiscount">Discount</label><input id="billDiscount" type="number" min="0" step="1" placeholder="0"></div>
+                <div class="field"><label for="billCurrency">Currency</label>
+                  <select id="billCurrency">
+                    <option value="PKR">PKR</option>
+                    <option value="USD">USD</option>
+                    <option value="AED">AED</option>
+                    <option value="GBP">GBP</option>
+                  </select>
+                </div>
+                <div class="field"><label for="billStatus">Payment Status</label>
+                  <select id="billStatus">
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                  </select>
+                </div>
+                <div class="field"><label for="billDate">Invoice Date</label><input id="billDate" type="date"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Invoices &amp; Fee Ledger</h2>
+                <span class="badge ok" id="billingTotalsBadge">Paid: 0 · Pending: 0</span>
+                <button type="button" class="secondary" id="billingPdfBtn">Download PDF</button>
+              </div>
+              <div id="billingTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 7: EXPENSES
+               ================================================================== -->
+          <section class="view-panel" id="view-expenses" data-view="expenses">
+            <div class="card">
+              <div class="card-header">
+                <h2>Log Clinic Expense</h2>
+                <button type="button" id="addExpenseBtn">Add Expense</button>
+              </div>
+              <div class="field-grid">
+                <div class="field"><label for="expTitle">Expense Description *</label><input id="expTitle" placeholder="e.g. Syringes, gloves &amp; stationery"></div>
+                <div class="field"><label for="expCategory">Category</label>
+                  <select id="expCategory">
+                    <option>Medical Supplies</option>
+                    <option>Utilities &amp; Rent</option>
+                    <option>Staff &amp; Salaries</option>
+                    <option>Equipment</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field"><label for="expAmount">Amount *</label><input id="expAmount" type="number" min="0" step="1" placeholder="1200"></div>
+                <div class="field"><label for="expDate">Date</label><input id="expDate" type="date"></div>
+                <div class="field full"><label for="expNotes">Notes (optional)</label><input id="expNotes" placeholder="Vendor or receipt reference"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Expense Ledger &amp; Net Balance</h2>
+                <span class="badge warn" id="expenseNetBadge">Expenses: 0 · Net: 0</span>
+                <button type="button" class="secondary" id="expensePdfBtn">Download PDF</button>
+              </div>
+              <div id="expenseTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 8: REPORTS
+               ================================================================== -->
+          <section class="view-panel" id="view-reports" data-view="reports">
+            <div class="card">
+              <div class="card-header">
+                <h2>Clinic Analytics &amp; Performance Report</h2>
+                <div class="btn-row" style="margin-top:0">
+                  <button type="button" class="secondary" id="exportCsvBtn">Export CSV</button>
+                  <button type="button" id="refreshReportsBtn">Refresh</button>
+                </div>
+              </div>
+              <p class="sub">Real-time clinical and financial breakdown computed from your local clinic records.</p>
+              <div id="reportsAnalyticsGrid" class="two-col"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Saved Prescription Archive</h2>
+                <input id="rxHistorySearch" placeholder="Search patient or diagnosis..." style="max-width:240px">
+              </div>
+              <p class="sub">Reload any archived prescription directly into the editor or print it on A4.</p>
+              <div id="rxHistoryTableWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 9: DAILY SUMMARY
+               ================================================================== -->
+          <section class="view-panel" id="view-daily-summary" data-view="daily-summary">
+            <div class="card">
+              <div class="card-header">
+                <h2>End-of-Day Clinical &amp; Financial Summary</h2>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <input id="summaryDateInput" type="date" style="width:auto">
+                  <button type="button" class="secondary" id="copyDailySummaryBtn">Copy Summary</button>
+                  <button type="button" class="secondary" id="summaryPdfBtn">Download PDF</button>
+                </div>
+              </div>
+              <div id="dailySummaryCards" class="two-col"></div>
+              <div class="field" style="margin-top:14px">
+                <label for="dailySummaryText">Formatted Shift Handover Report</label>
+                <textarea id="dailySummaryText" readonly style="min-height:150px;background:#F8FAFC;font-family:monospace;font-size:12.5px"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 10: SUBSCRIPTION
+               ================================================================== -->
+          <section class="view-panel" id="view-subscription" data-view="subscription">
+            <div class="card">
+              <div class="card-header">
+                <h2>Clinic Workspace Plan &amp; Subscription</h2>
+                <span class="badge ok">Active Clinical Edition</span>
+              </div>
+              <p class="sub">Your MediAssist AI clinical workspace includes unlimited local patient records, 20 A4 prescription letterheads, automated Urdu directions, and drug interaction screening.</p>
+              <div class="two-col">
+                <div class="clinical-box">
+                  <h3>Individual Clinician Plan</h3>
+                  <p class="hint"><strong>Status:</strong> Active · Local Offline-First Storage</p>
+                  <p class="hint"><strong>Included Modules:</strong> 20 A4 Rx Templates, Urdu Patient Directions, Drug Safety Checker, Lab &amp; Billing Ledgers</p>
+                </div>
+                <div class="clinical-box">
+                  <h3>Multi-Doctor Clinic Expansion</h3>
+                  <p class="hint">Need multi-station sync, role permissions, or automated WhatsApp/SMS patient reminders?</p>
+                  <div class="btn-row">
+                    <button type="button" class="secondary" data-jump="support-access">Request Clinic Upgrade</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 11: ACTIVITY LOG
+               ================================================================== -->
+          <section class="view-panel" id="view-activity-log" data-view="activity-log">
+            <div class="card">
+              <div class="card-header">
+                <h2>Workspace Audit &amp; Activity Log</h2>
+                <button type="button" class="ghost" id="clearActivityLogBtn">Clear Log</button>
+              </div>
+              <p class="sub">Automatic chronological audit log of patient registrations, appointments, saved prescriptions, invoices, and profile edits.</p>
+              <div id="activityLogWrap"></div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 12: SETTINGS
+               ================================================================== -->
+          <section class="view-panel" id="view-settings" data-view="settings">
+            <div class="card">
+              <h2>Workspace Preferences &amp; Data Backup</h2>
+              <p class="sub">Download your patients, appointments, prescriptions, labs, billing and doctor profile as a PDF record.</p>
+              <div class="btn-row">
+                <button type="button" class="secondary" id="exportBackupBtn">Download PDF Backup</button>
+                <button type="button" class="secondary" data-jump="doctor-profile">Edit Doctor Profile</button>
+              </div>
+            </div>
+          
+            <div class="card">
+              <h2>Change Email</h2>
+              <p class="sub">Current email: <strong id="currentEmailText">Loading…</strong></p>
+              <p class="sub">A confirmation link may be sent to your email. The change applies after you confirm it.</p>
+              <div class="field-grid">
+                <div class="field"><label for="newEmail">New email</label><input id="newEmail" type="email" autocomplete="email"></div>
+                <div class="field"><label for="emailCurPass">Current password</label><input id="emailCurPass" type="password" autocomplete="current-password"></div>
+              </div>
+              <div class="btn-row"><button type="button" id="changeEmailBtn">Change Email</button></div>
+            </div>
+
+            <div class="card">
+              <h2>Change Password</h2>
+              <div class="field-grid">
+                <div class="field"><label for="curPass">Current password</label><input id="curPass" type="password" autocomplete="current-password"></div>
+                <div class="field"><label for="newPass">New password (at least 8 characters)</label><input id="newPass" type="password" autocomplete="new-password"></div>
+                <div class="field"><label for="newPass2">Confirm new password</label><input id="newPass2" type="password" autocomplete="new-password"></div>
+              </div>
+              <div class="btn-row"><button type="button" id="changePassBtn">Change Password</button></div>
+            </div>
+
+            <div class="card" style="border:1px solid #e3a0a0">
+              <h2 style="color:#a83232">Delete Account</h2>
+              <p class="sub">Permanently deletes your login and all your saved records.</p>
+              <div class="btn-row"><button type="button" id="deleteAccountBtn" style="background:#b42318;color:#fff">Delete Account</button></div>
+              <div id="deleteConfirm" role="alertdialog" aria-labelledby="deleteTitle" hidden style="position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);padding:20px;overflow:auto">
+                <div style="background:#fff;color:#172b3a;max-width:420px;margin:8vh auto;border-radius:16px;padding:22px">
+                  <h2 id="deleteTitle" style="color:#b42318">⚠️ Delete your account?</h2>
+                  <p>Do you really want to delete your account? All patients, prescriptions, appointments, billing and profile data will be <strong>permanently deleted</strong>. This cannot be undone. Download a PDF backup first.</p>
+                  <div class="field"><label for="deletePass">Your password</label><input type="password" id="deletePass" autocomplete="current-password"></div>
+                  <p id="deleteMsg" role="status" style="color:#b42318"></p>
+                  <div class="btn-row"><button type="button" class="ghost" id="deleteCancel">Cancel</button><button type="button" id="deleteYes" style="background:#b42318;color:#fff">Yes, delete permanently</button></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 13: SUPPORT ACCESS
+               ================================================================== -->
+          <section class="view-panel" id="view-support-access" data-view="support-access">
+            <div class="card">
+              <h2>MediAssist AI — Clinical Governance &amp; Support</h2>
+              <p class="sub">MediAssist Ai is a clinician-facing workflow and prescription drafting assistant. It is not an autonomous diagnostic or prescribing system. Always verify patient allergies, renal/hepatic dosing, pregnancy status, and official drug monographs before signing.</p>
+              <div class="two-col">
+                <div class="clinical-box">
+                  <h3>Quick Workflow Guide</h3>
+                  <ul style="margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#334155">
+                    <li>Open <strong>Doctor Profile</strong> in the sidebar to enter your name, qualifications, PMDC, WhatsApp, and clinic address.</li>
+                    <li>Open <strong>Prescriptions</strong> and move across the 4 tabs: <strong>Patients</strong> → <strong>Clinical Workspace</strong> → <strong>Medicines &amp; Safety</strong> → <strong>Prescription &amp; Print</strong>.</li>
+                    <li>Select any of the 20 A4 templates and click <strong>Print / Save A4 PDF</strong> for clean single-page output.</li>
+                  </ul>
+                </div>
+                <div class="clinical-box">
+                  <h3>System Diagnostics</h3>
+                  <p class="hint" id="diagStorageInfo">Storage engine: Checking...</p>
+                  <p class="hint" id="diagCountsInfo">Records loaded: 0</p>
+                  <p class="hint" id="diagDoctorInfo">Doctor letterhead: Blank</p>
+                </div>
+              </div>
+            </div>
+          
+              <div class="card" id="mediassist-contact-support">
+                <h2>Contact MediAssist Support</h2>
+                <p class="sub">For technical support and account assistance.</p>
+                <div class="btn-row" style="display:flex;gap:10px;flex-wrap:wrap">
+                  <a class="primary" href="https://wa.me/923409345980" target="_blank" rel="noopener" style="text-decoration:none;padding:11px 15px;border-radius:9px">WhatsApp 03409345980</a>
+                  <a class="secondary" href="mailto:usamamuslim2020@gmail.com" style="text-decoration:none;padding:11px 15px;border-radius:9px">Email Support</a>
+                </div>
+                <p class="hint">Developed by Dr Usama Muslim MBBS</p>
+              </div>
+
+          </section>
+        </main>
+
+        <footer class="app-footer">
+          MediAssist AI · Clinical Management &amp; Smart Prescription Workspace · Clinician Drafting &amp; Safety Aid
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- New Prescription Confirmation Modal -->
+  <div class="modal-overlay" id="newRxModal" role="dialog" aria-modal="true" aria-labelledby="newRxModalTitle">
+    <div class="modal-dialog">
+      <h3 id="newRxModalTitle">Start a fresh prescription?</h3>
+      <p>This clears the active patient fields, symptoms, clinical assessment notes, and medicines. Your saved Doctor Profile, patient directory, and prescription history remain intact.</p>
+      <div class="modal-buttons">
+        <button type="button" class="ghost" id="cancelNewRxBtn">Cancel</button>
+        <button type="button" id="confirmNewRxBtn">Clear &amp; Start New</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Overview Modal -->
+  <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-dialog">
+      <h3 id="adminModalTitle">MediAssist AI — Admin Console</h3>
+      <p id="adminModalSummary">Clinician workspace active.</p>
+      <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:16px;font-size:12.5px">
+        <div id="adminModalDetails"></div>
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="secondary" id="adminEditProfileBtn">Edit Doctor Profile</button>
+        <button type="button" id="closeAdminModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Modal -->
+  <div class="modal-overlay" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-dialog">
+      <h3 id="installModalTitle">Install MediAssist AI App</h3>
+      <p>Install MediAssist AI on your desktop or mobile home screen for instant full-screen clinic access:</p>
+      <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155">
+        <li><strong>Chrome / Edge (Desktop):</strong> Click the <em>Install</em> icon in the browser address bar or Menu → <em>Save and share → Install page as app</em>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.</li>
+        <li><strong>Android (Chrome):</strong> Tap <em>⋮ Menu</em> → <em>Install app</em>.</li>
+      </ul>
+      <div class="modal-buttons">
+        <button type="button" id="closeInstallModalBtn">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Lock / Log Out Screen -->
+  <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-label="Session locked">
+    <div class="lock-card">
+      <div class="brand-logo-box" style="margin:0 auto 14px;width:48px;height:48px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px">
+          <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+          <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+          <circle cx="20" cy="10" r="2"/>
+        </svg>
+      </div>
+      <h2 style="margin:0 0 6px;font-size:21px">MediAssist <span style="color:var(--teal-400)">Ai</span></h2>
+      <p style="margin:0 0 20px;color:#CBD2E8;font-size:13.5px">Clinician session locked. Your local patient and prescription data remains safely stored on this device.</p>
+      <button type="button" class="teal" id="unlockSessionBtn" style="width:100%;padding:11px">Resume Clinical Workspace</button>
+    </div>
+  </div>
+
+  <!-- Shared Datalists -->
+  <datalist id="freqCatalogList">
+    <option value="OD">
+    <option value="BD">
+    <option value="TDS">
+    <option value="QDS">
+    <option value="HS">
+    <option value="PRN">
+    <option value="STAT">
+    <option value="Once daily">
+    <option value="Twice daily">
+    <option value="Three times daily">
+    <option value="Four times daily">
+    <option value="At bedtime">
+    <option value="As needed">
+  </datalist>
+  <datalist id="ixCatalogList"></datalist>
+  <datalist id="savedPatientNamesList"></datalist>
+
+  
+
+  
+  
+  
+
+
+  
+  
+  
+  
+  
+  
+</body>
+</html>
