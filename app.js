@@ -1857,12 +1857,35 @@
         doc.setFontSize(9); doc.text(pdfText(`${val("dName") || "MediAssist AI"} | Generated ${new Date().toLocaleString()}`), 14, 22);
         return doc;
       }
+      async function savePdf(doc, filename) {
+        try {
+          const native = window.MediAssistNativePDF &&
+            (location.protocol === "capacitor:" || location.protocol === "ionic:" ||
+             (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()));
+          if (native) {
+            await window.MediAssistNativePDF.save(doc.output("datauristring"), filename);
+            toast("PDF opened in the share sheet. Choose Save to Files or another destination.");
+            return;
+          }
+          const blob = doc.output("blob");
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url; link.download = filename; link.style.display = "none";
+          document.body.appendChild(link); link.click(); link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 30000);
+          toast("PDF download started.");
+        } catch (error) {
+          console.error("MediAssist PDF export failed:", error);
+          toast("Could not save PDF: " + (error && error.message ? error.message : "Please try again."));
+        }
+      }
+
       function tablePdf(title, head, rows, file, foot) {
         if (!rows.length) { toast("No records to download."); return; }
         const doc = newPdf(title, true); if (!doc) return;
         doc.autoTable({ startY: 27, head: [head], body: rows.map(r => r.map(pdfText)), styles: { fontSize: 9, overflow: "linebreak" } });
         if (foot) doc.autoTable({ body: foot.map(r => r.map(pdfText)), theme: "plain", styles: { fontStyle: "bold" } });
-        doc.save(`${file}-${todayISO()}.pdf`);
+        savePdf(doc, `${file}-${todayISO()}.pdf`);
       }
       const sums = (list, key) => {
         const t = {};
@@ -1887,7 +1910,7 @@
         const doc = newPdf("Daily Summary"); if (!doc) return;
         doc.setFontSize(11);
         doc.text(doc.splitTextToSize(pdfText(val("dailySummaryText")), 180), 14, 32);
-        doc.save(`daily-summary-${val("summaryDateInput") || todayISO()}.pdf`);
+        savePdf(doc, `daily-summary-${val("summaryDateInput") || todayISO()}.pdf`);
       });
 
       const isoDay = d => d.toISOString().slice(0, 10);
@@ -1931,8 +1954,7 @@
             y = doc.lastAutoTable.finalY + 4;
           });
         });
-        doc.save(`mediassist-backup-${todayISO()}.pdf`);
-        toast("PDF backup downloaded.");
+        savePdf(doc, `mediassist-backup-${todayISO()}.pdf`);
       });
 
       /* Account: change email / password */
