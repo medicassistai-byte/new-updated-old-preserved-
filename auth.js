@@ -15,6 +15,12 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function el(html) { var d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function publicAppUrl(path) {
+    var base = location.protocol === "capacitor:" || location.protocol === "ionic:"
+      ? "https://getmediassist.online" : location.origin;
+    return base.replace(/\\/$/, "") + path;
+  }
+
   function friendly(err) {
     var m = (err && err.message) || "Something went wrong. Please try again.";
     if (/invalid login/i.test(m)) return "Incorrect email or password.";
@@ -160,8 +166,8 @@
     go.disabled = true;
     var p;
     if (mode === "signin") p = sb.auth.signInWithPassword({ email: email, password: pass });
-    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + "/app.html", data: doctorMeta } });
-    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app.html?reset=1" });
+    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: publicAppUrl("/app.html"), data: doctorMeta } });
+    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: publicAppUrl("/app.html?reset=1") });
     else p = sb.auth.updateUser({ password: pass });
     p.then(function (r) {
       if (r.error) throw r.error;
