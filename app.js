@@ -1975,10 +1975,12 @@
           if (error || !data.user) throw new Error("Please log in again.");
           const check = await client.auth.signInWithPassword({ email: data.user.email, password: currentPassword });
           if (check.error) throw new Error("Current password is incorrect.");
-          const result = await client.auth.updateUser(changes, changes.email ? { emailRedirectTo: location.origin + "/app.html" } : undefined);
+          const redirectBase = (location.protocol === "capacitor:" || location.protocol === "ionic:") ? "https://getmediassist.online" : location.origin;
+          const result = await client.auth.updateUser(changes, changes.email ? { emailRedirectTo: redirectBase + "/app.html" } : undefined);
           if (result.error) throw result.error;
           fields.forEach(id => { $(id).value = ""; });
           toast(message);
+          window.setTimeout(() => location.reload(), 1400);
         } catch (e) { toast(e.message || "Could not update the account."); }
         btn.disabled = false;
       }
