@@ -18,7 +18,7 @@ try {
       btn.disabled=true; out.textContent='Sending de-identified medicine details for Gemini review…';
       try{
         const headers=window.MediAssistAuth?await window.MediAssistAuth.headers({'Content-Type':'application/json'}):{'Content-Type':'application/json'};
-        const res=await fetch('/api/drug-safety-check',{method:'POST',headers,body:JSON.stringify({
+        const res=await fetch((window.MediAssistApiUrl ? window.MediAssistApiUrl('/api/drug-safety-check') : '/api/drug-safety-check'),{method:'POST',headers,body:JSON.stringify({
           medicines:meds,home_medicines:home,allergies:document.getElementById('pAllergies')?.value||'',
           age:document.getElementById('pAge')?.value||'',sex:document.getElementById('pSex')?.value||'',
           pregnancy_status:document.getElementById('safePregnancy')?.value||'unknown',trimester:document.getElementById('safeTrimester')?.value||'',
