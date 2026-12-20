@@ -13,7 +13,7 @@ function json(data, status = 200, extraHeaders = {}) {
   });
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 
 const BASE_CLINICAL_INSTRUCTION = [
   "You support a licensed medical doctor in Pakistan.",
