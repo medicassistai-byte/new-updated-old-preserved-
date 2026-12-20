@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 esbuild
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest sharp esbuild
 
       - name: Prepare MediAssist website files
         run: |
@@ -42,6 +42,11 @@ jobs:
       - name: Bundle native PDF bridge
         run: npx esbuild native-pdf.js --bundle --format=iife --outfile=www/native-pdf.js
 
+      - name: Generate MediAssist Android launcher icons
+        run: |
+          mkdir -p assets
+          node -e "require('sharp')('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
+          npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#102b3f' --splashBackgroundColor '#102b3f'
       - name: Configure MediAssist
         run: |
           cat > capacitor.config.json <<'EOF'
