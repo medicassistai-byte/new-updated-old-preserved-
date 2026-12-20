@@ -2,6 +2,9 @@ name: Build MediAssist Desktop Apps
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - cross-platform-fixes
 
 permissions:
   contents: read
