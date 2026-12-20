@@ -112,7 +112,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p desktop-dist
-          find . -maxdepth 1 -type f ! -name 'package.json' ! -name 'package-lock.json' -exec cp -v {} desktop-dist/ \\;
+          find . -maxdepth 1 -type f ! -name 'package.json' ! -name 'package-lock.json' -exec cp -v {} desktop-dist/ \;
 
       - name: Install Tauri CLI
         run: npm install --no-save @tauri-apps/cli@^2
