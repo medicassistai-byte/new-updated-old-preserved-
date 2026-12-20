@@ -28,7 +28,7 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 esbuild
 
       - name: Prepare MediAssist website files
         run: |
@@ -48,6 +48,9 @@ jobs:
             "webDir": "www"
           }
           EOF
+
+      - name: Bundle native PDF support
+        run: npx esbuild native-pdf-bridge.src.js --bundle --format=iife --target=es2020 --outfile=www/native-pdf-bridge.js
 
       - name: Create Android project
         run: npx cap add android
