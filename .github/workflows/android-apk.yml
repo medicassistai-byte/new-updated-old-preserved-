@@ -121,7 +121,7 @@ jobs:
         run: npm install --no-save @tauri-apps/cli@^2
 
       - name: Generate MediAssist desktop icons
-        run: npx tauri icon icon-512.png
+        run: npx tauri icon icon-512.png --output src-tauri/icons
 
       - name: Build desktop application
         run: npx tauri build
