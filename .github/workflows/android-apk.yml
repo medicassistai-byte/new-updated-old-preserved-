@@ -1,0 +1,70 @@
+
+name: Build MediAssist Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download MediAssist source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Capacitor
+        run: |
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
+
+      - name: Prepare MediAssist website files
+        run: |
+          mkdir -p www
+          find . -maxdepth 1 -type f \
+            ! -name 'package.json' \
+            ! -name 'package-lock.json' \
+            ! -name 'capacitor.config.json' \
+            -exec cp -v {} www/ \;
+
+      - name: Configure MediAssist
+        run: |
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.mediassist.ai",
+            "appName": "MediAssist",
+            "webDir": "www"
+          }
+          EOF
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Prepare Android project
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload MediAssist APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediAssist-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
