@@ -77,7 +77,7 @@
   };
   window.addEventListener("load", function () { setTimeout(window.__loadPdfLibs, 1500); });
   </script>
-<script src="/native-pdf.js"></script>
+<script>if(window.Capacitor&&typeof window.Capacitor.isNativePlatform==="function"&&window.Capacitor.isNativePlatform()){var nativePdfScript=document.createElement("script");nativePdfScript.src="/native-pdf.js";document.head.appendChild(nativePdfScript);}</script>
 <script defer src="/app.js?v=1e570c2fa62b"></script>
 <script defer src="/ai-support.js"></script>
 <script defer src="/symptoms-signs-addon.js"></script>
