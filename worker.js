@@ -13,7 +13,7 @@ function json(data, status = 200, extraHeaders = {}) {
   });
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 
 const BASE_CLINICAL_INSTRUCTION = [
   "You support a licensed medical doctor in Pakistan.",
@@ -404,16 +404,28 @@ class GoogleGenAI {
   }
 }
 
+function withApiCors(response) {
+  const headers = new Headers(response.headers);
+  headers.set("Access-Control-Allow-Origin", "*");
+  headers.set("Access-Control-Allow-Methods", "POST, OPTIONS");
+  headers.set("Access-Control-Allow-Headers", "Content-Type, Authorization, apikey, x-client-info");
+  headers.set("Access-Control-Max-Age", "86400");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/") && request.method === "OPTIONS") {
+      return withApiCors(new Response(null, { status: 204 }));
+    }
     if (pathname === "/api/clinical-support") {
-      return handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
+      return withApiCors(await handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI }));
     }
     if (pathname === "/api/drug-safety-check") {
-      return handleDrugSafetyRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
+      return withApiCors(await handleDrugSafetyRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI }));
     }
-    if (pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
+    if (pathname.startsWith("/api/")) return withApiCors(json({ error: "Not found" }, 404));
     return env.ASSETS.fetch(request);
   }
 };

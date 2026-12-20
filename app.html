@@ -77,6 +77,7 @@
   };
   window.addEventListener("load", function () { setTimeout(window.__loadPdfLibs, 1500); });
   </script>
+<script defer src="/native-pdf-bridge.js"></script>
 <script defer src="/app.js?v=1e570c2fa62b"></script>
 <script defer src="/ai-support.js"></script>
 <script defer src="/symptoms-signs-addon.js"></script>
@@ -1123,8 +1124,10 @@
       <h3 id="installModalTitle">Install MediAssist AI App</h3>
       <p>Install MediAssist AI on your desktop or mobile home screen for instant full-screen clinic access:</p>
       <ul style="margin:0 0 16px;padding-left:18px;font-size:13px;color:#334155">
-        <li><strong>Chrome / Edge (Desktop):</strong> Click the <em>Install</em> icon in the browser address bar or Menu → <em>Save and share → Install page as app</em>.</li>
-        <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.</li>
+        <li><strong>Windows / macOS / Linux (Chrome or Edge):</strong> Click the <em>Install</em> icon in the address bar, or open the browser menu and choose <em>Install app</em>. A separate desktop MediAssist installer is also being prepared.</li>
+        <li><strong>macOS Safari:</strong> Use <em>File → Add to Dock</em> on supported macOS versions.</li>
+        <li><strong>Linux Firefox:</strong> Open MediAssist in Chrome or Edge for one-click PWA installation; Firefox can still use the website normally.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>. This does not require an Apple Developer account.</li>
         <li><strong>Android (Chrome):</strong> Tap <em>⋮ Menu</em> → <em>Install app</em>.</li>
       </ul>
       <div class="modal-buttons">
