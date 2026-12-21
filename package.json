@@ -64,8 +64,13 @@
       ],
       "category": "Office;MedicalSoftware;",
       "synopsis": "MediAssist clinical workspace",
-      "icon": "build/icon.png"
+      "icon": "build/icon.png",
+      "maintainer": "MediAssist <noreply@github.com>"
     },
     "artifactName": "MediAssist-${version}-${arch}.${ext}"
+  },
+  "author": {
+    "name": "MediAssist",
+    "email": "noreply@github.com"
   }
 }
