@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
       - name: Install Capacitor iOS and native PDF plugins
-        run: npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/ios@8 @capacitor/filesystem@8 @capacitor/share@8 @capgo/capacitor-printer@^8 @capacitor/assets@latest sharp esbuild
+        run: npm install && npm install --no-save @capacitor/assets@latest sharp esbuild
       - name: Prepare clinical workspace
         run: |
           mkdir -p www assets
