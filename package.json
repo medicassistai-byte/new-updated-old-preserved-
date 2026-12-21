@@ -9,6 +9,13 @@
     "check": "node --check netlify/lib/ai.mjs && node --check netlify/functions/clinical-support.mjs && node --check netlify/functions/drug-safety-check.mjs && node --check functions/api/clinical-support.js && node --check functions/api/drug-safety-check.js && node --check ai-support.js && node --check sw.js"
   },
   "dependencies": {
-    "@google/genai": "^1.0.0"
+    "@google/genai": "^1.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capgo/capacitor-printer": "^8.0.0",
+    "esbuild": "^0.25.0",
+    "sharp": "^0.34.0",
+    "@capacitor/assets": "^3.0.5"
   }
 }
