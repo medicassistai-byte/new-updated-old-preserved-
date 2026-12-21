@@ -3,6 +3,9 @@ name: Build MediAssist Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -28,7 +31,7 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capgo/capacitor-printer@8
+          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capgo/capacitor-printer@8 esbuild@^0.25 sharp@^0.34 @capacitor/assets@3.0.5
 
       - name: Prepare MediAssist website files
         run: |
@@ -49,11 +52,22 @@ jobs:
           }
           EOF
 
+      - name: Restore MediAssist Android launcher branding
+        run: |
+          mkdir -p assets
+          node --input-type=module -e "import sharp from 'sharp'; await sharp('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
+          npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --splashBackgroundColor '#071426'
+
       - name: Create Android project
         run: npx cap add android
 
       - name: Prepare Android project
         run: npx cap sync android
+
+      - name: Bundle the native PDF print bridge
+        run: |
+          npx esbuild native-pdf-bridge-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-pdf-bridge.js
+          test -s www/native-pdf-bridge.js
 
       - name: Build APK
         run: |
