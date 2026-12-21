@@ -404,10 +404,40 @@ class GoogleGenAI {
   }
 }
 
+
+async function proxySupabaseRequest(request) {
+  const incoming = new URL(request.url);
+  const upstreamPath = incoming.pathname.replace(/^\\/supabase(?=\\/|$)/, "") || "/";
+  const upstreamUrl = new URL(upstreamPath + incoming.search, "https://lpjzmdtqcuvkdauhmias.supabase.co");
+  const headers = new Headers(request.headers);
+  headers.delete("host");
+  headers.delete("content-length");
+  headers.delete("cf-connecting-ip");
+  headers.delete("cf-ipcountry");
+  const init = {
+    method: request.method,
+    headers,
+    redirect: "manual"
+  };
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    init.body = request.body;
+  }
+  const upstream = await fetch(upstreamUrl.toString(), init);
+  const responseHeaders = new Headers(upstream.headers);
+  responseHeaders.delete("content-encoding");
+  responseHeaders.delete("content-length");
+  responseHeaders.set("cache-control", "no-store");
+  return new Response(upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers: responseHeaders
+  });
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
-    if (pathname === "/api/clinical-support") {
+    if (pathname === "/supabase" || pathname.startsWith("/supabase/")) {\n      return proxySupabaseRequest(request);\n    }\n    if (pathname === "/api/clinical-support") {
       return handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
     }
     if (pathname === "/api/drug-safety-check") {
