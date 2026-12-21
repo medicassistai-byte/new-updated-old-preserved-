@@ -2378,11 +2378,13 @@
       });
 
       async function openNativePrint(jobName) {
-        const cap = window.Capacitor;
-        if (cap && typeof cap.registerPlugin === "function" && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
-          const Printer = window.__maiPrinterPlugin || (window.__maiPrinterPlugin = cap.registerPlugin("Printer"));
-          await Printer.printWebView({ name: jobName || "MediAssist Prescription" });
+        if (typeof window.__maiPrintWebView === "function") {
+          await window.__maiPrintWebView(jobName || "MediAssist Prescription");
           return;
+        }
+        const cap = window.Capacitor;
+        if (cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
+          throw new Error("MediAssist native print bridge is missing.");
         }
         window.print();
       }
