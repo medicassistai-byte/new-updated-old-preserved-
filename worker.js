@@ -425,6 +425,18 @@ export default {
       return handleDrugSafetyRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
     }
     if (pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
+
+    // Resolve clean landing-page URLs (for example /blog) to their real HTML files.
+    if (request.method === "GET" || request.method === "HEAD") {
+      const cleanPath = pathname.replace(/\\/+$/, "") || "/";
+      if (cleanPath === "/") {
+        return env.ASSETS.fetch(new Request(new URL("/index.html" + new URL(request.url).search, request.url), request));
+      }
+      if (!cleanPath.split("/").pop().includes(".")) {
+        const target = new URL(cleanPath + ".html" + new URL(request.url).search, request.url);
+        return env.ASSETS.fetch(new Request(target, request));
+      }
+    }
     return env.ASSETS.fetch(request);
   }
 };
