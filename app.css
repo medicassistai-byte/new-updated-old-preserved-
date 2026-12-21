@@ -1666,7 +1666,7 @@
        ========================================================================== */
     @media print {
       @page {
-        size: A4;
+        size: 210mm 297mm;
         margin: 0;
       }
 
@@ -1743,8 +1743,8 @@
 
       #rxBox {
         display: block !important;
-        width: 794px !important;
-        height: 1122px !important;
+        width: 210mm !important;
+        height: 297mm !important;
         margin: 0 !important;
         padding: 0 !important;
         border: 0 !important;
@@ -1754,8 +1754,8 @@
 
       :is(#rxSheet,#rxSheet2) {
         transform: none !important;
-        width: 794px !important;
-        height: 1123px !important;
+        width: 210mm !important;
+        height: 297mm !important;
       }
 
       :is(#rxSheet,#rxSheet2), :is(#rxSheet,#rxSheet2) * {
