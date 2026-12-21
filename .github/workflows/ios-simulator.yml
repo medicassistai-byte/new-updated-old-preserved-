@@ -24,7 +24,7 @@ jobs:
       - name: Prepare clinical workspace
         run: |
           mkdir -p www assets
-          find . -maxdepth 1 -type f ! -name 'package.json' ! -name 'package-lock.json' ! -name 'capacitor.config.json' -exec cp -v {} www/ \\;
+          find . -maxdepth 1 -type f ! -name 'package.json' ! -name 'package-lock.json' ! -name 'capacitor.config.json' -exec cp -v {} www/ ';'
           cp www/app.html www/index.html
           cp icon-512.png assets/icon.png
           npx esbuild native-pdf-bridge.src.js --bundle --format=iife --target=es2020 --outfile=www/native-pdf-bridge.js
