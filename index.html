@@ -241,8 +241,24 @@ button.btn{font:inherit;cursor:pointer;border:0}
   setTimeout(go,3000);
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){show.classList.toggle('is-off',!e[0].isIntersecting);},{threshold:0.05}).observe(show);}
   document.addEventListener('visibilitychange',function(){show.classList.toggle('is-off',document.hidden);});
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  /* Capacitor uses its own bundled asset loader; do not install the PWA service worker inside the native WebView. */
+  var isNativeMAI=!!(window.__MAI_NATIVE_APP || (window.Capacitor && typeof window.Capacitor.isNativePlatform==="function" && window.Capacitor.isNativePlatform()));
+  if(!isNativeMAI && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});});
+  }
+  /* Keep local HTML navigation inside the Capacitor WebView and in the same tab. */
+  if(isNativeMAI){
+    document.addEventListener('click',function(event){
+      var link=event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if(!link || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var raw=link.getAttribute('href') || '';
+      if(!raw || raw.charAt(0)==='#' || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+      var destination;
+      try{ destination=new URL(raw,location.href); }catch(_){ return; }
+      if(destination.origin!==location.origin || (link.target && link.target.toLowerCase()!=='_self')) return;
+      event.preventDefault();
+      location.href=destination.href;
+    },true);
   }
   var dp,btn=document.getElementById('installBtn');
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.hidden=false;});
