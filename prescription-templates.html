@@ -56,8 +56,8 @@ function makeRx(D) {
           const ms = medicineData(),
             dx = v("ddxText"),
             adv = [v("planText"), v("advice")].filter(Boolean).join("\n");
-          const hd = `<div class="hd"><div class="lg"></div><div class="hc"><h1 class="nm">${e(v("dName")||"Doctor Name")}</h1><div class="dg">${e(v("dDeg"))}</div><div class="sb">${e([v("dClinic"),v("dHosp")].filter(Boolean).join(" · "))}</div><div class="sb"><b>${[v("dPhone")?"Mob: "+e(v("dPhone")):"",v("dReg")?"PMDC No: "+e(v("dReg")):""].filter(Boolean).join(" | ")}</b></div></div></div>`;
-          const sex = v("pSex") || "Male / Female",
+          const hd = `<div class="hd"><div class="lg"></div><div class="hc"><h1 class="nm">${e(v("dName"))}</h1><div class="dg">${e(v("dDeg"))}</div><div class="sb">${e([v("dClinic"),v("dHosp")].filter(Boolean).join(" · "))}</div><div class="sb"><b>${[v("dPhone")?"Mob: "+e(v("dPhone")):"",v("dReg")?"PMDC No: "+e(v("dReg")):""].filter(Boolean).join(" | ")}</b></div></div></div>`;
+          const sex = v("pSex") || "",
             wt = v("pWeight") ? v("pWeight") + " kg" : "",
             dt = "";
           const pt = tab ? `<div class="pt" style="display:block"><div class="rw">${F("Name:",v("pName"))}${F("Age:",v("pAge"))}${F("Sex:",v("pSex"))}${F("Date:",dt)}</div><div class="rw" style="margin-top:7px">${F("Address / Phone:",v("pAddress"))}${F("Allergies:",v("safetyAllergies"))}</div><div class="chips">${F("BP",v("pBP"),"mmHg")}${F("HR",v("pHR"),"/min")}${F("SpO₂",v("pSpO2"),"%")}${F("Temp",v("pTemp"),"°F")}${F("Weight",v("pWeight"),"kg")}</div></div>` :
