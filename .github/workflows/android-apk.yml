@@ -39,7 +39,12 @@ jobs:
           {
             "appId": "com.mediassist.ai",
             "appName": "MediAssist",
-            "webDir": "www"
+            "webDir": "www",
+            "plugins": {
+              "CapacitorHttp": {
+                "enabled": true
+              }
+            }
           }
           EOF
       - name: Create Android project and icons
