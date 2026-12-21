@@ -153,6 +153,29 @@ button.btn{font:inherit;cursor:pointer;border:0}
   .nav .mobile-nav summary{width:34px;height:34px}
 }
 
+/* Balanced responsive header: keep the brand, links and CTA in separate flex columns. */
+.nav{position:relative;z-index:1000;display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);min-width:0;min-height:78px}
+.nav .brand{flex:0 0 auto;white-space:nowrap}
+.nav .links{display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:center;gap:clamp(12px,1.35vw,21px);font-size:13px;white-space:nowrap}
+.nav .links a{display:inline-flex;align-items:center;min-height:42px}
+.desktop-more{position:relative;flex:0 0 auto}
+.desktop-more>summary{list-style:none;cursor:pointer;color:#c2d0e1;border:1px solid #365575;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700;white-space:nowrap;background:#10243b}
+.desktop-more>summary::-webkit-details-marker{display:none}
+.desktop-more-links{position:absolute;right:0;top:calc(100% + 9px);width:260px;padding:8px;display:grid;gap:3px;border:1px solid #2a4968;border-radius:14px;background:#0b1d33;box-shadow:0 18px 45px #0009}
+.desktop-more-links a{padding:10px 12px;border-radius:8px;font-size:13px;color:#d7e6f6}
+.desktop-more-links a:hover{background:#173653;color:#fff}
+.nav .nav-cta{flex:0 0 auto;margin-left:4px;white-space:nowrap;padding:12px 15px;font-size:13px}
+.mobile-nav{display:none;position:relative;flex:0 0 auto}
+.mobile-nav summary{list-style:none;cursor:pointer;width:40px;height:40px;border:1px solid #42617f;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#10243b}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary span{display:block;width:18px;height:2px;background:#eaf4ff;border-radius:2px}
+.mobile-links{position:absolute;right:0;top:calc(100% + 8px);width:min(330px,calc(100vw - 28px));max-height:min(72vh,560px);overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #2a4968;border-radius:15px;background:#0b1d33;box-shadow:0 18px 50px #000b;display:grid;gap:3px}
+.mobile-links a{display:flex;align-items:center;min-height:44px;padding:10px 13px;border-radius:9px;color:#d7e6f6;font-size:14px}
+.mobile-links a:hover,.mobile-links a:focus-visible{background:#173653;color:#fff}
+@media(max-width:1400px){.nav .links{gap:12px;font-size:12px}.nav .brand{font-size:19px}.nav .nav-cta{font-size:12px;padding:11px 12px}}
+@media(max-width:1150px){.nav{min-height:70px;gap:10px}.nav .links,.desktop-more{display:none}.mobile-nav{display:block;margin-left:auto}.nav .nav-cta{margin-left:0}}
+@media(max-width:600px){.nav{min-height:66px;padding-top:7px;padding-bottom:7px;gap:8px}.nav .brand{font-size:16px;gap:7px}.nav .brand .mark{width:34px;height:34px;border-radius:10px;font-size:20px}.mobile-nav summary{width:37px;height:37px}.nav .nav-cta{font-size:10.5px;padding:9px 10px;gap:5px;border-radius:10px}}
+@media(max-width:360px){.nav{gap:5px}.nav .brand{font-size:14px;gap:5px}.nav .brand .mark{width:30px;height:30px}.mobile-nav summary{width:34px;height:34px}.nav .nav-cta{font-size:9.5px;padding:8px 7px}}
 </style>
 <style>.screen-slide,.phone-slide{background:#0d2038!important}.screen-slide img,.phone-slide img,.workspace-shot img{color:transparent;font-size:0;background:#0d2038}</style><style>.ldr{position:fixed;inset:0;z-index:99999;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(160deg,#071426,#0b3b4a 55%,#087e82);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ldr[hidden]{display:none}.ldr .lg{font-size:32px;font-weight:800;letter-spacing:-.5px}.ldr .sb{opacity:.85;font-size:16px}
@@ -164,8 +187,11 @@ button.btn{font:inherit;cursor:pointer;border:0}
 <header class="wrap nav">
 <a class="brand" href="/"><span class="mark">✚</span><span>MediAssist AI</span></a>
 <nav class="links" aria-label="Main navigation">
-<a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a><a href="/prescription-generator.html">Prescription generator</a><a href="/prescription-templates.html">Templates</a><a href="/ai-prescription-assistant.html">AI assistant</a><a href="/clinic-management.html">Clinic management</a><a href="/blog.html">Blog</a><a href="/how-to-write-a-prescription.html">How to write prescriptions</a>
+<a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a><a href="/blog.html">Blog</a>
 </nav>
+<details class="desktop-more"><summary>More tools <span aria-hidden="true">⌄</span></summary><nav class="desktop-more-links" aria-label="More MediAssist pages">
+<a href="/prescription-generator.html">Prescription generator</a><a href="/prescription-templates.html">Prescription templates</a><a href="/ai-prescription-assistant.html">AI prescription assistant</a><a href="/clinic-management.html">Clinic management</a><a href="/how-to-write-a-prescription.html">How to write prescriptions</a><a href="/about.html">About</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a>
+</nav></details>
 <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><nav class="mobile-links" aria-label="Mobile navigation">
 <a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a><a href="/prescription-generator.html">Prescription generator</a><a href="/prescription-templates.html">Templates</a><a href="/ai-prescription-assistant.html">AI assistant</a><a href="/clinic-management.html">Clinic management</a><a href="/blog.html">Blog</a><a href="/how-to-write-a-prescription.html">How to write prescriptions</a><a href="/about.html">About</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a>
 </nav></details>
