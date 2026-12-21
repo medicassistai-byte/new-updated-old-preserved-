@@ -190,7 +190,40 @@ button.btn{font:inherit;cursor:pointer;border:0}
 .ldr .tp{min-height:24px;font-size:15px;color:#8ee9e2;transition:opacity .35s}.ldr .bar{width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}
 .ldr .bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#4d9dff,#55e0dc);animation:ldrbar 1.3s ease-in-out infinite}
 .ldr .nt{opacity:.6;font-size:12.5px;margin-top:10px;max-width:320px}
-@keyframes ldrbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}@media(prefers-reduced-motion:reduce){.ldr .bar i{animation:none;width:100%}}</style></head>
+@keyframes ldrbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}@media(prefers-reduced-motion:reduce){.ldr .bar i{animation:none;width:100%}}</style><style id="mai-frontpage-layout-v2">
+.nav .nav-cta{display:none!important}
+.featured-prescription-tools{padding:16px 0 10px}
+.featured-prescription-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.featured-prescription-left{display:grid;grid-template-rows:auto auto;gap:12px;min-width:0}
+.featured-prescription-button{min-width:0;min-height:62px}
+.featured-prescription-button.open{background:linear-gradient(110deg,#438eff,#47c9e5);border-color:#62c5ef;color:#06172b}
+.featured-prescription-button.open .featured-prescription-button-icon{background:#062b50;color:#d9f5ff}
+.featured-prescription-button.open .featured-prescription-button-label small{color:#07345a}
+.featured-prescription-button.open .featured-prescription-button-label strong{color:#06172b}
+.frontpage-device-showcase{display:block;width:min(100% - 40px,1040px);margin:8px auto 22px}
+.frontpage-device-showcase .device-stage{grid-template-columns:minmax(0,1fr) 190px;gap:18px}
+.frontpage-device-showcase .phone-device{max-width:190px}
+.frontpage-device-showcase .phone-slide{height:calc(190px * 2.08)}
+.hero{display:block!important;padding:35px 0 65px!important}
+.hero>div:first-child{max-width:900px}
+.hero .actions a.primary{display:none!important}
+@media(max-width:700px){
+ .featured-prescription-tools{padding:10px 0 12px}
+ .featured-prescription-actions{grid-template-columns:minmax(0,1fr);gap:9px}
+ .featured-prescription-left{gap:9px}
+ .featured-prescription-button{min-height:50px;padding:9px 12px}
+ .frontpage-device-showcase{width:calc(100% - 28px);margin:4px auto 18px}
+ .frontpage-device-showcase .device-stage{grid-template-columns:minmax(0,1fr) 112px;gap:9px}
+ .frontpage-device-showcase .phone-device{max-width:112px}
+ .frontpage-device-showcase .phone-slide{height:calc(112px * 2.08)}
+ .hero{padding:28px 0 50px!important}
+}
+@media(max-width:380px){
+ .frontpage-device-showcase .device-stage{grid-template-columns:minmax(0,1fr) 96px;gap:7px}
+ .frontpage-device-showcase .phone-device{max-width:96px}
+ .frontpage-device-showcase .phone-slide{height:calc(96px * 2.08)}
+}
+</style></head>
 <body><div class="ldr" id="pageLdr"><div class="lg">&#10010; MediAssist AI</div><div class="sb">Loading your clinical workspace&hellip;</div><div class="tp" id="plTip">Write a prescription in seconds</div><div class="bar"><i></i></div><div class="nt">AI suggestions support the doctor and do not replace clinical judgment.</div></div><noscript><style>#pageLdr{display:none}</style></noscript>
 <header class="wrap nav">
 <a class="brand" href="/"><span class="mark">✚</span><span>MediAssist AI</span></a>
@@ -271,4 +304,30 @@ button.btn{font:inherit;cursor:pointer;border:0}
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="/app.html"],a[href="/app.html"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.button>0)return;show()});
 window.addEventListener("pageshow",function(ev){if(ev.persisted){document.getElementById("goLdr").hidden=true;clearInterval(iv)}})})()</script><script>(function(){var o=document.getElementById("pageLdr");if(!o)return;var T=["Write a prescription in seconds", "40 ready-made prescription designs", "AI-assisted clinical support, reviewed by you", "Medicine safety and interaction checks", "Keeps working offline after your first login"],k=0,t=document.getElementById("plTip"),gone=false,iv=setInterval(function(){k=(k+1)%T.length;t.style.opacity=0;setTimeout(function(){t.textContent=T[k];t.style.opacity=1},300)},2200);
 function done(){if(gone)return;gone=true;clearInterval(iv);o.style.transition="opacity .35s";o.style.opacity=0;setTimeout(function(){o.remove()},400)}
-if(document.readyState==="complete")done();else window.addEventListener("load",done);setTimeout(done,8000);window.addEventListener("pageshow",function(e){if(e.persisted)done()})})()</script></body></html>
+if(document.readyState==="complete")done();else window.addEventListener("load",done);setTimeout(done,8000);window.addEventListener("pageshow",function(e){if(e.persisted)done()})})()</script><script id="mai-frontpage-layout-v2-script">
+(function(){
+ function arrange(){
+  var hero=document.querySelector('main .hero');
+  if(!hero)return;
+  var section=document.querySelector('.featured-prescription-tools');
+  if(!section){
+   section=document.createElement('section');
+   section.className='wrap featured-prescription-tools';
+   hero.parentNode.insertBefore(section,hero);
+  }
+  var actions=section.querySelector('.featured-prescription-actions');
+  if(!actions){actions=document.createElement('div');actions.className='featured-prescription-actions';section.appendChild(actions);}
+  actions.innerHTML=
+   '<div class="featured-prescription-left">'+
+    '<a class="featured-prescription-button open" href="/app.html"><span class="featured-prescription-button-icon" aria-hidden="true">✚</span><span class="featured-prescription-button-label"><small>CLINICAL WORKSPACE</small><strong>Open MediAssist AI</strong></span><span class="featured-prescription-arrow" aria-hidden="true">↗</span></a>'+
+    '<a class="featured-prescription-button generator" href="/prescription-generator.html"><span class="featured-prescription-button-icon" aria-hidden="true">✚</span><span class="featured-prescription-button-label"><small>CREATE A PRESCRIPTION</small><strong>Prescription Generator</strong></span><span class="featured-prescription-arrow" aria-hidden="true">↗</span></a>'+
+   '</div>'+
+   '<a class="featured-prescription-button templates" href="/prescription-templates.html"><span class="featured-prescription-button-icon" aria-hidden="true">▤</span><span class="featured-prescription-button-label"><small>READY-MADE DESIGNS</small><strong>Prescription Templates</strong></span><span class="featured-prescription-arrow" aria-hidden="true">↗</span></a>';
+  var showcase=hero.querySelector('.device-showcase');
+  if(showcase){showcase.classList.add('frontpage-device-showcase');section.after(showcase);}
+  var navCta=document.querySelector('.nav .nav-cta');if(navCta)navCta.remove();
+  var heroCta=hero.querySelector('.actions a.primary');if(heroCta)heroCta.remove();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange();
+})();
+</script></body></html>
