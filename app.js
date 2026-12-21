@@ -1883,12 +1883,27 @@
         doc.setFontSize(9); doc.text(pdfText(`${val("dName") || "MediAssist AI"} | Generated ${new Date().toLocaleString()}`), 14, 22);
         return doc;
       }
+      async function savePdfDocument(doc, filename) {
+        try {
+          if (window.MediAssistNativePDF && typeof window.MediAssistNativePDF.save === "function") {
+            await window.MediAssistNativePDF.save(doc.output("datauristring"), filename);
+            toast("PDF ready. Choose Save to device or another destination.");
+          } else {
+            doc.save(filename);
+            toast("PDF download started.");
+          }
+        } catch (error) {
+          console.error("MediAssist PDF save failed:", error);
+          toast("PDF could not be saved. " + (error && error.message ? error.message : "Please try again."));
+        }
+      }
+
       function tablePdf(title, head, rows, file, foot) {
         if (!rows.length) { toast("No records to download."); return; }
         const doc = newPdf(title, true); if (!doc) return;
         doc.autoTable({ startY: 27, head: [head], body: rows.map(r => r.map(pdfText)), styles: { fontSize: 9, overflow: "linebreak" } });
         if (foot) doc.autoTable({ body: foot.map(r => r.map(pdfText)), theme: "plain", styles: { fontStyle: "bold" } });
-        doc.save(`${file}-${todayISO()}.pdf`);
+        void savePdfDocument(doc, `${file}-${todayISO()}.pdf`);
       }
       const sums = (list, key) => {
         const t = {};
@@ -1913,7 +1928,7 @@
         const doc = newPdf("Daily Summary"); if (!doc) return;
         doc.setFontSize(11);
         doc.text(doc.splitTextToSize(pdfText(val("dailySummaryText")), 180), 14, 32);
-        doc.save(`daily-summary-${val("summaryDateInput") || todayISO()}.pdf`);
+        void savePdfDocument(doc, `daily-summary-${val("summaryDateInput") || todayISO()}.pdf`);
       });
 
       const isoDay = d => d.toISOString().slice(0, 10);
@@ -1957,8 +1972,7 @@
             y = doc.lastAutoTable.finalY + 4;
           });
         });
-        doc.save(`mediassist-backup-${todayISO()}.pdf`);
-        toast("PDF backup downloaded.");
+        void savePdfDocument(doc, `mediassist-backup-${todayISO()}.pdf`);
       });
 
       /* Account: change email / password */
