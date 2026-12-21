@@ -8,6 +8,11 @@ GEMINI_MODEL = "gemini-3.5-flash-lite"
 SUPABASE_URL = "https://lpjzmdtqcuvkdauhmias.supabase.co"
 SUPABASE_ANON_KEY = "sb_publishable_U8bIENjAHcsQRfJHcHBL5Q_fbGIsgf6"
 
+[previews.vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+SUPABASE_URL = "https://lpjzmdtqcuvkdauhmias.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_U8bIENjAHcsQRfJHcHBL5Q_fbGIsgf6"
+
 [assets]
 directory = "./"
 binding = "ASSETS"
