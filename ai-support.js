@@ -41,7 +41,15 @@
       ? await window.MediAssistAuth.headers({ "Content-Type": "application/json" })
       : { "Content-Type": "application/json" };
 
-    const urls = [`/api/${endpointName}`]; // Cloudflare only, so the real error is shown
+    // Capacitor's bundled WebView has its own localhost origin. Route native-app
+    // AI requests to the live Cloudflare Worker, while the website stays same-origin.
+    const nativeApp = Boolean(
+      window.Capacitor &&
+      typeof window.Capacitor.isNativePlatform === "function" &&
+      window.Capacitor.isNativePlatform()
+    );
+    const apiBase = nativeApp ? "https://getmediassist.online" : "";
+    const urls = [apiBase + `/api/${endpointName}`];
     let lastError = null;
 
     for (let i = 0; i < urls.length; i++) {
