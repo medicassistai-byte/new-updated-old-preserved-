@@ -110,6 +110,40 @@ button.btn{font:inherit;cursor:pointer;border:0}
 .offline-band ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#d6e6f7;font-size:14.5px}
 .offline-band li:before{content:"\2713";color:var(--cyan);font-weight:800;margin-right:9px}
 @media(max-width:600px){.offline-band{display:block;padding:22px}.offline-band .off-ico{margin-bottom:12px}}
+
+/* Clear, balanced navigation across laptop, tablet and mobile */
+.nav{position:relative;z-index:50;gap:clamp(12px,1.6vw,24px);min-width:0}
+.nav .brand{flex:0 0 auto;white-space:nowrap}
+.nav .links{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.25vw,19px);font-size:clamp(11px,.92vw,13px);white-space:nowrap}
+.nav .links a{display:inline-flex;align-items:center;min-height:42px}
+.nav .nav-cta{flex:0 0 auto;margin-left:clamp(8px,1.2vw,18px);white-space:nowrap;padding:12px clamp(13px,1.4vw,20px);font-size:13px}
+.mobile-nav{display:none;position:relative;flex:0 0 auto}
+.mobile-nav summary{list-style:none;cursor:pointer;width:42px;height:42px;border:1px solid #42617f;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#10243b}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary span{display:block;width:18px;height:2px;background:#eaf4ff;border-radius:2px}
+.mobile-links{position:absolute;right:0;top:calc(100% + 10px);width:min(270px,calc(100vw - 32px));padding:9px;border:1px solid #2a4968;border-radius:15px;background:#0b1d33;box-shadow:0 18px 50px #0009;display:grid;gap:3px}
+.mobile-links a{padding:11px 13px;border-radius:9px;color:#d7e6f6;font-size:14px}
+.mobile-links a:hover,.mobile-links a:focus-visible{background:#173653;color:#fff}
+@media(max-width:1100px){
+ .nav{height:72px}
+ .nav .links{display:none}
+ .mobile-nav{display:block}
+ .nav .nav-cta{margin-left:auto}
+}
+@media(max-width:600px){
+ .nav{height:auto;min-height:66px;gap:9px;padding-top:8px;padding-bottom:8px}
+ .nav .brand{font-size:17px;gap:8px}
+ .nav .brand .mark{width:34px;height:34px;border-radius:10px;font-size:20px}
+ .mobile-nav summary{width:37px;height:37px}
+ .nav .nav-cta{padding:10px 11px;font-size:11px;gap:5px;border-radius:10px}
+}
+@media(max-width:370px){
+ .nav .brand{font-size:15px;gap:6px}
+ .nav .brand .mark{width:30px;height:30px}
+ .mobile-nav summary{width:34px;height:34px}
+ .nav .nav-cta{font-size:10px;padding:9px 8px}
+}
+
 </style>
 <style>.screen-slide,.phone-slide{background:#0d2038!important}.screen-slide img,.phone-slide img,.workspace-shot img{color:transparent;font-size:0;background:#0d2038}</style><style>.ldr{position:fixed;inset:0;z-index:99999;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(160deg,#071426,#0b3b4a 55%,#087e82);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .ldr[hidden]{display:none}.ldr .lg{font-size:32px;font-weight:800;letter-spacing:-.5px}.ldr .sb{opacity:.85;font-size:16px}
@@ -118,7 +152,31 @@ button.btn{font:inherit;cursor:pointer;border:0}
 .ldr .nt{opacity:.6;font-size:12.5px;margin-top:10px;max-width:320px}
 @keyframes ldrbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}@media(prefers-reduced-motion:reduce){.ldr .bar i{animation:none;width:100%}}</style></head>
 <body><div class="ldr" id="pageLdr"><div class="lg">&#10010; MediAssist AI</div><div class="sb">Loading your clinical workspace&hellip;</div><div class="tp" id="plTip">Write a prescription in seconds</div><div class="bar"><i></i></div><div class="nt">AI suggestions support the doctor and do not replace clinical judgment.</div></div><noscript><style>#pageLdr{display:none}</style></noscript>
-<header class="wrap nav"><a class="brand" href="/landing.html"><span class="mark">✚</span><span>MediAssist AI</span></a><nav class="links" aria-label="Main navigation"><a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a></nav><a class="nav-cta" href="/app.html">Open MediAssist AI <span>→</span></a></header>
+<header class="wrap nav">
+  <a class="brand" href="/"><span class="mark">✚</span><span>MediAssist AI</span></a>
+  <nav class="links" aria-label="Main navigation">
+    <a href="#features">Features</a>
+    <a href="#workspace">Clinical workspace</a>
+    <a href="/prescription-templates">Templates</a>
+    <a href="/ai-prescription-assistant">AI assistant</a>
+    <a href="/clinic-management">Clinic management</a>
+    <a href="/blog">Blog</a>
+    <a href="#support">Support</a>
+  </nav>
+  <details class="mobile-nav">
+    <summary aria-label="Open navigation" title="Open navigation"><span></span><span></span><span></span></summary>
+    <nav class="mobile-links" aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="#workspace">Clinical workspace</a>
+      <a href="/prescription-templates">Templates</a>
+      <a href="/ai-prescription-assistant">AI assistant</a>
+      <a href="/clinic-management">Clinic management</a>
+      <a href="/blog">Blog</a>
+      <a href="#support">Support</a>
+    </nav>
+  </details>
+  <a class="nav-cta" href="/app.html">Open MediAssist <span aria-hidden="true">→</span></a>
+</header>
 <main>
 <section class="wrap hero"><div><span class="eyebrow"><i class="dot"></i> Clinical workspace · AI-assisted tools</span><h1>Smarter clinical decisions.<br><span class="gradient">Better patient care.</span></h1><p class="lead">A connected clinical workspace for patient documentation, symptoms and signs, medicine information and AI-assisted clinical support — designed to help clinicians work with clarity.</p><div class="actions"><a class="btn primary" href="/app.html">Open MediAssist AI <span>↗</span></a><a class="btn secondary" href="#features">Explore features <span>↓</span></a><button type="button" class="btn secondary" id="installBtn">Install / How to install <span>⤓</span></button></div><div class="trust"><span>Clinical documentation</span><span>Medicine support</span><span>English & Urdu</span><span class="off">Works offline</span></div></div><div class="visual device-showcase" aria-label="Animated previews of the MediAssist AI laptop and mobile workspace">
   <div class="showcase-label"><span class="live-dot"></span> EXPLORE THE MEDIASSIST WORKSPACE</div>
