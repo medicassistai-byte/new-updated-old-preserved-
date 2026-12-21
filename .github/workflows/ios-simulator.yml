@@ -34,7 +34,12 @@ jobs:
           {
             "appId": "com.mediassist.ai",
             "appName": "MediAssist",
-            "webDir": "www"
+            "webDir": "www",
+            "plugins": {
+              "CapacitorHttp": {
+                "enabled": true
+              }
+            }
           }
           EOF
       - name: Build iOS simulator app
