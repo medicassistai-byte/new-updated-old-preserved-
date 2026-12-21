@@ -1,5 +1,5 @@
 /* MediAssist Ai - offline support. Change VERSION after every deploy so phones refresh their saved files. */
-const VERSION = "mediassist-v25-offline";
+const VERSION = "mediassist-v26-navigation";
 /* Needed to open the app: saved at install. Bigger files are saved quietly afterwards so they never slow the first visit. */
 const CORE = [
   "/", "/index.html", "/landing.html", "/app", "/app.html", "/app.css", "/app.js", "/app2.js", "/manifest.json",
@@ -7,7 +7,13 @@ const CORE = [
   "/navigation-and-new-prescription.css",
   "/symptoms-signs-addon.js", "/duration-urdu-addon.js",
   "/header-urdu-instructions-addon.js", "/profile-patient-clear-addon.js",
-  "/medical-caduceus.png", "/icon-192.png", "/icon-512.png"
+  "/medical-caduceus.png", "/icon-192.png", "/icon-512.png",
+  "/prescription-generator", "/prescription-generator.html",
+  "/prescription-templates", "/prescription-templates.html",
+  "/ai-prescription-assistant", "/ai-prescription-assistant.html",
+  "/clinic-management", "/clinic-management.html",
+  "/blog", "/blog.html", "/how-to-write-a-prescription", "/how-to-write-a-prescription.html",
+  "/about", "/about.html", "/privacy", "/privacy.html", "/terms", "/terms.html"
 ];
 const LATER = [
   "/medications.json", "/medication-products.json", "/medication-catalog.js",
@@ -76,7 +82,10 @@ self.addEventListener("fetch", e => {
     catch (err) {
       if (req.mode === "navigate") {
         return (/^\/app/.test(url.pathname) && ((await cache.match("/app")) || (await cache.match("/app.html"))))
-          || (await cache.match("/")) || (await cache.match("/index.html")) || new Response("Offline", { status: 503 });
+          || (await cache.match("/")) || (await cache.match("/index.html")) || new Response(
+            '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediAssist offline</title><body style="margin:0;background:#071426;color:#f5f9ff;font:16px system-ui;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box"><main><h1>MediAssist</h1><p>This page is not saved on this device yet.</p><p>Reconnect to the internet and try again.</p><p><a style="color:#7fc7ff" href="/">Return to home</a> · <a style="color:#7fc7ff" href="/?retry=1">Retry</a></p></main></body></html>',
+            { status: 503, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } }
+          );
       }
       return new Response("", { status: 504 });
     }
