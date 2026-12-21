@@ -405,10 +405,17 @@ class GoogleGenAI {
 }
 
 
-async function proxySupabaseRequest(request) {
+async function proxySupabaseRequest(request, env) {
   const incoming = new URL(request.url);
   const upstreamPath = incoming.pathname.replace(/^\/supabase(?=\/|$)/, "") || "/";
-  const upstreamUrl = new URL(upstreamPath + incoming.search, "https://lpjzmdtqcuvkdauhmias.supabase.co");
+  const configuredBase = String(env?.SUPABASE_URL || "").replace(/\/+$/, "");
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(configuredBase)) {
+    return new Response(JSON.stringify({ error: "Supabase connection is not configured correctly on the server. Check the SUPABASE_URL Worker secret." }), {
+      status: 503,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
+  const upstreamUrl = new URL(upstreamPath + incoming.search, configuredBase);
   const headers = new Headers(request.headers);
   headers.delete("host");
   headers.delete("content-length");
@@ -432,7 +439,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === "/supabase" || pathname.startsWith("/supabase/")) {
-      return proxySupabaseRequest(request);
+      return proxySupabaseRequest(request, env);
     }
     if (pathname === "/api/clinical-support") {
       return handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
