@@ -246,7 +246,7 @@ button.btn{font:inherit;cursor:pointer;border:0}
   if(!isNativeMAI && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){});});
   }
-  /* Keep local HTML navigation inside the Capacitor WebView and in the same tab. */
+  /* Keep local HTML navigation inside the Capacitor WebView and in the same tab. Android update build includes this route fix. */
   if(isNativeMAI){
     document.addEventListener('click',function(event){
       var link=event.target && event.target.closest ? event.target.closest('a[href]') : null;
