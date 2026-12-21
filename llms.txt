@@ -1,0 +1,15 @@
+# MediAssist AI
+
+> MediAssist AI is a clinical workspace for doctors: AI-assisted clinical support, medicine safety checks, patient documentation and printable prescriptions. Developed by Dr Usama Muslim, MBBS. It supports licensed doctors and does not replace clinical judgment.
+
+## Pages
+- [Home](https://getmediassist.online/): what MediAssist AI does and who it is for
+- [Free prescription generator](https://getmediassist.online/prescription-generator): create and print a prescription in the browser, no sign-up
+- [Free prescription templates](https://getmediassist.online/prescription-templates): 40 free blank A4 prescription template designs (plain TX layouts and medicine-list tables) to print or save as PDF
+- [AI prescription assistant](https://getmediassist.online/ai-prescription-assistant): AI clinical support and medicine safety checks, reviewed by the doctor
+- [Clinic management](https://getmediassist.online/clinic-management): patients, appointments, prescriptions, billing and reports
+- [Blog](https://getmediassist.online/blog): practical guides for doctors, including how to write a prescription
+- [About](https://getmediassist.online/about): who is behind MediAssist AI (Dr Usama Muslim, MBBS) and how it works
+- [Privacy Policy](https://getmediassist.online/privacy): what data the tools and workspace handle
+- [Terms of Use](https://getmediassist.online/terms): medical disclaimer and terms
+- [Clinical workspace](https://getmediassist.online/app.html): login required; patients, AI support, medicine checker
