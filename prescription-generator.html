@@ -25,11 +25,33 @@ footer{border-top:1px solid #1c3857;margin-top:50px;padding:22px 0 40px;color:#8
 .strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}.st{flex:none;width:96px;text-align:center;cursor:pointer;scroll-snap-align:start;background:none;border:2px solid transparent;border-radius:8px;padding:3px;color:#a8bad0;font-size:11px}.st.on{border-color:#55e0dc;color:#fff}
 .st .thm{width:90px;height:127px;margin:0 auto 3px}.st .thm .rxs{transform:scale(.1134)}.pvw{position:relative;width:100%;overflow:hidden;border-radius:4px;background:#fff}.pvw .rxs{transform-origin:0 0;position:absolute;left:0;top:0}
 .sticky{position:sticky;top:8px}@media(max-width:820px){.sticky{position:static}.r4{grid-template-columns:1fr 1fr}}
+</style><style id="mai-prescription-responsive-fix">
+.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.grid>*{min-width:0}
+.fm,.sticky,.pvw{min-width:0;max-width:100%}
+input,select,textarea{min-width:0;max-width:100%}
+@media(max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+  .sticky{position:static!important;top:auto!important;width:100%}
+  .sticky .card{width:100%;max-width:100%}
+  .pvw{width:100%;overflow-x:auto}
+  .r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm{padding:14px}
+}
+@media(max-width:420px){
+  .r2{grid-template-columns:minmax(0,1fr)}
+  .r3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fm{padding:12px}
+  .pvw .rxs{transform-origin:top left}
+}
 </style></head><body>
 <header><div class="w"><a class="b" href="/">✚ MediAssist AI</a><nav><a href="/prescription-generator" aria-current="page">Prescription generator</a><a href="/prescription-templates">Templates</a><a href="/#features">Features</a></nav><a class="btn" href="/app.html">Open MediAssist AI</a></div></header>
 <main class="w"><h1>Free prescription generator for doctors</h1><p>Fill in the form, pick one of 40 designs, and your prescription is laid out live. Print it on A4 or save it as PDF.</p>
 <h2>1. Choose a design</h2><div class="strip" id="strip"></div>
-<h2>2. Fill in the details</h2><div class="grid" style="grid-template-columns:minmax(0,5fr) minmax(0,6fr)"><form class="card fm" onsubmit="return false" autocomplete="off">
+<h2>2. Fill in the details</h2><div class="grid"><form class="card fm" onsubmit="return false" autocomplete="off">
 <h3>Doctor</h3><label>Doctor name</label><input id="dName" placeholder="Dr Ayesha Khan"><div class="r2"><div><label>Degrees</label><input id="dDeg" placeholder="MBBS, FCPS"></div><div><label>PMDC no.</label><input id="dReg"></div></div>
 <div class="r2"><div><label>Clinic</label><input id="dClinic" placeholder="City Care Clinic"></div><div><label>Hospital</label><input id="dHosp"></div></div><label>Phone</label><input id="dPhone" inputmode="tel">
 <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember" style="width:auto"> Remember my doctor details on this device</label>
@@ -75,8 +97,8 @@ function makeRx(D) {
           const ms = medicineData(),
             dx = v("ddxText"),
             adv = [v("planText"), v("advice")].filter(Boolean).join("\n");
-          const hd = `<div class="hd"><div class="lg"></div><div class="hc"><h1 class="nm">${e(v("dName")||"Doctor Name")}</h1><div class="dg">${e(v("dDeg"))}</div><div class="sb">${e([v("dClinic"),v("dHosp")].filter(Boolean).join(" · "))}</div><div class="sb"><b>${[v("dPhone")?"Mob: "+e(v("dPhone")):"",v("dReg")?"PMDC No: "+e(v("dReg")):""].filter(Boolean).join(" | ")}</b></div></div></div>`;
-          const sex = v("pSex") || "Male / Female",
+          const hd = `<div class="hd"><div class="lg"></div><div class="hc"><h1 class="nm">${e(v("dName"))}</h1><div class="dg">${e(v("dDeg"))}</div><div class="sb">${e([v("dClinic"),v("dHosp")].filter(Boolean).join(" · "))}</div><div class="sb"><b>${[v("dPhone")?"Mob: "+e(v("dPhone")):"",v("dReg")?"PMDC No: "+e(v("dReg")):""].filter(Boolean).join(" | ")}</b></div></div></div>`;
+          const sex = v("pSex") || "",
             wt = v("pWeight") ? v("pWeight") + " kg" : "",
             dt = (CUR.__date || "");
           const pt = tab ? `<div class="pt" style="display:block"><div class="rw">${F("Name:",v("pName"))}${F("Age:",v("pAge"))}${F("Sex:",v("pSex"))}${F("Date:",dt)}</div><div class="rw" style="margin-top:7px">${F("Address / Phone:",v("pAddress"))}${F("Allergies:",v("safetyAllergies"))}</div><div class="chips">${F("BP",v("pBP"),"mmHg")}${F("HR",v("pHR"),"/min")}${F("SpO₂",v("pSpO2"),"%")}${F("Temp",v("pTemp"),"°F")}${F("Weight",v("pWeight"),"kg")}</div></div>` :
