@@ -71,9 +71,9 @@ jobs:
           s=p.read_text()
           marker="android {"
           if marker not in s: raise SystemExit("Expected Android Gradle build file was not generated.")
-          signing='''android {
+          config='''android {
               signingConfigs {
-                  release {
+                  mediassistRelease {
                       storeFile file(MEDIASSIST_STORE_FILE)
                       storePassword MEDIASSIST_STORE_PASSWORD
                       keyAlias MEDIASSIST_KEY_ALIAS
@@ -81,8 +81,13 @@ jobs:
                   }
               }
           '''
-          s=s.replace(marker, signing, 1)
-          s=s.replace("release {", "release {\n            signingConfig signingConfigs.release", 1) if "buildTypes {" in s and "signingConfig signingConfigs.release" not in s else s
+          s=s.replace(marker, config, 1)
+          build_types=s.find("buildTypes {")
+          if build_types < 0: raise SystemExit("Android buildTypes block not found.")
+          release=s.find("release {", build_types)
+          if release < 0: raise SystemExit("Android release build type not found.")
+          insert=release+len("release {")
+          s=s[:insert]+"\\n            signingConfig signingConfigs.mediassistRelease"+s[insert:]
           p.write_text(s)
           PY
       - name: Build signed release APK
