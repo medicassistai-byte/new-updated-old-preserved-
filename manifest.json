@@ -1,9 +1,9 @@
 {
   "id": "/",
-  "name": "MediAssist AI",
+  "name": "MediAssist",
   "short_name": "MediAssist",
-  "description": "MediAssist AI clinical workspace, prescription and medicine safety tools.",
-  "start_url": "/",
+  "description": "MediAssist clinical workspace for patient records, prescriptions, appointments and medicine safety tools.",
+  "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "display_override": [
