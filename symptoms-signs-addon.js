@@ -194,6 +194,10 @@
       hide();
       renderTags();
       status.textContent = "";
+      // Keep the four-card pathway synchronized immediately after a symptom is selected.
+      if (type === "symptom" && window.MAI_PATHWAY) {
+        try { window.MAI_PATHWAY.setFromTerms([...set]); } catch (e) { console.error(e); }
+      }
       input.focus();
     }
     function draw() {
@@ -243,6 +247,9 @@
       if (!b) return;
       set.delete(b.dataset.remove);
       renderTags();
+      if (type === "symptom" && window.MAI_PATHWAY) {
+        try { window.MAI_PATHWAY.setFromTerms([...set]); } catch (e) { console.error(e); }
+      }
     });
     $(".mai-ss-clear", sec).addEventListener("click", () => { set.clear(); renderTags(); status.textContent = ""; if (type === "symptom" && window.MAI_PATHWAY) window.MAI_PATHWAY.setFromTerms([]); });
     $(".mai-ss-add", sec).addEventListener("click", () => {
