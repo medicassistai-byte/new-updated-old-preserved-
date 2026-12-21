@@ -157,7 +157,7 @@ document.querySelectorAll(".fm input,.fm textarea,.fm select").forEach(function(
 window.__maiPrintWebView=window.__maiPrintWebView||async function(jobName){
   const cap=window.Capacitor;
   if(cap&&typeof cap.registerPlugin==="function"&&typeof cap.isNativePlatform==="function"&&cap.isNativePlatform()){
-    const Printer=cap.registerPlugin("Printer");
+    const Printer=window.__maiPrinterPlugin||(window.__maiPrinterPlugin=cap.registerPlugin("Printer"));
     await Printer.printWebView({name:jobName||"MediAssist Prescription"});
     return;
   }
