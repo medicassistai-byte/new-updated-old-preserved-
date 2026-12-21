@@ -41,7 +41,10 @@
       ? await window.MediAssistAuth.headers({ "Content-Type": "application/json" })
       : { "Content-Type": "application/json" };
 
-    const urls = [`/api/${endpointName}`]; // Cloudflare only, so the real error is shown
+    // Packaged Capacitor/Electron apps run on an app-local origin, so route AI calls to the live MediAssist API.
+    const isPackagedApp = /^(capacitor|ionic|mediassist):$/.test(String(window.location.protocol || ""));
+    const apiBase = isPackagedApp ? "https://getmediassist.online" : "";
+    const urls = [apiBase + `/api/${endpointName}`];
     let lastError = null;
 
     for (let i = 0; i < urls.length; i++) {
