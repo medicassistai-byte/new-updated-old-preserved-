@@ -428,7 +428,7 @@ export default {
 
     // Resolve clean landing-page URLs (for example /blog) to their real HTML files.
     if (request.method === "GET" || request.method === "HEAD") {
-      const cleanPath = pathname.replace(/\\/+$/, "") || "/";
+      const cleanPath = pathname.replace(/\/+$/, "") || "/";
       if (cleanPath === "/") {
         return env.ASSETS.fetch(new Request(new URL("/index.html" + new URL(request.url).search, request.url), request));
       }
