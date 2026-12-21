@@ -44,7 +44,7 @@ async function createWindow() {
     return { action: "deny" };
   });
 
-  await win.loadURL("mediassist://app/app.html");
+  await win.loadURL("mediassist://app/landing.html");
 }
 
 app.whenReady().then(async () => {
