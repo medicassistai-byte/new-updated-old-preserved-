@@ -1,5 +1,5 @@
 /* MediAssist Ai - offline support. Change VERSION after every deploy so phones refresh their saved files. */
-const VERSION = "mediassist-v26-navigation";
+const VERSION = "mediassist-v27-responsive-blog";
 /* Needed to open the app: saved at install. Bigger files are saved quietly afterwards so they never slow the first visit. */
 const CORE = [
   "/", "/index.html", "/landing.html", "/app", "/app.html", "/app.css", "/app.js", "/app2.js", "/manifest.json",
@@ -13,7 +13,9 @@ const CORE = [
   "/ai-prescription-assistant", "/ai-prescription-assistant.html",
   "/clinic-management", "/clinic-management.html",
   "/blog", "/blog.html", "/how-to-write-a-prescription", "/how-to-write-a-prescription.html",
-  "/about", "/about.html", "/privacy", "/privacy.html", "/terms", "/terms.html"
+  "/about", "/about.html", "/privacy", "/privacy.html", "/terms", "/terms.html",
+  "/medication-reconciliation-in-clinic.html", "/safer-prescribing-checks-before-signing.html",
+  "/protecting-patient-information-in-digital-clinics.html"
 ];
 const LATER = [
   "/medications.json", "/medication-products.json", "/medication-catalog.js",
