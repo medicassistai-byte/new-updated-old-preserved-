@@ -3,6 +3,8 @@ name: Build signed MediAssist Android release
 on:
   workflow_dispatch:
   push:
+    branches:
+      - mediassist-app-sync-2026-12-21
     tags:
       - "v*"
 
@@ -80,13 +82,13 @@ jobs:
               }
           }
           '''
-          s=s.replace(marker, marker + "\\n    " + config, 1)
+          s=s.replace(marker, marker + "\n    " + config, 1)
           build_types=s.find("buildTypes {")
           if build_types < 0: raise SystemExit("Android buildTypes block not found.")
           release=s.find("release {", build_types)
           if release < 0: raise SystemExit("Android release build type not found.")
           insert=release+len("release {")
-          s=s[:insert]+"\\n            signingConfig signingConfigs.mediassistRelease"+s[insert:]
+          s=s[:insert]+"\n            signingConfig signingConfigs.mediassistRelease"+s[insert:]
           p.write_text(s)
           PY
       - name: Build signed release APK
