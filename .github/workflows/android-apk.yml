@@ -31,7 +31,7 @@ jobs:
 
       - name: Install Capacitor
         run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capgo/capacitor-printer@8 esbuild@^0.25 sharp@^0.34 @capacitor/assets@3.0.5
+          npm install
 
       - name: Prepare MediAssist website files
         run: |
