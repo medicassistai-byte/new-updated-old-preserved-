@@ -5,7 +5,7 @@
   var SYNC_KEYS = ["doctor","patients","appointments","prescriptions","labs","billing","expenses","activity"].map(function (n) { return "mediassest_" + n + "_v2"; });
   var LAST_USER = "mediassistLastUser", APPROVED = "mediassistApprovedUser", DIRTY = "mediassistDirtyKeys";
   var cfg = window.MEDIASSIST_SUPABASE || {};
-  var configured = /^https:\/\/.+\.supabase\.co/i.test(cfg.url || "") && (cfg.anonKey || "").length > 20 && !/PASTE_/.test(cfg.anonKey);
+  var configured = /^https:\/\/(?:.+\.supabase\.co|getmediassist\.online\/supabase)$/i.test(cfg.url || "") && (cfg.anonKey || "").length > 20 && !/PASTE_/.test(cfg.anonKey);
   var firstHash = location.hash, firstSearch = location.search;
   var sb = null, session = null, applyingCloud = false, timers = {};
   var ls = window.localStorage;
