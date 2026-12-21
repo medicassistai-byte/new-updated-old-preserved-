@@ -290,7 +290,8 @@ button.btn{font:inherit;cursor:pointer;border:0}
       try{ destination=new URL(raw,location.href); }catch(_){ return; }
       if(destination.origin!==location.origin || (link.target && link.target.toLowerCase()!=='_self')) return;
       event.preventDefault();
-      location.href=destination.href;
+      event.stopImmediatePropagation();
+      window.location.assign(destination.href);
     },true);
   }
   var dp,btn=document.getElementById('installBtn');
