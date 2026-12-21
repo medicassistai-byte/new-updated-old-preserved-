@@ -2,9 +2,6 @@ name: Build signed MediAssist Android release
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - mediassist-app-sync-2026-12-21
 
 permissions:
   contents: write
