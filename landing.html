@@ -13,10 +13,68 @@
 <style>
 :root{color-scheme:dark;--bg:#071426;--panel:#0d2038;--line:#1c3857;--muted:#a8bad0;--white:#f5f9ff;--blue:#4d9dff;--cyan:#55e0dc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 5%,#12365b 0,transparent 34%),radial-gradient(ellipse at 5% 45%,#10294a 0,transparent 30%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:21px;letter-spacing:-.5px}.mark{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,#3b91ff,#53d9d1);display:grid;place-items:center;color:#06182b;font-size:23px;box-shadow:0 8px 30px #328dff55}.links{display:flex;gap:28px;color:#c2d0e1;font-size:14px}.links a:hover{color:white}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:12px 19px;font-weight:750;font-size:14px;transition:.2s}.nav-cta,.primary{background:linear-gradient(110deg,#438eff,#47c9e5);color:#06172b;box-shadow:0 10px 30px #2389ee35}.nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.hero{padding:94px 0 78px;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#7fe4e0;background:#55e0dc12;border:1px solid #55e0dc35;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}.dot{width:7px;height:7px;background:#5be0c8;border-radius:50%;box-shadow:0 0 12px #5be0c8}.hero h1{font-size:clamp(42px,5.6vw,69px);line-height:1.05;letter-spacing:-3.2px;margin:22px 0 20px}.gradient{background:linear-gradient(100deg,#fff 8%,#81baff 55%,#5ce0d6);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;color:#b7c8dc;max-width:590px;line-height:1.75}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{padding:15px 21px}.secondary{border:1px solid #49617d;background:#10243b;color:#e9f2ff}.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#9fb2c9;font-size:12px}.trust span:before{content:'✓';color:#63dfce;margin-right:7px;font-weight:900}.visual{position:relative;min-width:0}.visual-frame{padding:12px;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff18,#ffffff05);border-radius:24px;box-shadow:0 30px 90px #0008;transform:rotate(1deg)}.visual-frame img{display:block;width:100%;height:auto;border-radius:15px;background:#fff}.float-card{position:absolute;left:-28px;bottom:28px;padding:14px 17px;border:1px solid #ffffff24;background:#102843ed;backdrop-filter:blur(15px);border-radius:15px;box-shadow:0 14px 40px #0006;font-size:13px}.float-card b{display:block;font-size:15px}.float-card small{color:#a8bad0}.section{padding:75px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.kicker{color:#65d9dc;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.6px;line-height:1.15;margin:12px 0}.section-head p,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#112943,#0a1b30);min-height:190px}.ico{width:43px;height:43px;border-radius:13px;background:#438eff20;color:#78b5ff;display:grid;place-items:center;font-size:22px;margin-bottom:17px}.feature h3{margin:0 0 7px;font-size:17px}.feature p{margin:0;color:#a8bad0;font-size:13px}.preview{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.preview-card{border:1px solid var(--line);border-radius:20px;background:#0d2038;padding:14px}.preview-card img{display:block;width:100%;height:auto;border-radius:12px}.preview-copy h2{font-size:38px;letter-spacing:-1.5px;line-height:1.15}.checks{padding:0;list-style:none;color:#c4d2e3}.checks li{margin:11px 0}.checks li:before{content:'✓';color:#5de0ce;font-weight:900;margin-right:10px}.cta-band{margin:50px 0 75px;padding:42px;border-radius:24px;border:1px solid #2b5d83;background:radial-gradient(ellipse at 90% 0,#1a5480 0,transparent 45%),linear-gradient(110deg,#102d4a,#0b1e34);display:flex;align-items:center;justify-content:space-between;gap:24px}.cta-band h2{font-size:30px;line-height:1.2;margin:0 0 8px}.cta-band p{margin:0;color:#b3c5d9}.footer{border-top:1px solid #ffffff16;padding:28px 0 35px;color:#92a8c1;font-size:13px}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer a{color:#bfe1ff}.disclaimer{font-size:11px;color:#849bb5;margin-top:17px;max-width:900px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding:65px 0 55px;gap:35px}.visual{max-width:650px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,1fr)}.preview{grid-template-columns:1fr}.preview-copy{order:-1}.links{gap:14px}.float-card{left:-5px}}@media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.nav{height:68px}.links{display:none}.nav-cta{padding:10px 13px;font-size:12px}.brand{font-size:18px}.mark{width:36px;height:36px}.hero h1{letter-spacing:-2px}.lead{font-size:16px}.grid{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:16px;min-height:175px}.feature h3{font-size:15px}.feature p{font-size:12px}.section{padding:55px 0}.preview-copy h2{font-size:31px}.cta-band{padding:26px;display:block}.cta-band .btn{margin-top:20px}.trust{gap:12px}.float-card{bottom:12px;padding:10px 12px}}@media(max-width:370px){.grid{grid-template-columns:1fr}.nav-cta{font-size:11px;padding:9px}}
+
+/* Clear, balanced navigation across laptop, tablet and mobile */
+.nav{position:relative;z-index:50;gap:clamp(12px,1.6vw,24px);min-width:0}
+.nav .brand{flex:0 0 auto;white-space:nowrap}
+.nav .links{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:clamp(11px,1.25vw,19px);font-size:clamp(11px,.92vw,13px);white-space:nowrap}
+.nav .links a{display:inline-flex;align-items:center;min-height:42px}
+.nav .nav-cta{flex:0 0 auto;margin-left:clamp(8px,1.2vw,18px);white-space:nowrap;padding:12px clamp(13px,1.4vw,20px);font-size:13px}
+.mobile-nav{display:none;position:relative;flex:0 0 auto}
+.mobile-nav summary{list-style:none;cursor:pointer;width:42px;height:42px;border:1px solid #42617f;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#10243b}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary span{display:block;width:18px;height:2px;background:#eaf4ff;border-radius:2px}
+.mobile-links{position:absolute;right:0;top:calc(100% + 10px);width:min(270px,calc(100vw - 32px));padding:9px;border:1px solid #2a4968;border-radius:15px;background:#0b1d33;box-shadow:0 18px 50px #0009;display:grid;gap:3px}
+.mobile-links a{padding:11px 13px;border-radius:9px;color:#d7e6f6;font-size:14px}
+.mobile-links a:hover,.mobile-links a:focus-visible{background:#173653;color:#fff}
+@media(max-width:1100px){
+ .nav{height:72px}
+ .nav .links{display:none}
+ .mobile-nav{display:block}
+ .nav .nav-cta{margin-left:auto}
+}
+@media(max-width:600px){
+ .nav{height:auto;min-height:66px;gap:9px;padding-top:8px;padding-bottom:8px}
+ .nav .brand{font-size:17px;gap:8px}
+ .nav .brand .mark{width:34px;height:34px;border-radius:10px;font-size:20px}
+ .mobile-nav summary{width:37px;height:37px}
+ .nav .nav-cta{padding:10px 11px;font-size:11px;gap:5px;border-radius:10px}
+}
+@media(max-width:370px){
+ .nav .brand{font-size:15px;gap:6px}
+ .nav .brand .mark{width:30px;height:30px}
+ .mobile-nav summary{width:34px;height:34px}
+ .nav .nav-cta{font-size:10px;padding:9px 8px}
+}
+
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="/landing.html"><span class="mark">✚</span><span>MediAssist</span></a><nav class="links" aria-label="Main navigation"><a href="#features">Features</a><a href="#workspace">Clinical workspace</a><a href="#support">Support</a></nav><a class="nav-cta" href="/app.html">Open MediAssist <span>→</span></a></header>
+<header class="wrap nav">
+  <a class="brand" href="/"><span class="mark">✚</span><span>MediAssist AI</span></a>
+  <nav class="links" aria-label="Main navigation">
+    <a href="#features">Features</a>
+    <a href="#workspace">Clinical workspace</a>
+    <a href="/prescription-templates">Templates</a>
+    <a href="/ai-prescription-assistant">AI assistant</a>
+    <a href="/clinic-management">Clinic management</a>
+    <a href="/blog">Blog</a>
+    <a href="#support">Support</a>
+  </nav>
+  <details class="mobile-nav">
+    <summary aria-label="Open navigation" title="Open navigation"><span></span><span></span><span></span></summary>
+    <nav class="mobile-links" aria-label="Mobile navigation">
+      <a href="#features">Features</a>
+      <a href="#workspace">Clinical workspace</a>
+      <a href="/prescription-templates">Templates</a>
+      <a href="/ai-prescription-assistant">AI assistant</a>
+      <a href="/clinic-management">Clinic management</a>
+      <a href="/blog">Blog</a>
+      <a href="#support">Support</a>
+    </nav>
+  </details>
+  <a class="nav-cta" href="/app.html">Open MediAssist <span aria-hidden="true">→</span></a>
+</header>
 <main>
 <section class="wrap hero"><div><span class="eyebrow"><i class="dot"></i> Clinical workspace · AI-assisted tools</span><h1>Smarter clinical decisions.<br><span class="gradient">Better patient care.</span></h1><p class="lead">A connected clinical workspace for patient documentation, symptoms and signs, medicine information and AI-assisted clinical support — designed to help clinicians work with clarity.</p><div class="actions"><a class="btn primary" href="/app.html">Open MediAssist <span>↗</span></a><a class="btn secondary" href="#features">Explore features <span>↓</span></a></div><div class="trust"><span>Clinical documentation</span><span>Medicine support</span><span>English & Urdu</span></div></div><div class="visual"><div class="visual-frame"><img src="/phone-1-prescription.jpg" alt="MediAssist prescription workspace preview" loading="eager"></div><div class="float-card"><b>One connected workspace</b><small>Documentation · Medicines · Clinical tools</small></div></div></section>
 <section class="section" id="features"><div class="wrap"><div class="section-head"><span class="kicker">Built for clinical workflows</span><h2>Essential tools, in one place.</h2><p>Move from patient information to clinical documentation and medicine review without juggling disconnected tools.</p></div><div class="grid"><article class="feature"><div class="ico">✧</div><h3>AI clinical support</h3><p>AI-assisted clinical summaries and decision-support prompts for clinician review.</p></article><article class="feature"><div class="ico">⌁</div><h3>Symptoms & signs</h3><p>Structured clinical assessment tools to help organize findings and considerations.</p></article><article class="feature"><div class="ico">✚</div><h3>Medicine checker</h3><p>Medication information and safety prompts to support careful prescription review.</p></article><article class="feature"><div class="ico">▤</div><h3>Patient documentation</h3><p>Keep patient details, clinical notes and prescription workflows together.</p></article></div></div></section>
