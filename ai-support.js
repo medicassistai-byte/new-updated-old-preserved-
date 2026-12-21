@@ -41,56 +41,47 @@
       ? await window.MediAssistAuth.headers({ "Content-Type": "application/json" })
       : { "Content-Type": "application/json" };
 
-    // Packaged Capacitor/Electron apps run on an app-local origin, so route AI calls to the live MediAssist API.
-    const protocol = String(window.location.protocol || "");
-    // Android/iOS Capacitor WebViews commonly report http: as their URL scheme.
-    // Detect the native runtime using Capacitor's API, not the URL protocol.
+    // Native Capacitor apps use an app-local origin (normally https://localhost).
+    // Electron's mediassist:// protocol has its own secure /api proxy in electron/main.cjs.
+    const protocol = String(window.location.protocol || "").toLowerCase();
+    const hostname = String(window.location.hostname || "").toLowerCase();
     const capacitor = window.Capacitor;
     const isNativeCapacitor = !!(
       capacitor &&
       typeof capacitor.isNativePlatform === "function" &&
       capacitor.isNativePlatform()
     );
-    // Electron's custom mediassist:// protocol proxies /api locally.
-    const isElectronApp = protocol === "mediassist:";
-    const apiBase = isNativeCapacitor ? "https://getmediassist.online" : "";
-    const urls = [apiBase + `/api/${endpointName}`];
-    let lastError = null;
-
-    for (let i = 0; i < urls.length; i++) {
-      const url = urls[i];
-      try {
-        const res = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify(payload)
-        });
-        const raw = await res.text();
-        const contentType = (res.headers.get("content-type") || "").toLowerCase();
-        const looksHtml = /^\s*</.test(raw) && !contentType.includes("application/json");
-        if ((res.status === 404 || res.status === 405 || looksHtml) && i < urls.length - 1) {
-          continue;
-        }
-        let data;
-        try {
-          data = JSON.parse(raw);
-        } catch (_) {
-          throw new Error(
-            res.status === 404
-              ? "AI backend endpoint is not deployed on this host."
-              : `AI service sent an unexpected reply (HTTP ${res.status})`
-          );
-        }
-        if (!res.ok) {
-          throw new Error(data.error || `AI request failed (HTTP ${res.status})`);
-        }
-        return data;
-      } catch (err) {
-        lastError = err;
-        if (i === urls.length - 1) throw err;
+    const isCapacitorOrigin = protocol === "capacitor:" ||
+      (protocol === "https:" && (hostname === "localhost" || hostname === "127.0.0.1"));
+    const apiBase = (isNativeCapacitor || isCapacitorOrigin)
+      ? "https://getmediassist.online"
+      : "";
+    const url = apiBase + `/api/${endpointName}`;
+    const requestHeaders = { ...headers, Accept: "application/json" };
+    const res = await fetch(url, {
+      method: "POST",
+      headers: requestHeaders,
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    });
+    const raw = await res.text();
+    const contentType = (res.headers.get("content-type") || "").toLowerCase();
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (_) {
+      const htmlReply = /^\\s*(?:<!doctype\\s+html|<html|<)/i.test(raw);
+      if (htmlReply || contentType.includes("text/html")) {
+        throw new Error(
+          `The app received an HTML page instead of JSON from ${url}. The API route is not being reached; please check the native app API connection.`
+        );
       }
+      throw new Error(`AI service returned an invalid response (HTTP ${res.status}).`);
     }
-    throw lastError || new Error("AI service unavailable");
+    if (!res.ok) {
+      throw new Error(data.error || `AI request failed (HTTP ${res.status})`);
+    }
+    return data;
   }
 
   function ctx(extra) {
