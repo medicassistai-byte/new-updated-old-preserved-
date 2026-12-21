@@ -438,16 +438,44 @@ async function proxySupabaseRequest(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+
+    // Allow the installed Capacitor app to call the live API cross-origin.
+    // Keep the allow-list narrow; the browser website remains same-origin.
+    const origin = request.headers.get("Origin") || "";
+    const allowedOrigins = new Set([
+      "capacitor://localhost",
+      "http://localhost",
+      "https://localhost",
+      "ionic://localhost"
+    ]);
+    const cors = {};
+    if (allowedOrigins.has(origin)) {
+      cors["access-control-allow-origin"] = origin;
+      cors["access-control-allow-methods"] = "POST, OPTIONS";
+      cors["access-control-allow-headers"] = "Authorization, Content-Type";
+      cors["access-control-max-age"] = "86400";
+      cors["vary"] = "Origin";
+    }
+    if (pathname.startsWith("/api/") && request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: cors });
+    }
+    const withCors = async (response) => {
+      if (!Object.keys(cors).length) return response;
+      const headers = new Headers(response.headers);
+      for (const [key, value] of Object.entries(cors)) headers.set(key, value);
+      return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+    };
+
     if (pathname === "/supabase" || pathname.startsWith("/supabase/")) {
       return proxySupabaseRequest(request, env);
     }
     if (pathname === "/api/clinical-support") {
-      return handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
+      return withCors(await handleClinicalSupportRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI }));
     }
     if (pathname === "/api/drug-safety-check") {
-      return handleDrugSafetyRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI });
+      return withCors(await handleDrugSafetyRequest({ req: request, env, GoogleGenAIClass: GoogleGenAI }));
     }
-    if (pathname.startsWith("/api/")) return json({ error: "Not found" }, 404);
+    if (pathname.startsWith("/api/")) return withCors(json({ error: "Not found" }, 404));
 
     // Resolve clean landing-page URLs (for example /blog) to their real HTML files.
     if (request.method === "GET" || request.method === "HEAD") {
