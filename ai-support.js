@@ -43,10 +43,17 @@
 
     // Packaged Capacitor/Electron apps run on an app-local origin, so route AI calls to the live MediAssist API.
     const protocol = String(window.location.protocol || "");
-    // Electron proxies /api through its custom protocol. Capacitor uses its
-    // native HTTP bridge, so it can call the live API without WebView CORS.
-    const isCapacitorApp = /^(capacitor|ionic):$/.test(protocol);
-    const apiBase = isCapacitorApp ? "https://getmediassist.online" : "";
+    // Android/iOS Capacitor WebViews commonly report http: as their URL scheme.
+    // Detect the native runtime using Capacitor's API, not the URL protocol.
+    const capacitor = window.Capacitor;
+    const isNativeCapacitor = !!(
+      capacitor &&
+      typeof capacitor.isNativePlatform === "function" &&
+      capacitor.isNativePlatform()
+    );
+    // Electron's custom mediassist:// protocol proxies /api locally.
+    const isElectronApp = protocol === "mediassist:";
+    const apiBase = isNativeCapacitor ? "https://getmediassist.online" : "";
     const urls = [apiBase + `/api/${endpointName}`];
     let lastError = null;
 
