@@ -91,6 +91,18 @@
 <script defer src="/symptoms-signs-addon.js"></script>
 <script defer src="/app2.js?v=999cf0a835b3"></script>
 
+<style>
+/* Native phone quick navigation; desktop/tablet continue using the full sidebar. */
+.mai-native-bottom-nav{display:none}
+@media(max-width:760px){
+  html.mai-native-app body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  html.mai-native-app .mai-native-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));background:rgba(7,20,38,.97);border-top:1px solid #25425f;box-shadow:0 -8px 28px #0004;backdrop-filter:blur(14px)}
+  html.mai-native-app .mai-native-bottom-nav button{min-width:0;min-height:48px;border:0;border-radius:10px;background:transparent;color:#a9bed5;font:600 10px/1.2 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:5px 2px}
+  html.mai-native-app .mai-native-bottom-nav button:active,html.mai-native-app .mai-native-bottom-nav button:focus-visible{background:#173653;color:#fff;outline:1px solid #4d9dff}
+  html.mai-native-app .mai-native-bottom-nav .mai-nav-icon{font-size:18px;line-height:1}
+  html.mai-native-app .app-footer{padding-bottom:18px}
+}
+</style>
 </head>
 <body>
   <style>#bootSplash{position:fixed;inset:0;z-index:99999;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(160deg,#071426,#0b3b4a 55%,#087e82);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}#bootSplash .lg{font-size:32px;font-weight:800;letter-spacing:-.5px}#bootSplash .sb{opacity:.85;font-size:16px}#bootSplash .tp{min-height:24px;font-size:15px;color:#8ee9e2;transition:opacity .35s}#bootSplash .bar{width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}#bootSplash .bar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,#4d9dff,#55e0dc);animation:ldrbar 1.3s ease-in-out infinite}#bootSplash .nt{opacity:.6;font-size:12.5px;margin-top:10px;max-width:320px}@keyframes ldrbar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}</style>
@@ -1097,6 +1109,34 @@
   </div>
 
   <!-- Toast Notification -->
+  <nav class="mai-native-bottom-nav" aria-label="Quick workspace navigation">
+<button type="button" data-mai-view="dashboard"><span class="mai-nav-icon">⌂</span><span>Home</span></button>
+<button type="button" data-mai-view="appointments"><span class="mai-nav-icon">▦</span><span>Appointments</span></button>
+<button type="button" data-mai-view="prescriptions"><span class="mai-nav-icon">▤</span><span>Prescriptions</span></button>
+<button type="button" data-mai-view="settings"><span class="mai-nav-icon">⚙</span><span>Settings</span></button>
+<button type="button" data-mai-more="1"><span class="mai-nav-icon">☰</span><span>More</span></button>
+</nav>
+<script>
+(function(){
+  function bindQuickNav(){
+    var bar=document.querySelector(".mai-native-bottom-nav");
+    if(!bar||bar.dataset.bound)return;
+    bar.dataset.bound="1";
+    bar.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-mai-more")){
+        var burger=document.getElementById("burgerBtn");
+        if(burger)burger.click();
+        return;
+      }
+      var id=b.getAttribute("data-mai-view");
+      var target=document.querySelector('#navList [data-view="'+id+'"]');
+      if(target)target.click();
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindQuickNav);else bindQuickNav();
+})();
+</script>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- New Prescription Confirmation Modal -->
