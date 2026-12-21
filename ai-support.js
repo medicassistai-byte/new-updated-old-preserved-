@@ -70,7 +70,7 @@
     try {
       data = JSON.parse(raw);
     } catch (_) {
-      const htmlReply = /^\\s*(?:<!doctype\\s+html|<html|<)/i.test(raw);
+      const htmlReply = raw.trimStart().startsWith("<");
       if (htmlReply || contentType.includes("text/html")) {
         throw new Error(
           `The app received an HTML page instead of JSON from ${url}. The API route is not being reached; please check the native app API connection.`
