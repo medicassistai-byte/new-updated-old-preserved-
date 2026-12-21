@@ -49,6 +49,19 @@ async function createWindow() {
 
 app.whenReady().then(async () => {
   protocol.handle("mediassist", async request => {
+    const url = new URL(request.url);
+
+    // Keep the renderer same-origin while securely proxying the AI endpoints.
+    if (url.pathname.startsWith("/api/")) {
+      const remoteUrl = new URL(url.pathname + url.search, "https://getmediassist.online");
+      const method = request.method.toUpperCase();
+      const body = method === "GET" || method === "HEAD" ? undefined : await request.arrayBuffer();
+      const headers = new Headers(request.headers);
+      headers.delete("host");
+      headers.delete("origin");
+      return net.fetch(remoteUrl.toString(), { method, headers, body });
+    }
+
     const file = resolveAppFile(request.url);
     if (!file) return new Response("Not found", { status: 404 });
     return net.fetch(pathToFileURL(file).toString());
