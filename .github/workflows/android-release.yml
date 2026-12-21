@@ -58,10 +58,10 @@ jobs:
           p = Path("android/app/build.gradle")
           s = p.read_text()
           number = os.environ["BUILD_NUMBER"]
-          s, count = re.subn(r'(?m)^\\s*versionCode\\s+\\d+', f'        versionCode {number}', s, count=1)
+          s, count = re.subn(r'(?m)^\s*versionCode\s+\d+', f'        versionCode {number}', s, count=1)
           if count != 1:
               raise SystemExit("Could not set Android versionCode for safe in-place updates.")
-          s, count = re.subn(r'(?m)^\\s*versionName\\s+["\\'][^"\\']*["\\']', f'        versionName "2.0.{number}"', s, count=1)
+          s, count = re.subn(r'(?m)^\s*versionName\s+["\\'][^"\\']*["\\']', f'        versionName "2.0.{number}"', s, count=1)
           if count != 1:
               raise SystemExit("Could not set Android versionName.")
           p.write_text(s)
