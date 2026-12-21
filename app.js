@@ -2380,7 +2380,7 @@
       async function openNativePrint(jobName) {
         const cap = window.Capacitor;
         if (cap && typeof cap.registerPlugin === "function" && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
-          const Printer = cap.registerPlugin("Printer");
+          const Printer = window.__maiPrinterPlugin || (window.__maiPrinterPlugin = cap.registerPlugin("Printer"));
           await Printer.printWebView({ name: jobName || "MediAssist Prescription" });
           return;
         }
