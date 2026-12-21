@@ -1753,7 +1753,7 @@
           if (item) {
             loadArchivedPrescription(item);
             switchView("prescriptions", "print");
-            setTimeout(() => window.print(), 120);
+            setTimeout(() => openNativePrint("MediAssist Prescription").catch(showPrintError), 120);
           }
           return;
         }
@@ -2377,9 +2377,23 @@
         toast("Ready for new prescription — enter patient details.");
       });
 
+      async function openNativePrint(jobName) {
+        const cap = window.Capacitor;
+        if (cap && typeof cap.registerPlugin === "function" && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
+          const Printer = cap.registerPlugin("Printer");
+          await Printer.printWebView({ name: jobName || "MediAssist Prescription" });
+          return;
+        }
+        window.print();
+      }
+      function showPrintError(error) {
+        console.error("MediAssist print failed", error);
+        toast("Could not open printing. Please try again.");
+      }
+
       $("printRxBtn").addEventListener("click", () => {
         renderRx();
-        setTimeout(() => window.print(), 80);
+        setTimeout(() => openNativePrint("MediAssist Prescription").catch(showPrintError), 80);
       });
 
       /* ========================================================================
