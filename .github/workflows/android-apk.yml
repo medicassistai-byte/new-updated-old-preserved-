@@ -52,22 +52,22 @@ jobs:
           }
           EOF
 
+      - name: Create Android project
+        run: npx cap add android
+
       - name: Restore MediAssist Android launcher branding
         run: |
           mkdir -p assets
           node --input-type=module -e "import sharp from 'sharp'; await sharp('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
           npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --splashBackgroundColor '#071426'
 
-      - name: Create Android project
-        run: npx cap add android
-
-      - name: Prepare Android project
-        run: npx cap sync android
-
       - name: Bundle the native PDF print bridge
         run: |
           npx esbuild native-pdf-bridge-entry.js --bundle --format=iife --target=es2020 --outfile=www/native-pdf-bridge.js
           test -s www/native-pdf-bridge.js
+
+      - name: Prepare Android project
+        run: npx cap sync android
 
       - name: Build APK
         run: |
