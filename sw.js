@@ -1,5 +1,5 @@
 /* MediAssist Ai - offline support. Change VERSION after every deploy so phones refresh their saved files. */
-const VERSION = "mediassist-v27-responsive-blog";
+const VERSION = "mediassist-v28-a4-native-print";
 /* Needed to open the app: saved at install. Bigger files are saved quietly afterwards so they never slow the first visit. */
 const CORE = [
   "/", "/index.html", "/landing.html", "/app", "/app.html", "/app.css", "/app.js", "/app2.js", "/manifest.json",
