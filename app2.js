@@ -17,16 +17,17 @@ try {
       if(!meds.length&&!home.length){out.textContent='Add at least one prescribed or current medicine first.';return;}
       btn.disabled=true; out.textContent='Sending de-identified medicine details for Gemini review…';
       try{
-        const headers=window.MediAssistAuth?await window.MediAssistAuth.headers({'Content-Type':'application/json'}):{'Content-Type':'application/json'};
-        const res=await fetch('/api/drug-safety-check',{method:'POST',headers,body:JSON.stringify({
+        if (!window.MediAssistAI || typeof window.MediAssistAI.postJsonEndpoint !== 'function') {
+          throw new Error('The MediAssist AI connection did not load. Close and reopen the app, then try again.');
+        }
+        const data = await window.MediAssistAI.postJsonEndpoint('drug-safety-check', {
           medicines:meds,home_medicines:home,allergies:document.getElementById('pAllergies')?.value||'',
           age:document.getElementById('pAge')?.value||'',sex:document.getElementById('pSex')?.value||'',
           pregnancy_status:document.getElementById('safePregnancy')?.value||'unknown',trimester:document.getElementById('safeTrimester')?.value||'',
           lactation:document.getElementById('safeLactation')?.value||'unknown',egfr:document.getElementById('safeEgfr')?.value||'',
           renal_impairment:document.getElementById('safeKidney')?.value||'no',hepatic_impairment:document.getElementById('safeLiver')?.value||'no',
           comorbidities:[...document.querySelectorAll('.safe-cond:checked')].map(x=>x.value)
-        })});
-        const data=await res.json(); if(!res.ok) throw new Error(data.error||('HTTP '+res.status));
+        });
       
         // Compact Gemini AI Drug Safety Report
         out.replaceChildren();
