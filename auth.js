@@ -476,7 +476,7 @@
   function init() {
     if (!configured || !window.supabase) return renderSetupNeeded();
     var initialHash = firstHash;
-    sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: "sb-lpjzmdtqcuvkdauhmias-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: "sb-" + new URL(cfg.url).hostname.split(".")[0] + "-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     window.MediAssistAuth = {
       getToken: function () { return sb.auth.getSession().then(function (r) { return r.data.session ? r.data.session.access_token : null; }); },
       headers: function (extra) {
