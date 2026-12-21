@@ -48,6 +48,24 @@ jobs:
           npx cap add android
           npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor "#102b3f" --splashBackgroundColor "#102b3f"
           npx cap sync android
+      - name: Set Android update version
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          number = os.environ["BUILD_NUMBER"]
+          s, count = re.subn(r'(?m)^\\s*versionCode\\s+\\d+', f'        versionCode {number}', s, count=1)
+          if count != 1:
+              raise SystemExit("Could not set Android versionCode for safe in-place updates.")
+          s, count = re.subn(r'(?m)^\\s*versionName\\s+["\\'][^"\\']*["\\']', f'        versionName "2.0.{number}"', s, count=1)
+          if count != 1:
+              raise SystemExit("Could not set Android versionName.")
+          p.write_text(s)
+          PY
       - name: Configure release signing
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
