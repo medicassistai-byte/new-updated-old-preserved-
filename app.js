@@ -2369,9 +2369,34 @@
         toast("Ready for new prescription — enter patient details.");
       });
 
-      $("printRxBtn").addEventListener("click", () => {
+      $("printRxBtn").addEventListener("click", async () => {
         renderRx();
-        setTimeout(() => window.print(), 80);
+        const btn = $("printRxBtn");
+        const original = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Preparing A4 PDF…";
+        try {
+          // Allow the A4 renderer and fonts to finish before capturing either page.
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const bridge = window.MediAssistNativePDF;
+          if (bridge && typeof bridge.downloadPrescription === "function") {
+            const sheets = [$("rxSheet"), $("rxSheet2")].filter(sheet =>
+              sheet && sheet.isConnected && sheet.getBoundingClientRect().width > 0
+            );
+            const result = await bridge.downloadPrescription(sheets, `MediAssist-Prescription-${val("pName") || "Patient"}-${val("pDate") || todayISO()}.pdf`);
+            toast(result && result.native ? "PDF ready. Choose Save to Files/Downloads or share it." : "Prescription PDF downloaded.");
+          } else {
+            // Browser fallback for the PWA; native APK builds bundle the PDF bridge.
+            window.print();
+          }
+        } catch (error) {
+          console.error("Prescription PDF export failed:", error);
+          toast("PDF could not be created. Please refresh the preview and try again.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = original;
+        }
       });
 
       /* ========================================================================
