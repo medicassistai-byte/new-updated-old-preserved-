@@ -1,11 +1,11 @@
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
+import { applyPlugin } from "jspdf-autotable";
 import html2canvas from "html2canvas";
 
 // Keep the existing report-export API compatible with app.js.
-autoTable(jsPDF);
+applyPlugin(jsPDF);
 window.jspdf = { jsPDF };
 
 function isNative() {
