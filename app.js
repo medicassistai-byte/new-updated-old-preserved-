@@ -1894,12 +1894,49 @@
         doc.setFontSize(9); doc.text(pdfText(`${val("dName") || "MediAssist AI"} | Generated ${new Date().toLocaleString()}`), 14, 22);
         return doc;
       }
-      function tablePdf(title, head, rows, file, foot) {
+      async function tablePdf(title, head, rows, file, foot) {
         if (!rows.length) { toast("No records to download."); return; }
-        const doc = newPdf(title, true); if (!doc) return;
-        doc.autoTable({ startY: 27, head: [head], body: rows.map(r => r.map(pdfText)), styles: { fontSize: 9, overflow: "linebreak" } });
-        if (foot) doc.autoTable({ body: foot.map(r => r.map(pdfText)), theme: "plain", styles: { fontStyle: "bold" } });
-        doc.save(`${file}-${todayISO()}.pdf`);
+        const nativeApp = Boolean(window.Capacitor &&
+          typeof window.Capacitor.isNativePlatform === "function" &&
+          window.Capacitor.isNativePlatform());
+
+        // Keep the existing jsPDF download on browsers where its library is available.
+        if (!nativeApp && window.jspdf && window.jspdf.jsPDF) {
+          const doc = newPdf(title, true);
+          if (!doc) return;
+          doc.autoTable({ startY: 27, head: [head], body: rows.map(r => r.map(pdfText)), styles: { fontSize: 9, overflow: "linebreak" } });
+          if (foot) doc.autoTable({ body: foot.map(r => r.map(pdfText)), theme: "plain", styles: { fontStyle: "bold" } });
+          doc.save(`${file}-${todayISO()}.pdf`);
+          return;
+        }
+
+        // Native Android and browsers without jsPDF use the built-in print-to-PDF path.
+        const esc = value => String(value ?? "").replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+        let area = $("maiPdfPrintArea");
+        if (!area) {
+          area = document.createElement("section");
+          area.id = "maiPdfPrintArea";
+          area.style.display = "none";
+          document.body.appendChild(area);
+        }
+        area.innerHTML = `
+          <h1 style="font-size:20pt;margin:0 0 6mm">${esc(title)}</h1>
+          <p style="font-size:9pt;margin:0 0 7mm">${esc(val("dName") || "MediAssist AI")} · ${esc(new Date().toLocaleString())}</p>
+          <table><thead><tr>${head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+          ${foot?.length ? `<table style="margin-top:7mm"><tbody>${foot.map(row => `<tr>${row.map(cell => `<td><strong>${esc(cell)}</strong></td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+        `;
+        document.body.classList.add("mai-pdf-printing");
+        try {
+          await openNativePrint(title);
+        } catch (error) {
+          showPrintError(error);
+        } finally {
+          setTimeout(() => {
+            document.body.classList.remove("mai-pdf-printing");
+            area.remove();
+          }, 1200);
+        }
       }
       const sums = (list, key) => {
         const t = {};
