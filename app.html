@@ -557,9 +557,21 @@
 
             <!-- SUB-TAB 2: CLINICAL WORKSPACE (SYMPTOMS, 4-CARD PATHWAY, FINAL DX & IX LOGGER) -->
             <div class="rx-subpane" id="rx-pane-clinical">
-              <!-- Old symptom controls removed from view; empty placeholders keep existing scripts working -->
-              <div class="card" hidden style="display:none!important">
-                <input id="symptomSearch" type="hidden"><div id="symptomMenu"></div><div id="activeSymptomChips"></div>
+              <div class="card" id="symptomPickerCard">
+                <div class="card-header">
+                  <h2>Presenting Symptoms</h2>
+                  <span class="badge ok">Clinical prompts</span>
+                </div>
+                <p class="sub">Search and add the patient's presenting symptoms. Selected symptoms populate the four clinical assessment cards below.</p>
+                <div class="field suggest-dropdown">
+                  <label for="symptomSearch">Search symptoms</label>
+                  <input id="symptomSearch" type="search" autocomplete="off" placeholder="Type fever, cough, chest pain, headache…">
+                  <div id="symptomMenu" class="suggest-menu" style="display:none"></div>
+                </div>
+                <div id="activeSymptomChips" class="chip-row" aria-live="polite"></div>
+                <div class="btn-row">
+                  <button type="button" class="ghost" id="clearSymptomsBtn">Clear selected symptoms</button>
+                </div>
               </div>
 
               <div class="card" id="hpiBlock">
