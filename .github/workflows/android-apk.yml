@@ -1,5 +1,4 @@
-
-name: Build MediAssist Android APK
+name: Build and Release MediAssist Android APK
 
 on:
   workflow_dispatch:
@@ -8,33 +7,36 @@ on:
       - android-apk-fixes
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: mediassist-android-release
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Download MediAssist source
-        uses: actions/checkout@v5
+      - name: Check out independent Android app branch
+        uses: actions/checkout@v4
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Install Capacitor
-        run: |
-          npm install --no-save @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest sharp esbuild
+      - name: Install Capacitor build dependencies
+        run: npm install --no-save --package-lock=false @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest sharp esbuild
 
-      - name: Prepare MediAssist website files
+      - name: Prepare clean MediAssist web assets
         run: |
+          rm -rf www
           mkdir -p www
           find . -maxdepth 1 -type f \
             ! -name 'package.json' \
@@ -45,7 +47,7 @@ jobs:
       - name: Bundle native PDF bridge
         run: npx esbuild native-pdf.js --bundle --format=iife --outfile=www/native-pdf.js
 
-      - name: Configure MediAssist
+      - name: Configure MediAssist Capacitor app
         run: |
           cat > capacitor.config.json <<'EOF'
           {
@@ -55,28 +57,109 @@ jobs:
           }
           EOF
 
-      - name: Create Android project
-        run: npx cap add android
-
-      - name: Generate MediAssist Android launcher icons
+      - name: Create Android project and launcher assets
         run: |
+          npx cap add android
           mkdir -p assets
           node -e "require('sharp')('icon-512.png').resize(1024,1024).png().toFile('assets/icon.png')"
           npx capacitor-assets generate --android --assetPath assets --iconBackgroundColor '#102b3f' --splashBackgroundColor '#102b3f'
+          npx cap sync android
 
-      - name: Prepare Android project
-        run: npx cap sync android
+      - name: Configure monotonically increasing Android version
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          build = int(os.environ["BUILD_NUMBER"])
+          version_code = 1000 + build
+          s, n1 = re.subn(r'versionCode\\s+\\d+', f'versionCode {version_code}', s, count=1)
+          s, n2 = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', f'versionName "2.0.{build}"', s, count=1)
+          if n1 != 1 or n2 != 1:
+              raise SystemExit("Could not safely set Android versionCode/versionName in generated Gradle file")
+          s += """
+          
+          // Release signing is injected from GitHub Actions secrets; no key material is committed.
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("mediassist-release.keystore")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                      minifyEnabled false
+                  }
+              }
+          }
+          """
+          p.write_text(s)
+          print(f"Configured versionCode={version_code}, versionName=2.0.{build}")
+          PY
 
-      - name: Build APK
+      - name: Decode and validate the existing MediAssist signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_ALIAS"
+          test -n "$ANDROID_KEY_PASSWORD"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/mediassist-release.keystore
+          keytool -list -keystore android/app/mediassist-release.keystore \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "Existing signing key and alias validated."
+
+      - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
-      - name: Upload MediAssist APK
-        uses: actions/upload-artifact@v5
+      - name: Verify APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          sha256sum "$APK"
+
+      - name: Upload signed APK build artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: MediAssist-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: MediAssist-Android-Release
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
+
+      - name: Publish versioned GitHub release for app updates
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: MediAssist Android v2.0.${{ github.run_number }}
+          generate_release_notes: true
+          make_latest: true
+          files: android/app/build/outputs/apk/release/app-release.apk
+          body: |
+            Signed MediAssist Android release.
+            
+            - Package ID: com.mediassist.ai
+            - Version: 2.0.${{ github.run_number }}
+            - Install over the existing MediAssist app; do not uninstall first.
+            - The same original signing key is used for compatible in-place updates.
