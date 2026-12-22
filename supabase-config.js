@@ -1,4 +1,4 @@
 window.MEDIASSIST_SUPABASE = {
-  url: "https://lpjzmdtqcuvkdauhmias.supabase.co",
+  url: "https://getmediassist.online/supabase",
   anonKey: "sb_publishable_U8bIENjAHcsQRfJHcHBL5Q_fbGIsgf6"
 };
