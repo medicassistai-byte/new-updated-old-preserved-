@@ -18,7 +18,8 @@ try {
       btn.disabled=true; out.textContent='Sending de-identified medicine details for Gemini review…';
       try{
         const headers=window.MediAssistAuth?await window.MediAssistAuth.headers({'Content-Type':'application/json'}):{'Content-Type':'application/json'};
-        const res=await fetch('/api/drug-safety-check',{method:'POST',headers,body:JSON.stringify({
+        const apiOrigin='https://getmediassist.online';
+        const res=await fetch(apiOrigin+'/api/drug-safety-check',{method:'POST',headers,body:JSON.stringify({
           medicines:meds,home_medicines:home,allergies:document.getElementById('pAllergies')?.value||'',
           age:document.getElementById('pAge')?.value||'',sex:document.getElementById('pSex')?.value||'',
           pregnancy_status:document.getElementById('safePregnancy')?.value||'unknown',trimester:document.getElementById('safeTrimester')?.value||'',
@@ -26,7 +27,13 @@ try {
           renal_impairment:document.getElementById('safeKidney')?.value||'no',hepatic_impairment:document.getElementById('safeLiver')?.value||'no',
           comorbidities:[...document.querySelectorAll('.safe-cond:checked')].map(x=>x.value)
         })});
-        const data=await res.json(); if(!res.ok) throw new Error(data.error||('HTTP '+res.status));
+        const raw=await res.text();
+        let data;
+        try { data=JSON.parse(raw); }
+        catch (_) {
+          throw new Error('The drug-safety API returned a webpage instead of JSON (HTTP '+res.status+'). Check the deployed /api/drug-safety-check route on getmediassist.online.');
+        }
+        if(!res.ok) throw new Error(data.error||('HTTP '+res.status));
       
         // Compact Gemini AI Drug Safety Report
         out.replaceChildren();
