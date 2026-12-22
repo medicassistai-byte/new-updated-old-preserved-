@@ -42,6 +42,20 @@ jobs:
             ! -name 'capacitor.config.json' \
             -exec cp -v {} www/ \;
 
+      - name: Set Android-only AI API endpoint
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('www/ai-support.js')
+          s = p.read_text()
+          old = 'const apiBase = nativeApp ? "https://getmediassist.online" : "";'
+          new = 'const apiBase = "https://mediassist-ai.medicassist-ai.workers.dev";'
+          if old not in s:
+              raise SystemExit('Expected AI endpoint line was not found; refusing to build with an unverified patch.')
+          p.write_text(s.replace(old, new, 1))
+          print('Android APK will use the deployed MediAssist Worker; repository website source is unchanged.')
+          PY
+
       - name: Configure MediAssist
         run: |
           cat > capacitor.config.json <<'EOF'
