@@ -1,4 +1,3 @@
-
 name: Build MediAssist Android APK
 
 on:
@@ -30,8 +29,7 @@ jobs:
           java-version: 21
 
       - name: Install Capacitor
-        run: |
-          npm install
+        run: npm install
 
       - name: Prepare MediAssist website files
         run: |
@@ -83,16 +81,70 @@ jobs:
       - name: Prepare Android project
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Restore original Android signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
+          set -euo pipefail
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64 repository secret" && exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD repository secret" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS repository secret" && exit 1)
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/mediassist-release.jks"
+          test -s "$RUNNER_TEMP/mediassist-release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/mediassist-release.jks" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/mediassist-release.jks" >> "$GITHUB_ENV"
+          echo "Original keystore file and alias validated."
+
+      - name: Configure signed release build
+        run: |
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          // Preserve the existing MediAssist application identity and sign updates with its original key.
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv('ANDROID_KEYSTORE_FILE'))
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+              defaultConfig {
+                  // High, increasing version code so this build can update the existing installation.
+                  versionCode 2026122200 + Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER'))
+              }
+          }
+          GRADLE
+
+      - name: Build signed Android APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          mkdir -p ../release-output
+          cp "$APK" ../release-output/MediAssist-Android-Signed.apk
 
-      - name: Upload MediAssist APK
+      - name: Upload signed MediAssist APK
         uses: actions/upload-artifact@v4
         with:
-          name: MediAssist-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: MediAssist-Android-Signed-APK
+          path: release-output/MediAssist-Android-Signed.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
