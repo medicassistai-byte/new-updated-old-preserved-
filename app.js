@@ -825,6 +825,15 @@
         renderRx();
       });
 
+      $("clearSymptomsBtn").addEventListener("click", () => {
+        selectedSymptoms.clear();
+        $("symptomSearch").value = "";
+        $("symptomMenu").style.display = "none";
+        renderSymptomChipsAndPathway();
+        renderRx();
+        toast("Presenting symptoms cleared.");
+      });
+
       $("symptomSearch").addEventListener("input", () => {
         const q = val("symptomSearch").toLowerCase();
         const menu = $("symptomMenu");
