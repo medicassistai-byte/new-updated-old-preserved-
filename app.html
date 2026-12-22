@@ -9,6 +9,15 @@
   <meta name="apple-mobile-web-app-title" content="MediAssist AI">
   <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="/manifest.json">
+<script>
+(function(){
+  var cap=window.Capacitor;
+  var nativeApp=!!(cap && ((typeof cap.isNativePlatform==="function" && cap.isNativePlatform()) || (typeof cap.getPlatform==="function" && cap.getPlatform()!=="web"))) || location.protocol==="mediassist:" || location.protocol==="capacitor:";
+  if(nativeApp){document.documentElement.classList.add("mai-native-app");window.__MAI_NATIVE_APP=true;}
+})();
+</script>
+<style>.mai-native-app #installBtn,.mai-native-app #installAppBtn,.mai-native-app #installModal{display:none!important}</style>
+
   <script>document.documentElement.classList.add("auth-pending");document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script>
 <style>html.auth-pending body>*:not(#authOverlay):not(#bootSplash):not(script):not(style){display:none!important}</style>
 <script>
