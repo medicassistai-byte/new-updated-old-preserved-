@@ -1835,3 +1835,40 @@
       .table-wrap table.data-table { display:table; min-width:520px; }
       .dl-bar > * { flex:1 1 140px; }
     }
+
+
+    /* Restored five-item bottom navigation for compact touch screens */
+    .mobile-bottom-nav { display:none; }
+    @media screen and (max-width:900px) {
+      .mobile-bottom-nav {
+        position:fixed; left:0; right:0; bottom:0; z-index:10000;
+        display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+        padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+        background:#0e1930; border-top:1px solid rgba(255,255,255,.12);
+        box-shadow:0 -5px 18px rgba(5,15,35,.16);
+      }
+      .mobile-nav-btn {
+        min-width:0; border:0; border-radius:8px; background:transparent;
+        color:#c6d2e5; display:flex; flex-direction:column; align-items:center;
+        justify-content:center; gap:2px; padding:4px 1px; font:600 10px/1.15 system-ui,sans-serif;
+      }
+      .mobile-nav-btn .mobile-nav-icon { font-size:23px; line-height:1.05; font-weight:700; }
+      .mobile-nav-btn.is-active { color:#fff; }
+      .mobile-nav-btn.is-active .mobile-nav-icon { color:#65d9d0; }
+      .content-scroll { padding-bottom:calc(74px + env(safe-area-inset-bottom))!important; }
+      .toast { bottom:calc(82px + env(safe-area-inset-bottom))!important; }
+    }
+    @media screen and (min-width:901px) { .mobile-bottom-nav { display:none!important; } }
+    @media print {
+      body.mai-pdf-printing > *:not(#maiPdfPrintArea) { display:none!important; }
+      body.mai-pdf-printing #maiPdfPrintArea {
+        display:block!important; position:static!important; width:100%!important;
+        padding:12mm!important; color:#111!important; background:#fff!important;
+        font:10pt Arial,sans-serif!important;
+      }
+      body.mai-pdf-printing #maiPdfPrintArea table { display:table!important; width:100%!important; border-collapse:collapse!important; }
+      body.mai-pdf-printing #maiPdfPrintArea th, body.mai-pdf-printing #maiPdfPrintArea td {
+        border:1px solid #bbb!important; padding:6px!important; text-align:left!important;
+      }
+      body.mai-pdf-printing #maiPdfPrintArea th { background:#eef2f7!important; }
+    }
