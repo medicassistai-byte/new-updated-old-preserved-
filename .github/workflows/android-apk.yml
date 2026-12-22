@@ -76,12 +76,12 @@ jobs:
           s = p.read_text()
           build = int(os.environ["BUILD_NUMBER"])
           version_code = 1000 + build
-          s, n1 = re.subn(r'versionCode\\s+\\d+', f'versionCode {version_code}', s, count=1)
-          s, n2 = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', f'versionName "2.0.{build}"', s, count=1)
+          s, n1 = re.subn(r'versionCode\s+\d+', f'versionCode {version_code}', s, count=1)
+          s, n2 = re.subn(r'versionName\s+"[^"]+"', f'versionName "2.0.{build}"', s, count=1)
           if n1 != 1 or n2 != 1:
               raise SystemExit("Could not safely set Android versionCode/versionName in generated Gradle file")
           s += """
-          
+
           // Release signing is injected from GitHub Actions secrets; no key material is committed.
           android {
               signingConfigs {
@@ -158,7 +158,7 @@ jobs:
           files: android/app/build/outputs/apk/release/app-release.apk
           body: |
             Signed MediAssist Android release.
-            
+
             - Package ID: com.mediassist.ai
             - Version: 2.0.${{ github.run_number }}
             - Install over the existing MediAssist app; do not uninstall first.
