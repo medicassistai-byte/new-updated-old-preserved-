@@ -32,7 +32,7 @@ jobs:
           java-version: 21
 
       - name: Install Capacitor build dependencies
-        run: npm install --no-save --package-lock=false @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest sharp esbuild
+        run: npm install --no-save --package-lock=false @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor/assets@latest jspdf@2.5.2 jspdf-autotable@3.8.4 html2canvas@1.4.1 sharp esbuild
 
       - name: Prepare clean MediAssist web assets
         run: |
