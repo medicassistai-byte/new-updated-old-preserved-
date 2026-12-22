@@ -43,19 +43,30 @@ window.MediAssistNativePDF = {
 
     const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
     for (let i = 0; i < pages.length; i++) {
-      const canvas = await html2canvas(pages[i], {
-        backgroundColor: "#ffffff",
-        scale: Math.min(3, Math.max(2, window.devicePixelRatio || 2)),
-        useCORS: true,
-        allowTaint: false,
-        logging: false,
-        width: 794,
-        height: 1123,
-        windowWidth: 794
-      });
-      const image = canvas.toDataURL("image/jpeg", 0.96);
-      if (i > 0) pdf.addPage("a4", "portrait");
-      pdf.addImage(image, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+      const sheet = pages[i];
+      const oldTransform = sheet.style.transform;
+      const oldMarginTop = sheet.style.marginTop;
+      // Capture at the sheet's native 794×1123 CSS-pixel size, not its tiny preview scale.
+      sheet.style.transform = "none";
+      sheet.style.marginTop = "0";
+      try {
+        const canvas = await html2canvas(sheet, {
+          backgroundColor: "#ffffff",
+          scale: Math.min(3, Math.max(2, window.devicePixelRatio || 2)),
+          useCORS: true,
+          allowTaint: false,
+          logging: false,
+          width: 794,
+          height: 1123,
+          windowWidth: 794
+        });
+        const image = canvas.toDataURL("image/jpeg", 0.96);
+        if (i > 0) pdf.addPage("a4", "portrait");
+        pdf.addImage(image, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+      } finally {
+        sheet.style.transform = oldTransform;
+        sheet.style.marginTop = oldMarginTop;
+      }
     }
 
     if (isNative()) {
