@@ -5,7 +5,7 @@
   var SYNC_KEYS = ["doctor","patients","appointments","prescriptions","labs","billing","expenses","activity"].map(function (n) { return "mediassest_" + n + "_v2"; });
   var LAST_USER = "mediassistLastUser", APPROVED = "mediassistApprovedUser", DIRTY = "mediassistDirtyKeys";
   var cfg = window.MEDIASSIST_SUPABASE || {};
-  var configured = /^https:\/\/.+\.supabase\.co/i.test(cfg.url || "") && (cfg.anonKey || "").length > 20 && !/PASTE_/.test(cfg.anonKey);
+  var configured = /^https:\/\/(?:.+\.supabase\.co|getmediassist\.online\/supabase)$/i.test(cfg.url || "") && (cfg.anonKey || "").length > 20 && !/PASTE_/.test(cfg.anonKey);
   var firstHash = location.hash, firstSearch = location.search;
   var sb = null, session = null, applyingCloud = false, timers = {};
   var ls = window.localStorage;
@@ -160,8 +160,8 @@
     go.disabled = true;
     var p;
     if (mode === "signin") p = sb.auth.signInWithPassword({ email: email, password: pass });
-    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: "https://getmediassist.online/app.html", data: doctorMeta } });
-    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: "https://getmediassist.online/app.html?reset=1" });
+    else if (mode === "signup") p = sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + "/app.html", data: doctorMeta } });
+    else if (mode === "reset") p = sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/app.html?reset=1" });
     else p = sb.auth.updateUser({ password: pass });
     p.then(function (r) {
       if (r.error) throw r.error;
@@ -476,7 +476,7 @@
   function init() {
     if (!configured || !window.supabase) return renderSetupNeeded();
     var initialHash = firstHash;
-    sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+    sb = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { storageKey: "sb-" + new URL(cfg.url).hostname.split(".")[0] + "-auth-token", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
     window.MediAssistAuth = {
       getToken: function () { return sb.auth.getSession().then(function (r) { return r.data.session ? r.data.session.access_token : null; }); },
       headers: function (extra) {
