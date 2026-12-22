@@ -304,6 +304,9 @@
         document.querySelectorAll("#navList .nav-btn").forEach(btn => {
           btn.classList.toggle("is-active", btn.dataset.view === view.id);
         });
+        document.querySelectorAll("#mobileBottomNav [data-mobile-view]").forEach(btn => {
+          btn.classList.toggle("is-active", btn.dataset.mobileView === view.id);
+        });
 
         $("activeViewTitle").textContent = view.title;
         $("activeViewSubtitle").textContent = view.subtitle;
@@ -336,6 +339,14 @@
       $("navList").addEventListener("click", e => {
         const btn = e.target.closest(".nav-btn[data-view]");
         if (btn) switchView(btn.dataset.view);
+      });
+      const mobileBottomNav = $("mobileBottomNav");
+      if (mobileBottomNav) mobileBottomNav.addEventListener("click", e => {
+        const btn = e.target.closest(".mobile-nav-btn");
+        if (!btn) return;
+        if (btn.dataset.mobileMore) { openDrawer(); return; }
+        const viewId = btn.dataset.mobileView;
+        if (viewId) switchView(viewId);
       });
 
       $("brandHomeBtn").addEventListener("click", () => switchView("dashboard"));
