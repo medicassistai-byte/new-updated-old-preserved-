@@ -1639,7 +1639,16 @@
       .topbar-right { width:100%; margin-left:0; display:flex; flex-wrap:nowrap; overflow-x:auto; overflow-y:visible; padding:2px 1px 5px; gap:6px; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
       .topbar-right > * { flex:0 0 auto; }
       .workspace-container { padding:12px 10px calc(16px + env(safe-area-inset-bottom)); }
-      .field-grid,.field-grid-3,.two-col,.kpi-grid,.safety-checks,.print-split-grid { grid-template-columns:minmax(0,1fr)!important; }
+      .field-grid,.field-grid-3,.safety-checks,.print-split-grid { grid-template-columns:minmax(0,1fr)!important; }
+      /* Phone dashboard: compact 2x2 metrics so clinical shortcuts appear sooner. */
+      .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:8px; margin-bottom:12px; }
+      .kpi-card { min-width:0; padding:10px; gap:8px; border-radius:14px; }
+      .kpi-icon { width:34px; height:34px; border-radius:10px; }
+      .kpi-icon svg { width:18px; height:18px; }
+      .kpi-card strong { font-size:18px; }
+      .kpi-card span { display:block; font-size:10px; line-height:1.2; }
+      #view-dashboard .two-col { display:flex; flex-direction:column; gap:10px; }
+      #view-dashboard .two-col > .card:nth-child(2) { order:-1; }
       .card { min-width:0; }
       .modal-dialog { padding:18px 14px; border-radius:14px; }
       .toast { left:12px; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); }
